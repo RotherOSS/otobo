@@ -200,6 +200,9 @@ sub AddAction {
     my $ConfigObject      = $Kernel::OM->Get('Kernel::Config');
     my $StatsReportObject = $Kernel::OM->Get('Kernel::System::StatsReport');
 
+    # challenge token check for write action
+    $LayoutObject->ChallengeTokenCheck();
+
     my %Errors;
 
     my %GetParam;
@@ -490,6 +493,9 @@ sub EditAction {
     my $ParamObject       = $Kernel::OM->Get('Kernel::System::Web::Request');
     my $ConfigObject      = $Kernel::OM->Get('Kernel::Config');
     my $StatsReportObject = $Kernel::OM->Get('Kernel::System::StatsReport');
+
+    # challenge token check for write action
+    $LayoutObject->ChallengeTokenCheck();
 
     my %Errors;
     my %GetParam;
