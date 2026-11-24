@@ -699,6 +699,23 @@ sub Prepare {
 
     $Self->{_PreparedOnSlaveDB} = 0;
 
+    # Limit and Start are interpolated into SQL. Only non-negative integers are safe.
+    # 0 and an empty value stay "no limit clause".
+    if ( $Limit && $Limit !~ m{\A [0-9]+ \z}xms ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'error',
+            Message  => 'Limit must be a non-negative integer!',
+        );
+        return;
+    }
+    if ( $Start && $Start !~ m{\A [0-9]+ \z}xms ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'error',
+            Message  => 'Start must be a non-negative integer!',
+        );
+        return;
+    }
+
     # Route SELECT statements to the DB slave if requested and a slave is configured.
     if (
         $UseSlaveDB
@@ -721,7 +738,16 @@ sub Prepare {
     if ($Limit) {
         if ($Start) {
             $Limit = $Limit + $Start;
-            $Self->{LimitStart} = $Start;            # for some reason "LIMIT  100, 10" is not supported
+
+            # Addition can stringify as Inf or scientific notation.
+            if ( $Limit !~ m{\A [0-9]+ \z}xms ) {
+                $Kernel::OM->Get('Kernel::System::Log')->Log(
+                    Priority => 'error',
+                    Message  => 'Limit must be a non-negative integer!',
+                );
+                return;
+            }
+            $Self->{LimitStart} = $Start;
         }
         if ( $Self->{Backend}->{'DB::Limit'} eq 'limit' ) {
             $SQL .= " LIMIT $Limit";
