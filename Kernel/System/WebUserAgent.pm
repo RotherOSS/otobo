@@ -81,6 +81,9 @@ Simple GET request:
         URL => 'http://example.com/somedata.xml',
         SkipSSLVerification => 1, # (optional)
         NoLog               => 1, # (optional)
+
+        # Do not follow redirects. The Location header is returned for the caller to handle.
+        NoRedirect => 1, # optional, defaults to 0
     );
 
 Or a POST request; attributes can be a hashref like this:
@@ -188,6 +191,11 @@ sub Request {
     # set timeout
     $UserAgent->timeout( $Self->{Timeout} );
 
+    # The caller checks each redirect target itself.
+    if ( $Param{NoRedirect} ) {
+        $UserAgent->max_redirect(0);
+    }
+
     # get database object
     my $ConfigObject = $Kernel::OM->Get('Kernel::Config');
 
@@ -223,6 +231,8 @@ sub Request {
         $Response = $UserAgent->post( $Param{URL}, $Param{Data} );
     }
 
+    my $Location = $Response->header('Location');
+
     if ( !$Response->is_success() ) {
 
         if ( !$Param{NoLog} ) {
@@ -232,9 +242,15 @@ sub Request {
             );
         }
 
-        return (
+        my %Response = (
             Status => $Response->status_line(),
         );
+
+        if ( IsStringWithData($Location) ) {
+            $Response{Location} = $Location;
+        }
+
+        return %Response;
     }
 
     # get the content to convert internal used charset
