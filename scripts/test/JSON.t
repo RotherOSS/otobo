@@ -525,8 +525,8 @@ my @ByteArrayTests = (
 );
 
 my $JsonXSAvailable = eval { require JSON::XS; 1 };
-if ( !$JsonXSAvailable ) {
-    note "Skipping tests for JSON::XS as the module is not available";
+if ($JsonXSAvailable) {
+    diag "loaded $INC{'JSON/XS.pm'}";
 }
 
 for my $Test (@ByteArrayTests) {
@@ -560,7 +560,9 @@ for my $Test (@ByteArrayTests) {
             is( $ResultUtf8On, $Test->{ExpectedUtf8On}, 'UTF8 flag' );
         }
 
-        if ($JsonXSAvailable) {
+        SKIP: {
+            skip "skipped because JSON::XS is not available" unless $JsonXSAvailable;
+
             my $JsonXsResult = eval { JSON::XS::encode_json($BytesUTF8On) };
             Encode::_utf8_on($JsonXsResult);
             if ( $Test->{ExpectedJsonXS} ) {
