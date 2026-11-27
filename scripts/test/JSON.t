@@ -492,6 +492,13 @@ my @ByteArrayTests = (
     },
     {
         Line              => __LINE__,
+        Name              => q{0x80 a lone continuation byte mustn't appear at start of character},
+        Hex               => '80',
+        ExpectedUtf8Off   => qq{"\x{80}"},
+        ExceptionUTF8FLag => qr/malformed or illegal unicode character/,                              # also not accepted by JSON::XS
+    },
+    {
+        Line              => __LINE__,
         Name              => '𐀀 - U+10000 - F0 90 80 80 - LINEAR B SYLLABLE B008 A in CESU-8',
         Hex               => 'ED AE 80 + ED B0 80',
         ExpectedUtf8Off   => qq{"\x{ED}\x{AE}\x{80}\x{ED}\x{B0}\x{80}"},
