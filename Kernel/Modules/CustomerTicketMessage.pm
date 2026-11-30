@@ -1962,6 +1962,11 @@ sub _MaskNew {
         Object               => {
             CustomerID     => $Self->{UserCustomerID},
             CustomerUserID => $Self->{UserID},
+            QueueID        => $Param{QueueID},
+            PriorityID     => $Param{PriorityID},
+            TypeID         => $Param{TypeID},
+            ServiceID      => $Param{ServiceID},
+            SLAID          => $Param{SLAID},
             $Param{DynamicField}->%*,
         },
     );

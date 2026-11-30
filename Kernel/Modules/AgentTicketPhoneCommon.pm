@@ -1434,6 +1434,9 @@ sub _MaskPhone {
                 CustomerID     => $Param{CustomerData}->{CustomerID},
                 CustomerUserID => $Param{CustomerData}->{CustomerUserID},
                 UserID         => $Self->{UserID},
+                QueueID        => $Param{QueueID},
+                StateID        => $Param{NextStateID},
+                SLAID          => $Param{SLAID},
                 $Param{DFValues}->%*,
             },
         );

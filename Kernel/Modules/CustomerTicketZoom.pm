@@ -2557,6 +2557,14 @@ sub _Mask {
                 Object                => {
                     CustomerID     => $Self->{CustomerID},
                     CustomerUserID => $Self->{UserID},
+                    QueueID        => $Param{QueueID},
+                    OwnerID        => $Param{OwnerID},
+                    ResponsibleID  => $Param{ResponsibleID},
+                    StateID        => $Param{StateID}    || $Ticket{StateID},
+                    PriorityID     => $Param{PriorityID} || $Ticket{PriorityID},
+                    TypeID         => $Param{TypeID},
+                    ServiceID      => $Param{ServiceID},
+                    SLAID          => $Param{SLAID},
                     %DynamicFieldValues,
                 },
             );

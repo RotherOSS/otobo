@@ -1891,6 +1891,9 @@ sub _Mask {
                 CustomerID     => $Param{CustomerID},
                 CustomerUserID => $Param{CustomerUserID},
                 UserID         => $Self->{UserID},
+                QueueID        => $Param{QueueID},
+                StateID        => $Param{ComposeStateID},
+                SLAID          => $Param{SLAID},
                 $Param{DFValues}->%*,
             },
         );

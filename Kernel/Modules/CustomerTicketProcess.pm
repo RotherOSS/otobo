@@ -1484,6 +1484,14 @@ sub _OutputActivityDialog {
                 Object               => {
                     CustomerID     => $Self->{UserCustomerID},
                     CustomerUserID => $Self->{UserID},
+                    QueueID        => $Param{GetParam}{QueueID},
+                    OwnerID        => $Param{GetParam}{OwnerID},
+                    ResponsibleID  => $Param{GetParam}{ResponsibleID},
+                    StateID        => $Param{GetParam}{StateID},
+                    PriorityID     => $Param{GetParam}{PriorityID},
+                    TypeID         => $Param{GetParam}{TypeID},
+                    ServiceID      => $Param{GetParam}{ServiceID},
+                    SLAID          => $Param{GetParam}{SLAID},
                     %DynamicFieldValues,
                 },
             );

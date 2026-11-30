@@ -2422,6 +2422,18 @@ sub _Mask {
 
     my %Ticket = $TicketObject->TicketGet( TicketID => $Self->{TicketID} );
 
+    # standard ticket attributes for the dynamic field rendering, prefer the values of the form
+    my %StandardAttributes = (
+        QueueID       => $Param{NewQueueID}       || $Param{QueueID},
+        OwnerID       => $Param{NewOwnerID}       || $Param{OwnerID},
+        ResponsibleID => $Param{NewResponsibleID} || $Param{ResponsibleID},
+        StateID       => $Param{NewStateID}       || $Param{StateID},
+        PriorityID    => $Param{NewPriorityID}    || $Param{PriorityID},
+        TypeID        => $Param{TypeID}           || $Ticket{TypeID},
+        ServiceID     => $Param{ServiceID}        // $Ticket{ServiceID},
+        SLAID         => $Param{SLAID}            // $Ticket{SLAID},
+    );
+
     # get config of frontend module
     my $Config = $ConfigObject->Get("Ticket::Frontend::$Self->{Action}");
 
@@ -2442,6 +2454,7 @@ sub _Mask {
             CustomerID     => $Param{CustomerID},
             CustomerUserID => $Param{CustomerUserID},
             UserID         => $Self->{UserID},
+            %StandardAttributes,
             $Param{DynamicField}->%*,
         },
     );
@@ -2954,6 +2967,7 @@ sub _Mask {
                 CustomerID     => $Param{CustomerID},
                 CustomerUserID => $Param{CustomerUserID},
                 UserID         => $Self->{UserID},
+                %StandardAttributes,
                 $Param{DynamicField}->%*,
             },
         );
