@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translate@otobo.org\n"
-"POT-Creation-Date: 2026-07-07 11:41+0000\n"
+"POT-Creation-Date: 2026-11-30 15:13+0000\n"
 "PO-Revision-Date: 2026-02-21 09:47+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Korean <http://translate.otobo.org/projects/otobo/otobo-10/ko/"
@@ -8626,6 +8626,10 @@ msgid "Repeat new password"
 msgstr ""
 
 #. Template: AgentPassword
+msgid "2 Factor Token"
+msgstr "2 요소 토큰"
+
+#. Template: AgentPassword
 msgid "Password needs to be renewed every %s days."
 msgstr ""
 
@@ -10048,10 +10052,6 @@ msgstr "비밀번호를 잊으셨나요?"
 #. Template: CustomerLogin
 msgid "Your 2 Factor Token"
 msgstr "당신의 2 팩터 토큰"
-
-#. Template: CustomerLogin
-msgid "2 Factor Token"
-msgstr "2 요소 토큰"
 
 #. Template: CustomerLogin
 msgid "Log In"
@@ -15053,6 +15053,12 @@ msgstr ""
 "오류 : 데이터베이스의 innodb_log_file_size 값을 최소 %s MB (현재 : %s MB, 권"
 "장 : %s MB)로 설정하십시오. 자세한 내용은 %s를보십시오."
 
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid ""
+"Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database "
+"backend.OTOBO relies on the backslash as the escape character."
+msgstr ""
+
 #. Perl Module: Kernel/Modules/MigrateFromOTRS.pm
 msgid ""
 "If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in "
@@ -16703,6 +16709,14 @@ msgid ""
 "The setting 'query_cache_size' should be used (higher than 10 MB but not "
 "more than 512 MB)."
 msgstr "'query_cache_size'설정을 사용해야합니다 (10MB 이상 512MB 이하)."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "SQL mode NO_BACKSLASH_ESCAPES"
+msgstr ""
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "The SQL mode NO_BACKSLASH_ESCAPES must be turned off."
+msgstr ""
 
 #. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
 msgid "Default Storage Engine"

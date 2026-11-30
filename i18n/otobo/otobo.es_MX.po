@@ -23,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translate@otobo.org\n"
-"POT-Creation-Date: 2026-07-07 11:41+0000\n"
+"POT-Creation-Date: 2026-11-30 15:13+0000\n"
 "PO-Revision-Date: 2024-05-18 01:16+0000\n"
 "Last-Translator: Fredy Aragón <fredmac48@hotmail.com>\n"
 "Language-Team: Spanish (Mexico) <http://weblate.otobo.org/projects/otobo/"
@@ -9079,6 +9079,10 @@ msgid "Repeat new password"
 msgstr "Repetir la nueva contraseña"
 
 #. Template: AgentPassword
+msgid "2 Factor Token"
+msgstr "Token de 2 factores"
+
+#. Template: AgentPassword
 msgid "Password needs to be renewed every %s days."
 msgstr "La contraseña debe renovarse cada %s días."
 
@@ -10539,10 +10543,6 @@ msgstr "¿Olvidó su contraseña?"
 #. Template: CustomerLogin
 msgid "Your 2 Factor Token"
 msgstr "Su token de 2 factores"
-
-#. Template: CustomerLogin
-msgid "2 Factor Token"
-msgstr "Token de 2 factores"
 
 #. Template: CustomerLogin
 msgid "Log In"
@@ -15708,6 +15708,12 @@ msgstr ""
 "datos a un mínimo de %s MB (actual: %s MB, recomendado: %s MB). Para más "
 "información, por favor, eche un vistazo a %s."
 
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid ""
+"Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database "
+"backend.OTOBO relies on the backslash as the escape character."
+msgstr ""
+
 #. Perl Module: Kernel/Modules/MigrateFromOTRS.pm
 msgid ""
 "If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in "
@@ -17464,6 +17470,14 @@ msgid ""
 msgstr ""
 "La varialbe 'query_cache_size' debe ser usada ( y ser mayor de 10 MB pero no "
 "mas de 512 MB)."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "SQL mode NO_BACKSLASH_ESCAPES"
+msgstr ""
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "The SQL mode NO_BACKSLASH_ESCAPES must be turned off."
+msgstr ""
 
 #. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
 msgid "Default Storage Engine"

@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translate@otobo.org\n"
-"POT-Creation-Date: 2026-07-07 11:41+0000\n"
+"POT-Creation-Date: 2026-11-30 15:13+0000\n"
 "PO-Revision-Date: 2024-10-17 14:40+0000\n"
 "Last-Translator: Rune Bjørnerås <rune@bibsyst.no>\n"
 "Language-Team: Norwegian Bokmål <http://weblate.otobo.org/projects/otobo/"
@@ -8920,6 +8920,10 @@ msgid "Repeat new password"
 msgstr "Gjenta nytt passord"
 
 #. Template: AgentPassword
+msgid "2 Factor Token"
+msgstr "Tofaktor-token"
+
+#. Template: AgentPassword
 msgid "Password needs to be renewed every %s days."
 msgstr "Passordet må fornyes hver %s dag."
 
@@ -10377,10 +10381,6 @@ msgstr "Glemt passordet?"
 #. Template: CustomerLogin
 msgid "Your 2 Factor Token"
 msgstr "Ditt 2-faktor-token"
-
-#. Template: CustomerLogin
-msgid "2 Factor Token"
-msgstr "Tofaktor-token"
 
 #. Template: CustomerLogin
 msgid "Log In"
@@ -15484,6 +15484,12 @@ msgstr ""
 "(gjeldende: %s MB, anbefalt: %s MB). For mer informasjon, vennligst ta en "
 "titt på %s."
 
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid ""
+"Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database "
+"backend.OTOBO relies on the backslash as the escape character."
+msgstr ""
+
 #. Perl Module: Kernel/Modules/MigrateFromOTRS.pm
 msgid ""
 "If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in "
@@ -17180,6 +17186,14 @@ msgid ""
 msgstr ""
 "Innstillingen 'query_cache_size' bør brukes (over 10MB, men ikke større enn "
 "512MB)."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "SQL mode NO_BACKSLASH_ESCAPES"
+msgstr ""
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "The SQL mode NO_BACKSLASH_ESCAPES must be turned off."
+msgstr ""
 
 #. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
 msgid "Default Storage Engine"

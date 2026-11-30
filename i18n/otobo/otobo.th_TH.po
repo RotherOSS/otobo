@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translate@otobo.org\n"
-"POT-Creation-Date: 2026-07-07 11:41+0000\n"
+"POT-Creation-Date: 2026-11-30 15:13+0000\n"
 "PO-Revision-Date: 2026-02-21 09:47+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Thai <http://translate.otobo.org/projects/otobo/otobo-10/th/"
@@ -8401,6 +8401,10 @@ msgid "Repeat new password"
 msgstr ""
 
 #. Template: AgentPassword
+msgid "2 Factor Token"
+msgstr "2 ปัจจัยโทเคน"
+
+#. Template: AgentPassword
 msgid "Password needs to be renewed every %s days."
 msgstr ""
 
@@ -9806,10 +9810,6 @@ msgstr "ลืมรหัสผ่าน?"
 #. Template: CustomerLogin
 msgid "Your 2 Factor Token"
 msgstr "2 ปัจจัยโทเคนของคุณ"
-
-#. Template: CustomerLogin
-msgid "2 Factor Token"
-msgstr "2 ปัจจัยโทเคน"
 
 #. Template: CustomerLogin
 msgid "Log In"
@@ -14753,6 +14753,12 @@ msgstr ""
 "ข้อผิดพลาด: กรุณาระบุค่าสำหรับ innodb_log_file_size ในฐานข้อมูลของคุณอย่างน้อย% s MB "
 "(ปัจจุบัน:% s MB แนะนำ:% s MB) สำหรับข้อมูลเพิ่มเติมโปรดดูได้ที่"
 
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid ""
+"Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database "
+"backend.OTOBO relies on the backslash as the escape character."
+msgstr ""
+
 #. Perl Module: Kernel/Modules/MigrateFromOTRS.pm
 msgid ""
 "If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in "
@@ -16378,6 +16384,14 @@ msgid ""
 "The setting 'query_cache_size' should be used (higher than 10 MB but not "
 "more than 512 MB)."
 msgstr "การตั้งค่า 'query_cache_size ที่ควรใช้ (มากกว่า 10 MB แต่ไม่เกิน 512 MB)"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "SQL mode NO_BACKSLASH_ESCAPES"
+msgstr ""
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+msgid "The SQL mode NO_BACKSLASH_ESCAPES must be turned off."
+msgstr ""
 
 #. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
 msgid "Default Storage Engine"
