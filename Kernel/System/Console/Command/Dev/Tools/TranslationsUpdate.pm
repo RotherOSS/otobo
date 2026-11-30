@@ -210,6 +210,9 @@ sub HandleLanguage {
 
     my $WritePOT = $Param{WritePO} || -e $TargetPOTFile;
 
+    # remember to add new package language files to the .sopm later
+    my $IsNewFile = !-e $TargetFile;
+
     if ( !-w $TargetFile ) {
         if ( -w $TargetPOFile || $Self->GetOption('language') ) {
             $Self->Print(
@@ -713,6 +716,40 @@ sub HandleLanguage {
         TranslationStrings => \@TranslationStrings,
         UsedInJS           => \%UsedInJS,
     );
+
+    # check if we are dealing with a package and need to edit the .sopm
+    if ( $IsSubTranslation && $IsNewFile ) {
+        my $File = "Kernel/Language/${Language}_$Module.pm",
+
+        my ($SOPMFile) = $Kernel::OM->Get('Kernel::System::Main')->DirectoryRead(
+            Directory => $ModuleDirectory,
+            Filter    => '*.sopm',
+        );
+    
+        if ( !$SOPMFile ) {
+            $Self->PrintError("Could not find a .sopm file to add $File to!");
+            return;
+        }
+    
+        my $MainObject = $Kernel::OM->Get('Kernel::System::Main');
+    
+        my $ContentRef = $MainObject->FileRead(
+            Location => $SOPMFile,
+            Mode     => 'utf8',
+        );
+   
+        if ( !$ContentRef ) {
+            $Self->PrintError("Could not open $SOPMFile while trying to add $File!");
+            return;
+        }
+    
+        my $Content = ${$ContentRef};
+    
+        # check if the file already exists
+        return 1 if $Content =~ m{ Location="\Q$File\E" }xms;
+    
+        # TODO find first file line and then first lexicographically greater line - 1
+    }
 
     return 1;
 }
