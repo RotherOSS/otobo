@@ -585,7 +585,7 @@ sub BundleModulesDeclarationGet {
             'Comment'         => 'needed by Kernel::System::PDF',
             'Module'          => 'PDF::API2',
             'Required'        => 1,
-            'VersionRequired' => '== 2.048',
+            'VersionRequired' => '== 2.049',
         },
         {
             'Comment'         => 'needed by console command Dev::Tools::TranslationsUpdate',
