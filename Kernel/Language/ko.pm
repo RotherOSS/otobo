@@ -3088,6 +3088,7 @@ sub Data {
         'Current password' => '현재 비밀번호',
         'New password' => '새로운 비밀번호',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 요소 토큰',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3576,7 +3577,6 @@ sub Data {
         'Your password' => '너의 비밀번호',
         'Forgot password?' => '비밀번호를 잊으셨나요?',
         'Your 2 Factor Token' => '당신의 2 팩터 토큰',
-        '2 Factor Token' => '2 요소 토큰',
         'Log In' => '로그인',
         'Request Account' => '',
         'Request New Password' => '새 비밀번호 요청',

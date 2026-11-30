@@ -3090,6 +3090,7 @@ sub Data {
         'Current password' => 'كلمة المرور الحالية',
         'New password' => 'كلمة مرور جديدة',
         'Repeat new password' => 'كرر كلمة المرور الجديدة',
+        '2 Factor Token' => 'رمز مميز ثنائي العامل',
         'Password needs to be renewed every %s days.' => 'يجب إعادة تعيين كلمة المرور كل ٪s يوما.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'سجل كلمات المرور نشط. لا يمكنك إعادة استخدام أي من كلمات مرور ٪s الأخيرة.',
@@ -3578,7 +3579,6 @@ sub Data {
         'Your password' => 'كلمة المرور الخاصة بك',
         'Forgot password?' => 'هل نسيت كلمة المرور؟',
         'Your 2 Factor Token' => 'الرمز المميز ثنائي العامل',
-        '2 Factor Token' => 'رمز مميز ثنائي العامل',
         'Log In' => 'تسجيل الدخول',
         'Request Account' => 'طلب حساب',
         'Request New Password' => 'طلب كلمة مرور جديدة',

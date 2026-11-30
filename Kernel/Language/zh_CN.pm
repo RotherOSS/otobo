@@ -3094,6 +3094,7 @@ sub Data {
         'Current password' => '当前密码',
         'New password' => '新密码',
         'Repeat new password' => '重复新密码',
+        '2 Factor Token' => '双因素令牌',
         'Password needs to be renewed every %s days.' => '密码需要在%s天内进行更新。',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '密码历史记录处于活动状态，您不能使用最近％s次使用的密码。',
@@ -3582,7 +3583,6 @@ sub Data {
         'Your password' => '你的密码',
         'Forgot password?' => '密码忘记?',
         'Your 2 Factor Token' => '你的双因素令牌',
-        '2 Factor Token' => '双因素令牌',
         'Log In' => '登录',
         'Request Account' => '请求账户',
         'Request New Password' => '请求新密码',

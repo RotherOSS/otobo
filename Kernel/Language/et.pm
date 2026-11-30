@@ -3088,6 +3088,7 @@ sub Data {
         'Current password' => 'Praegune parool',
         'New password' => 'Uus parool',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3576,7 +3577,6 @@ sub Data {
         'Your password' => 'Teie parool',
         'Forgot password?' => 'Kas unustasid parooli?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Sisene',
         'Request Account' => '',
         'Request New Password' => 'Küsi uus parool',

@@ -3087,6 +3087,7 @@ sub Data {
         'Current password' => 'Kata laluan asal',
         'New password' => 'Kata laluan baru',
         'Repeat new password' => '',
+        '2 Factor Token' => 'Token 2 Faktor',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3575,7 +3576,6 @@ sub Data {
         'Your password' => 'Kata kunci anda',
         'Forgot password?' => 'Lupa kata kunci?',
         'Your 2 Factor Token' => 'Token 2 Faktor Anda',
-        '2 Factor Token' => 'Token 2 Faktor',
         'Log In' => 'Log masuk',
         'Request Account' => '',
         'Request New Password' => 'Mohon Kata Kunci Baru',

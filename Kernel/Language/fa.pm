@@ -3093,6 +3093,7 @@ sub Data {
         'Current password' => 'رمز عبور کنونی',
         'New password' => 'رمز عبور جدید',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 فاکتور رمز',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3581,7 +3582,6 @@ sub Data {
         'Your password' => 'رمز عبور شما',
         'Forgot password?' => 'رمز عبور را فراموش کردید؟',
         'Your 2 Factor Token' => ' 2 فاکتور رمزشما',
-        '2 Factor Token' => '2 فاکتور رمز',
         'Log In' => 'ورود',
         'Request Account' => '',
         'Request New Password' => 'درخواست رمز عبور جدید',
