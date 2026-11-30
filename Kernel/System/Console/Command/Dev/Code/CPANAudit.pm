@@ -210,6 +210,10 @@ END_REASON
 The advisory is relevant only when customer or user passwords are stored in the database in MD5 crypted form.
 Using MD5 for crypting passwords is discouraged in OTOBO. Therefore this advisory is not relevant in regular installations.
 END_REASON
+
+        update_self_from_url => <<'END_REASON',
+The advisory is not relevant for OTOBO as OTOBO does not call IO::Socket::SSL::PublicSuffic::update_self_from_url().
+END_REASON
     );
 
     return
@@ -252,6 +256,16 @@ END_REASON
         'CPANSA-Crypt-PasswdMD5-2026-6659' => {
             is_relevant_for_otobo => 0,
             reason                => $Reason{crypt_with_md5},
+        },
+
+        # two advisories related to the same method
+        'CPANSA-IO-Socket-SSL-2026-129892' => {
+            is_relevant_for_otobo => 0,
+            reason                => $Reason{update_self_from_url},
+        },
+        'CPANSA-IO-Socket-SSL-2026-129891' => {
+            is_relevant_for_otobo => 0,
+            reason                => $Reason{update_self_from_url},
         },
         ;
 }
