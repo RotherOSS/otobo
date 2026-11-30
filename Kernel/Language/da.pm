@@ -33,7 +33,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.38621236133122;
+    $Self->{Completeness}        = 0.386028829399651;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -2618,6 +2618,7 @@ sub Data {
         'Current password' => 'Nuværende adgangskode',
         'New password' => 'Ny adgangskode',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 Faktor Token',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3095,7 +3096,6 @@ sub Data {
         'Your password' => 'Dit password',
         'Forgot password?' => 'Glemt dit password?',
         'Your 2 Factor Token' => 'Dit 2 Faktor Token',
-        '2 Factor Token' => '2 Faktor Token',
         'Log In' => 'Login',
         'Request Account' => '',
         'Request New Password' => 'Bed om nyt password',
@@ -4823,6 +4823,8 @@ sub Data {
             'Fejl: Sørg for at din database accepterer pakker over %s MB i størrelse (I øjeblikket accepterer den kun pakker op til %s MB). Tilpas max_allowed_packet indstillingen i din database for at undgå fejl.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Fejl: Sæt venligst værdien for innodb_log_file_size i din database til mindst %s MB (nuværende: %s MB, anbefalet: %s MB). For mere info, se %s.',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5510,6 +5512,10 @@ sub Data {
         'Query Cache Size' => 'Størrelse på Query Cache',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'Indstillingen \'query_cache_size\' bør anvendes (og sættes højere end 10 MB, men ikke højere end 512 MB).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Default Storage Engine',

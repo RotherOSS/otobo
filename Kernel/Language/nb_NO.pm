@@ -40,7 +40,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.997147385103011;
+    $Self->{Completeness}        = 0.996673530809441;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -2625,6 +2625,7 @@ sub Data {
         'Current password' => 'Nåværende passord',
         'New password' => 'Nytt passord',
         'Repeat new password' => 'Gjenta nytt passord',
+        '2 Factor Token' => 'Tofaktor-token',
         'Password needs to be renewed every %s days.' => 'Passordet må fornyes hver %s dag.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'Passordhistorikken er aktiv, du kan ikke bruke et passord som ble brukt de siste %s gangene.',
@@ -3102,7 +3103,6 @@ sub Data {
         'Your password' => 'Ditt passord',
         'Forgot password?' => 'Glemt passordet?',
         'Your 2 Factor Token' => 'Ditt 2-faktor-token',
-        '2 Factor Token' => 'Tofaktor-token',
         'Log In' => 'Logg inn',
         'Request Account' => 'Be om konto',
         'Request New Password' => 'Be om nytt passord',
@@ -4830,6 +4830,8 @@ sub Data {
             'Feil: Sørg for at databasen din aksepterer pakker over %s MB i størrelse (den godtar for øyeblikket bare pakker opptil %s MB). Vennligst tilpass max_allowed_packet-innstillingen for databasen for å unngå feil.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Feil: Sett verdien for innodb_log_file_size på databasen din til minst %s MB (gjeldende: %s MB, anbefalt: %s MB). For mer informasjon, vennligst ta en titt på %s.',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5517,6 +5519,10 @@ sub Data {
         'Query Cache Size' => 'Spørring mellomlagringsstørrelse',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'Innstillingen \'query_cache_size\' bør brukes (over 10MB, men ikke større enn 512MB).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Standard lagringsmotor',

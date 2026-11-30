@@ -32,7 +32,7 @@ sub Data {
     $Self->{DateFormatShort}     = '';
     $Self->{DateInputFormat}     = '';
     $Self->{DateInputFormatLong} = '';
-    $Self->{Completeness}        = 0.875277337559429;
+    $Self->{Completeness}        = 0.87486139711706;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -2617,6 +2617,7 @@ sub Data {
         'Current password' => '현재 비밀번호',
         'New password' => '새로운 비밀번호',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 요소 토큰',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3094,7 +3095,6 @@ sub Data {
         'Your password' => '너의 비밀번호',
         'Forgot password?' => '비밀번호를 잊으셨나요?',
         'Your 2 Factor Token' => '당신의 2 팩터 토큰',
-        '2 Factor Token' => '2 요소 토큰',
         'Log In' => '로그인',
         'Request Account' => '',
         'Request New Password' => '새 비밀번호 요청',
@@ -4822,6 +4822,8 @@ sub Data {
             '오류 : 데이터베이스가 크기가 %s를 넘는 패킷을 수락하는지 확인하십시오 (패키지는 현재 최대 %s MB 만 허용). 오류를 피하기 위해 데이터베이스의 max_allowed_packet 설정을 조정하십시오.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '오류 : 데이터베이스의 innodb_log_file_size 값을 최소 %s MB (현재 : %s MB, 권장 : %s MB)로 설정하십시오. 자세한 내용은 %s를보십시오.',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5509,6 +5511,10 @@ sub Data {
         'Query Cache Size' => '쿼리 캐시 크기',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             '\'query_cache_size\'설정을 사용해야합니다 (10MB 이상 512MB 이하).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => '기본 저장소 엔진',

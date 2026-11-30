@@ -34,7 +34,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.624405705229794;
+    $Self->{Completeness}        = 0.624108981466814;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -2622,6 +2622,7 @@ sub Data {
         'Current password' => 'رمز عبور کنونی',
         'New password' => 'رمز عبور جدید',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 فاکتور رمز',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3099,7 +3100,6 @@ sub Data {
         'Your password' => 'رمز عبور شما',
         'Forgot password?' => 'رمز عبور را فراموش کردید؟',
         'Your 2 Factor Token' => ' 2 فاکتور رمزشما',
-        '2 Factor Token' => '2 فاکتور رمز',
         'Log In' => 'ورود',
         'Request Account' => '',
         'Request New Password' => 'درخواست رمز عبور جدید',
@@ -4827,6 +4827,8 @@ sub Data {
             'خطا: لطفا مطمئن شوید که پایگاه داده خود را بسته بر می پذیرد %s MB در اندازه (در حال حاضر تنها بسته می پذیرد تا %s MB). لطفا تنظیمات max_allowed_packet از پایگاه داده خود را به منظور جلوگیری از اشتباهات وفق دهند.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'خطا: لطفا مقدار را برای innodb_log_file_size در پایگاه داده خود را به حداقل مجموعه %s (: در حال حاضر MB %s MB، توصیه می شود: %s MB). برای کسب اطلاعات بیشتر، لطفا یک نگاهی به %s .',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5514,6 +5516,10 @@ sub Data {
         'Query Cache Size' => 'جستجوهای کش اندازه',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'تنظیمات \'query_cache_size باید استفاده شود (بالاتر از 10 مگابایت اما نه بیش از 512 مگابایت).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'موتور ذخیره سازی پیش فرض',

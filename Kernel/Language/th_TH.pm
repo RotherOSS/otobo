@@ -32,7 +32,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D/%M/%Y';
     $Self->{DateInputFormat}     = '%D/%M/%Y';
     $Self->{DateInputFormatLong} = '%D/%M/%Y - %T';
-    $Self->{Completeness}        = 0.529001584786054;
+    $Self->{Completeness}        = 0.528750198004118;
 
     # csv separator
     $Self->{Separator}         = ',';
@@ -2620,6 +2620,7 @@ sub Data {
         'Current password' => 'รหัสผ่านปัจจุบัน',
         'New password' => 'รหัสผ่านใหม่',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 ปัจจัยโทเคน',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3097,7 +3098,6 @@ sub Data {
         'Your password' => 'รหัสผ่านของคุณ',
         'Forgot password?' => 'ลืมรหัสผ่าน?',
         'Your 2 Factor Token' => '2 ปัจจัยโทเคนของคุณ',
-        '2 Factor Token' => '2 ปัจจัยโทเคน',
         'Log In' => 'เข้าสู่ระบบ',
         'Request Account' => '',
         'Request New Password' => 'การร้องขอรหัสผ่านใหม่',
@@ -4825,6 +4825,8 @@ sub Data {
             'ข้อผิดพลาด: โปรดตรวจสอบฐานข้อมูลของคุณว่าสามารถรับแพคเกจได้มากกว่า% s MB (ปัจจุบันรับเฉพาะแพคเกจขนาด% s MB) กรุณาปรับให้เข้าการตั้งค่า max_allowed_packet ของฐานข้อมูลของคุณเพื่อหลีกเลี่ยงข้อผิดพลาด',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'ข้อผิดพลาด: กรุณาระบุค่าสำหรับ innodb_log_file_size ในฐานข้อมูลของคุณอย่างน้อย% s MB (ปัจจุบัน:% s MB แนะนำ:% s MB) สำหรับข้อมูลเพิ่มเติมโปรดดูได้ที่',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5512,6 +5514,10 @@ sub Data {
         'Query Cache Size' => 'ขนาดQueryของแคช',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'การตั้งค่า \'query_cache_size ที่ควรใช้ (มากกว่า 10 MB แต่ไม่เกิน 512 MB)',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'เครื่องมือการจัดเก็บข้อมูลเริ่มต้น',

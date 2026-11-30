@@ -38,7 +38,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y.%M.%D';
     $Self->{DateInputFormat}     = '%Y.%M.%D';
     $Self->{DateInputFormatLong} = '%Y.%M.%D - %T';
-    $Self->{Completeness}        = 0.964025356576862;
+    $Self->{Completeness}        = 0.963567242198638;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -2623,6 +2623,7 @@ sub Data {
         'Current password' => '当前密码',
         'New password' => '新密码',
         'Repeat new password' => '重复新密码',
+        '2 Factor Token' => '双因素令牌',
         'Password needs to be renewed every %s days.' => '密码需要在%s天内进行更新。',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '密码历史记录处于活动状态，您不能使用最近％s次使用的密码。',
@@ -3100,7 +3101,6 @@ sub Data {
         'Your password' => '你的密码',
         'Forgot password?' => '密码忘记?',
         'Your 2 Factor Token' => '你的双因素令牌',
-        '2 Factor Token' => '双因素令牌',
         'Log In' => '登录',
         'Request Account' => '请求账户',
         'Request New Password' => '请求新密码',
@@ -4828,6 +4828,8 @@ sub Data {
             '错误：请确认你的数据库能够接收大于%sMB的数据包（目前能够接收的最大数据包为%sMB）。为了避免程序报错，请调整数据库max_allowed_packet参数。',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '错误：请设置数据库参数innodb_log_file_size至少为%s MB（当前：%s MB，推荐：%s MB），请参阅 %s 获取更多信息。',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5515,6 +5517,10 @@ sub Data {
         'Query Cache Size' => '查询缓存大小',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             '参数\'query_cache_size\'必须设置且大于10MB小于512MB。',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => '默认的存储引擎',

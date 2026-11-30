@@ -37,7 +37,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D/%M/%Y';
     $Self->{DateInputFormat}     = '%D/%M/%Y';
     $Self->{DateInputFormatLong} = '%D/%M/%Y - %T';
-    $Self->{Completeness}        = 0.925832012678288;
+    $Self->{Completeness}        = 0.925392048154602;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -2622,6 +2622,7 @@ sub Data {
         'Current password' => 'Senha atual',
         'New password' => 'Nova senha',
         'Repeat new password' => 'Repita a nova senha',
+        '2 Factor Token' => 'Fator de 2 autenticação',
         'Password needs to be renewed every %s days.' => 'A senha precisa ser renovada a cada %s dias.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'O histórico de senha está ativo, você não pode usar uma senha que foi usada nas últimas %s vezes.',
@@ -3099,7 +3100,6 @@ sub Data {
         'Your password' => 'Sua senha',
         'Forgot password?' => 'Esqueceu a senha?',
         'Your 2 Factor Token' => 'Seu fator de 2 autenticação',
-        '2 Factor Token' => 'Fator de 2 autenticação',
         'Log In' => 'Entrar',
         'Request Account' => 'Solicitar conta',
         'Request New Password' => 'Solicitar uma nova senha',
@@ -4827,6 +4827,8 @@ sub Data {
             'Error: Certifique-se que seu banco da dados aceita pacotes com tamanho acima de %s MB (atualmente ele aceita somente até %sMB). Por Favor, ajuste o parametro max_allowed_packet do seu banco de dados, a fim de previnir erros.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Error: Defina o valor para innodb_log_file_size no seu banco de dados para, ao menos %s MB (atualmente %sMB, recomendado: %sMB). Para mais informações verifique em %s.',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5514,6 +5516,10 @@ sub Data {
         'Query Cache Size' => 'Tamanho do Cache de Consulta',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'A configuração \'query_cache_size\' deve ser usada (maior que 10 MB mas não mais que 512 MB).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Mecanismo de Armazenamento Padrão',

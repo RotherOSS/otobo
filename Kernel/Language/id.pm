@@ -32,7 +32,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D/%M/%Y';
     $Self->{DateInputFormat}     = '%D/%M/%Y';
     $Self->{DateInputFormatLong} = '%D/%M/%Y - %T';
-    $Self->{Completeness}        = 0.611093502377179;
+    $Self->{Completeness}        = 0.610803104704578;
 
     # csv separator
     $Self->{Separator}         = ',';
@@ -2619,6 +2619,7 @@ bin/otobo.Daemon.pl status\').',
         'Current password' => 'Kata sandi saat ini',
         'New password' => 'Kata sandi baru',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 faktor bukti',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3096,7 +3097,6 @@ bin/otobo.Daemon.pl status\').',
         'Your password' => 'Kata sandi anda',
         'Forgot password?' => 'Lupa kata sandi?',
         'Your 2 Factor Token' => '2 faktor bukti anda',
-        '2 Factor Token' => '2 faktor bukti',
         'Log In' => 'Masukkan',
         'Request Account' => '',
         'Request New Password' => 'Meminta kata sandi baru',
@@ -4824,6 +4824,8 @@ bin/otobo.Daemon.pl status\').',
             'Kesalahan: Pastikan database Anda menerima paket lebih dari %s MB (itu saat ini hanya menerima paket sampai %s MB). Silahkan menyesuaikan pengaturan max_allowed_packet dari database Anda untuk menghindari kesalahan.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Kesalahan: Silakan menetapkan nilai untuk innodb_log_file_size pada database Anda untuk setidaknya%s MB (saat ini: %s MB, direkomendasikan: %s MB). Untuk informasi lebih lanjut, silakan lihat di %s.',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5511,6 +5513,10 @@ bin/otobo.Daemon.pl status\').',
         'Query Cache Size' => 'Ukuran Query Cache',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'Pengaturan \'query_cache_size\' harus digunakan (lebih tinggi dari 10 MB tetapi tidak lebih dari 512 MB).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Mesin Storage default',

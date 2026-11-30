@@ -35,7 +35,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y-%M-%D';
     $Self->{DateInputFormat}     = '%Y-%M-%D';
     $Self->{DateInputFormatLong} = '%Y-%M-%D - %T';
-    $Self->{Completeness}        = 0.716640253565769;
+    $Self->{Completeness}        = 0.71629969903374;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -2621,6 +2621,7 @@ sub Data {
         'Current password' => 'Aktualne hasło',
         'New password' => 'Nowe hasło',
         'Repeat new password' => 'Powtórz nowe hasło',
+        '2 Factor Token' => 'Token weryfikacji dwuetapowej',
         'Password needs to be renewed every %s days.' => 'Hasło musi być zmienione co %s dni.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'Historia haseł jest aktywna, nie możesz ustawić hasła, które było użyte w ciągu ostatnich %s zmian.',
@@ -3098,7 +3099,6 @@ sub Data {
         'Your password' => 'Twoje hasło',
         'Forgot password?' => 'Zapomniane hasło?',
         'Your 2 Factor Token' => 'Twój token weryfikacji dwuetapowej',
-        '2 Factor Token' => 'Token weryfikacji dwuetapowej',
         'Log In' => 'Zaloguj się',
         'Request Account' => 'Prośba o utworzenie konta',
         'Request New Password' => 'Prośba o nowe hasło',
@@ -4826,6 +4826,8 @@ sub Data {
             '',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
+        'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
+            '',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>
@@ -5513,6 +5515,10 @@ sub Data {
         'Query Cache Size' => 'Rozmiar pamięci podręcznej zapytania',
         'The setting \'query_cache_size\' should be used (higher than 10 MB but not more than 512 MB).' =>
             'Parametr "query_cache_size" powinień być ustawiony (więcej niż 10 MB, ale nie więcej niż 512 MB).',
+
+        # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
+        'SQL mode NO_BACKSLASH_ESCAPES' => '',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Domyślny magazyn danych',
