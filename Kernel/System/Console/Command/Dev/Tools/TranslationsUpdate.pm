@@ -784,6 +784,8 @@ sub HandleLanguage {
             $Self->PrintError("Could not write to $SOPMFile to add $File!");
             return;
         }
+
+        $Self->Print("Added <yellow>$File</yellow> to <yellow>$SOPMFile</yellow>\n");
     }
 
     return 1;
