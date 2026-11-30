@@ -28,7 +28,7 @@ requires 'Class::ReturnValue', '== 0.55';
 requires 'CPAN::Audit', '== 20261105.001';
 
 # database of adbisories used by CPAN::Audit
-requires 'CPANSA::DB', '== 20261123.005';
+requires 'CPANSA::DB', '== 20261129.002';
 
 # needed by CPAN::Audit
 requires 'CPAN::DistnameInfo', '== 0.12';
@@ -111,7 +111,7 @@ requires 'Mozilla::CA', '== 20261020';
 requires 'Net::HTTP', '== 6.24';
 
 # needed by Kernel::System::PDF
-requires 'PDF::API2', '== 2.048';
+requires 'PDF::API2', '== 2.049';
 
 # needed by console command Dev::Tools::TranslationsUpdate
 requires 'Pod::Strip', '== 1.02';
