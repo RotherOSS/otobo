@@ -3088,6 +3088,7 @@ sub Data {
         'Current password' => 'Contrasenya actual',
         'New password' => 'Nova contrasenya',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3576,7 +3577,6 @@ sub Data {
         'Your password' => 'La seva contrasenya',
         'Forgot password?' => 'Va oblidar la seva contrasenya?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Entrar',
         'Request Account' => '',
         'Request New Password' => 'Sol·licitar una nova contrasenya',

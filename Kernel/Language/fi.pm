@@ -3090,6 +3090,7 @@ sub Data {
         'Current password' => 'Nykyinen salasana',
         'New password' => 'Uusi salasana',
         'Repeat new password' => 'Toista uusi salasana',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3578,7 +3579,6 @@ sub Data {
         'Your password' => 'Salasanasi',
         'Forgot password?' => 'Unohditko salasanasi?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Kirjaudu',
         'Request Account' => '',
         'Request New Password' => 'Pyydä uusi salasana',

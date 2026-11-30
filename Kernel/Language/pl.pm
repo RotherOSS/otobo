@@ -3092,6 +3092,7 @@ sub Data {
         'Current password' => 'Aktualne hasło',
         'New password' => 'Nowe hasło',
         'Repeat new password' => 'Powtórz nowe hasło',
+        '2 Factor Token' => 'Token weryfikacji dwuetapowej',
         'Password needs to be renewed every %s days.' => 'Hasło musi być zmienione co %s dni.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'Historia haseł jest aktywna, nie możesz ustawić hasła, które było użyte w ciągu ostatnich %s zmian.',
@@ -3580,7 +3581,6 @@ sub Data {
         'Your password' => 'Twoje hasło',
         'Forgot password?' => 'Zapomniane hasło?',
         'Your 2 Factor Token' => 'Twój token weryfikacji dwuetapowej',
-        '2 Factor Token' => 'Token weryfikacji dwuetapowej',
         'Log In' => 'Zaloguj się',
         'Request Account' => 'Prośba o utworzenie konta',
         'Request New Password' => 'Prośba o nowe hasło',

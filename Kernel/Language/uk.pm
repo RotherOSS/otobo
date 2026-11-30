@@ -3088,6 +3088,7 @@ sub Data {
         'Current password' => 'Поточний пароль',
         'New password' => 'Новий пароль',
         'Repeat new password' => '',
+        '2 Factor Token' => '2-факторний Токен',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3576,7 +3577,6 @@ sub Data {
         'Your password' => 'Ваш пароль',
         'Forgot password?' => 'Забули пароль?',
         'Your 2 Factor Token' => 'Ваш 2-факторний Токен',
-        '2 Factor Token' => '2-факторний Токен',
         'Log In' => 'Увійти',
         'Request Account' => '',
         'Request New Password' => 'Вислати новий пароль',
