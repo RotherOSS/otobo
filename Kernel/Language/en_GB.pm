@@ -2828,6 +2828,7 @@ sub Data {
         'Current password' => 'Current password',
         'New password' => 'New password',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 Factor Token',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3311,7 +3312,6 @@ sub Data {
         'Your password' => 'Your password',
         'Forgot password?' => 'Forgot password?',
         'Your 2 Factor Token' => 'Your 2 Factor Token',
-        '2 Factor Token' => '2 Factor Token',
         'Log In' => 'Log In',
         'Request Account' => '',
         'Request New Password' => 'Request New Password',

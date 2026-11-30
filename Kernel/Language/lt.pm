@@ -2825,6 +2825,7 @@ sub Data {
         'Current password' => '',
         'New password' => 'Naujas slaptažodis',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3308,7 +3309,6 @@ sub Data {
         'Your password' => 'Jūsų slaptažodis',
         'Forgot password?' => 'Pamiršote slaptažodį?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Prisijungti',
         'Request Account' => '',
         'Request New Password' => 'Prašyti naujo slaptažodžio',

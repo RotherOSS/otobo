@@ -2833,6 +2833,7 @@ sub Data {
         'Current password' => 'Mot de passe actuel',
         'New password' => 'Nouveau mot de passe',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3316,7 +3317,6 @@ sub Data {
         'Your password' => 'Votre mot de passe',
         'Forgot password?' => 'Mot de passe oublié?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Connexion',
         'Request Account' => '',
         'Request New Password' => 'Demander un nouveau mot de passe',

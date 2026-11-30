@@ -2831,6 +2831,7 @@ sub Data {
         'Current password' => 'Sadašnja lozinka',
         'New password' => 'Nova lozinka',
         'Repeat new password' => '',
+        '2 Factor Token' => 'Dvofaktorski token',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3314,7 +3315,6 @@ sub Data {
         'Your password' => 'Vaša lozinka',
         'Forgot password?' => 'Zaboravili ste lozinku?',
         'Your 2 Factor Token' => 'Vaš dvofaktorski token',
-        '2 Factor Token' => 'Dvofaktorski token',
         'Log In' => 'Prijavljivanje',
         'Request Account' => '',
         'Request New Password' => 'Zahtev za novu lozinku',

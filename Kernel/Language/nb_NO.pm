@@ -2833,6 +2833,7 @@ sub Data {
         'Current password' => 'Nåværende passord',
         'New password' => 'Nytt passord',
         'Repeat new password' => 'Gjenta nytt passord',
+        '2 Factor Token' => 'Tofaktor-token',
         'Password needs to be renewed every %s days.' => 'Passordet må fornyes hver %s dag.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'Passordhistorikken er aktiv, du kan ikke bruke et passord som ble brukt de siste %s gangene.',
@@ -3316,7 +3317,6 @@ sub Data {
         'Your password' => 'Ditt passord',
         'Forgot password?' => 'Glemt passordet?',
         'Your 2 Factor Token' => 'Ditt 2-faktor-token',
-        '2 Factor Token' => 'Tofaktor-token',
         'Log In' => 'Logg inn',
         'Request Account' => 'Be om konto',
         'Request New Password' => 'Be om nytt passord',

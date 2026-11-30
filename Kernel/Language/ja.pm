@@ -2828,6 +2828,7 @@ sub Data {
         'Current password' => '現在のパスワード',
         'New password' => '新しいパスワード',
         'Repeat new password' => 'パスワードの再入力',
+        '2 Factor Token' => '2要素認証',
         'Password needs to be renewed every %s days.' => 'パスワードは %s 日毎に更新してください。',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'パスワードの履歴が有効となっています。同じパスワードを %s 回使用できません。',
@@ -3311,7 +3312,6 @@ sub Data {
         'Your password' => 'パスワード',
         'Forgot password?' => 'パスワードを忘れましたか？',
         'Your 2 Factor Token' => '2要素認証',
-        '2 Factor Token' => '2要素認証',
         'Log In' => 'ログイン',
         'Request Account' => 'アカウント',
         'Request New Password' => '新規パスワードを申請',

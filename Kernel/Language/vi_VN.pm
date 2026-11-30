@@ -2824,6 +2824,7 @@ sub Data {
         'Current password' => 'Mật khẩu hiện tại',
         'New password' => 'Mật khẩu mới',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3307,7 +3308,6 @@ sub Data {
         'Your password' => '',
         'Forgot password?' => '',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Đăng nhập',
         'Request Account' => '',
         'Request New Password' => '',

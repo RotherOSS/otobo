@@ -2825,6 +2825,7 @@ sub Data {
         'Current password' => 'Mevcut parola',
         'New password' => 'Yeni parola',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3308,7 +3309,6 @@ sub Data {
         'Your password' => 'parolanız',
         'Forgot password?' => 'Parolanızı unuttunuz mu?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Giriş',
         'Request Account' => '',
         'Request New Password' => 'Yeni Parola Talep Et',

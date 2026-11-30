@@ -2827,6 +2827,7 @@ sub Data {
         'Current password' => 'वर्तमान कूटशब्द',
         'New password' => 'नया कूटशब्द',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3310,7 +3311,6 @@ sub Data {
         'Your password' => 'आपका कूटशब्द',
         'Forgot password?' => 'कूटशब्द भूल गए?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'प्रवेश',
         'Request Account' => '',
         'Request New Password' => 'नए कूटशब्द के लिए अनुरोध करे',

@@ -2831,6 +2831,7 @@ sub Data {
         'Current password' => 'סיסמה נוכחית',
         'New password' => 'סיסמה חדשה',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3314,7 +3315,6 @@ sub Data {
         'Your password' => 'הסיסמה שלך',
         'Forgot password?' => 'שכחת סיסמה?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'התחבר',
         'Request Account' => '',
         'Request New Password' => 'בקש סיסמה חדשה',

@@ -2830,6 +2830,7 @@ sub Data {
         'Current password' => 'Senha atual',
         'New password' => 'Nova senha',
         'Repeat new password' => 'Repita a nova senha',
+        '2 Factor Token' => 'Fator de 2 autenticação',
         'Password needs to be renewed every %s days.' => 'A senha precisa ser renovada a cada %s dias.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'O histórico de senha está ativo, você não pode usar uma senha que foi usada nas últimas %s vezes.',
@@ -3313,7 +3314,6 @@ sub Data {
         'Your password' => 'Sua senha',
         'Forgot password?' => 'Esqueceu a senha?',
         'Your 2 Factor Token' => 'Seu fator de 2 autenticação',
-        '2 Factor Token' => 'Fator de 2 autenticação',
         'Log In' => 'Entrar',
         'Request Account' => 'Solicitar conta',
         'Request New Password' => 'Solicitar uma nova senha',

@@ -2828,6 +2828,7 @@ sub Data {
         'Current password' => 'Neno la siri la sasa',
         'New password' => 'Neno jipya la siri',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3311,7 +3312,6 @@ sub Data {
         'Your password' => 'Neno lako la siri',
         'Forgot password?' => 'Umesahau neno la siri?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => 'Ingia',
         'Request Account' => '',
         'Request New Password' => 'Ombi la neno jipya la siri',

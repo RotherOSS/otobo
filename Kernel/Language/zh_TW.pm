@@ -2827,6 +2827,7 @@ sub Data {
         'Current password' => '當前密碼',
         'New password' => '新密碼',
         'Repeat new password' => '',
+        '2 Factor Token' => '',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3311,7 +3312,6 @@ sub Data {
         'Your password' => '您的密碼',
         'Forgot password?' => '密碼遺忘?',
         'Your 2 Factor Token' => '',
-        '2 Factor Token' => '',
         'Log In' => '登錄',
         'Request Account' => '',
         'Request New Password' => '請求新密碼',

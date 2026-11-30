@@ -37,7 +37,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y-%M-%D';
     $Self->{DateInputFormat}     = '%Y-%M-%D';
     $Self->{DateInputFormatLong} = '%Y-%M-%D - %T';
-    $Self->{Completeness}        = 0.999404141218531;
+    $Self->{Completeness}        = 0.999851035304633;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -2830,6 +2830,7 @@ sub Data {
         'Current password' => 'Jelenlegi jelszó',
         'New password' => 'Új jelszó',
         'Repeat new password' => 'Új jelszó ismétlése',
+        '2 Factor Token' => 'Kétlépcsős token',
         'Password needs to be renewed every %s days.' => 'A jelszót %s naponta meg kell újítani.',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             'A jelszóelőzmény aktív, nem használhat olyan jelszót, amely az elmúlt %s alkalommal használva volt.',
@@ -3313,7 +3314,6 @@ sub Data {
         'Your password' => 'A jelszava',
         'Forgot password?' => 'Elfelejtette a jelszót?',
         'Your 2 Factor Token' => 'Az Ön kétlépcsős tokenje',
-        '2 Factor Token' => 'Kétlépcsős token',
         'Log In' => 'Bejelentkezés',
         'Request Account' => 'Fiók kérése',
         'Request New Password' => 'Új jelszó kérése',
@@ -5902,8 +5902,8 @@ sub Data {
             'A „query_cache_size” beállítást használni kell (nagyobb mint 10 MB, de nem több mint 512 MB).',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/SQLModeNoBackslashEscapes.pm
-        'SQL mode NO_BACKSLASH_ESCAPES' => '',
-        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => '',
+        'SQL mode NO_BACKSLASH_ESCAPES' => 'NO_BACKSLASH_ESCAPES SQL-mód',
+        'The SQL mode NO_BACKSLASH_ESCAPES must be turned off.' => 'A NO_BACKSLASH_ESCAPES SQL-módot ki kell kapcsolni.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/StorageEngine.pm
         'Default Storage Engine' => 'Alapértelmezett tárolómotor',
@@ -7041,7 +7041,7 @@ Az Ön ügyfélszolgálati csapata
         'Allows the administrators to login as other users, via the users administration panel.' =>
             'Lehetővé teszi az adminisztrátoroknak, hogy más felhasználóként lépjenek be a felhasználók adminisztrációs paneljén keresztül.',
         'Allows the use of invalid agents in individual-related stats.' =>
-            '',
+            'Lehetővé teszi az érvénytelen ügyintézők használatát az egyénhez kapcsolódó statisztikákban.',
         'Allows to save current work as draft in the close ticket screen of the agent interface.' =>
             'Lehetővé teszi az aktuális munka elmentését piszkozatként az ügyintézői felület jegylezárás képernyőjén.',
         'Allows to save current work as draft in the email outbound screen of the agent interface.' =>

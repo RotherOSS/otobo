@@ -2828,6 +2828,7 @@ sub Data {
         'Current password' => 'รหัสผ่านปัจจุบัน',
         'New password' => 'รหัสผ่านใหม่',
         'Repeat new password' => '',
+        '2 Factor Token' => '2 ปัจจัยโทเคน',
         'Password needs to be renewed every %s days.' => '',
         'Password history is active, you can\'t use a password which was used the last %s times.' =>
             '',
@@ -3311,7 +3312,6 @@ sub Data {
         'Your password' => 'รหัสผ่านของคุณ',
         'Forgot password?' => 'ลืมรหัสผ่าน?',
         'Your 2 Factor Token' => '2 ปัจจัยโทเคนของคุณ',
-        '2 Factor Token' => '2 ปัจจัยโทเคน',
         'Log In' => 'เข้าสู่ระบบ',
         'Request Account' => '',
         'Request New Password' => 'การร้องขอรหัสผ่านใหม่',
