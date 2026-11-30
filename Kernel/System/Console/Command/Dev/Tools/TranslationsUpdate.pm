@@ -719,36 +719,71 @@ sub HandleLanguage {
 
     # check if we are dealing with a package and need to edit the .sopm
     if ( $IsSubTranslation && $IsNewFile ) {
-        my $File = "Kernel/Language/${Language}_$Module.pm",
+        my $MainObject = $Kernel::OM->Get('Kernel::System::Main');
 
-        my ($SOPMFile) = $Kernel::OM->Get('Kernel::System::Main')->DirectoryRead(
+        my $File = "Kernel/Language/${Language}_$Module.pm";
+
+        my ($SOPMFile) = $MainObject->DirectoryRead(
             Directory => $ModuleDirectory,
             Filter    => '*.sopm',
         );
-    
+
         if ( !$SOPMFile ) {
             $Self->PrintError("Could not find a .sopm file to add $File to!");
             return;
         }
-    
-        my $MainObject = $Kernel::OM->Get('Kernel::System::Main');
-    
+
         my $ContentRef = $MainObject->FileRead(
             Location => $SOPMFile,
             Mode     => 'utf8',
         );
-   
+
         if ( !$ContentRef ) {
             $Self->PrintError("Could not open $SOPMFile while trying to add $File!");
             return;
         }
-    
+
         my $Content = ${$ContentRef};
-    
+
         # check if the file already exists
         return 1 if $Content =~ m{ Location="\Q$File\E" }xms;
-    
-        # TODO find first file line and then first lexicographically greater line - 1
+
+        # find the first lexicographically greater file list line
+        my @Lines = split /\n/, $Content, -1;
+        my $FileIndex;
+
+        LINE:
+        for my $Index ( 0 .. $#Lines ) {
+            next LINE if $Lines[$Index] !~ m{ ^ \s* <File \s .* Location="([^"]+)" }xms;
+
+            if ( $1 gt $File ) {
+                $FileIndex = $Index;
+                last LINE;
+            }
+
+            $FileIndex = $Index + 1;
+        }
+
+        if ( !$FileIndex ) {
+            $Self->PrintError("Could not find suitable location in $SOPMFile to add $File!");
+            return;
+        }
+
+        # reassemble new .sopm content
+        $Content = join "\n", @Lines[ 0 .. $FileIndex - 1 ],
+                   "        <File Permission=\"660\" Location=\"$File\"/>",
+                   @Lines[ $FileIndex .. $#Lines ];
+
+        my $Success = $MainObject->FileWrite(
+            Location => $SOPMFile,
+            Content  => \$Content,
+            Mode     => 'utf8',
+        );
+
+        if ( !$Success ) {
+            $Self->PrintError("Could not write to $SOPMFile to add $File!");
+            return;
+        }
     }
 
     return 1;
