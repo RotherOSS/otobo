@@ -1283,10 +1283,10 @@ DISTRIBUTIONS
       base 0
       strict 0
       warnings 0
-  Email-Address-XS-1.05
-    pathname: P/PA/PALI/Email-Address-XS-1.05.tar.gz
+  Email-Address-XS-1.06
+    pathname: P/PA/PALI/Email-Address-XS-1.06.tar.gz
     provides:
-      Email::Address::XS 1.05
+      Email::Address::XS 1.06
     requirements:
       Carp 0
       Exporter 0
@@ -4298,11 +4298,11 @@ DISTRIBUTIONS
       strict 0
       vars 0
       warnings 0
-  XML-Parser-2.59
-    pathname: T/TO/TODDR/XML-Parser-2.59.tar.gz
+  XML-Parser-2.61
+    pathname: T/TO/TODDR/XML-Parser-2.61.tar.gz
     provides:
-      XML::Parser 2.59
-      XML::Parser::Expat 2.59
+      XML::Parser 2.61
+      XML::Parser::Expat 2.61
       XML::Parser::Style::Debug undef
       XML::Parser::Style::Objects undef
       XML::Parser::Style::Stream undef
