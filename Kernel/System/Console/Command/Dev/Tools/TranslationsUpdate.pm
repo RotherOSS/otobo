@@ -771,8 +771,8 @@ sub HandleLanguage {
 
         # reassemble new .sopm content
         $Content = join "\n", @Lines[ 0 .. $FileIndex - 1 ],
-                   "        <File Permission=\"660\" Location=\"$File\"/>",
-                   @Lines[ $FileIndex .. $#Lines ];
+            "        <File Permission=\"660\" Location=\"$File\"/>",
+            @Lines[ $FileIndex .. $#Lines ];
 
         my $Success = $MainObject->FileWrite(
             Location => $SOPMFile,
