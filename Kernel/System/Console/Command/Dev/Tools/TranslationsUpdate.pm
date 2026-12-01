@@ -634,7 +634,7 @@ sub HandleLanguage {
         },
     );
     if ( $TranslitLanguagesMap{$Language} ) {
-        $TranslitObject             = new Lingua::Translit( $TranslitLanguagesMap{$Language}->{TranslitTable} );    ## no critic qw(Objects::ProhibitIndirectSyntax)
+        $TranslitObject             = Lingua::Translit->new( $TranslitLanguagesMap{$Language}->{TranslitTable} );
         $TranslitLanguageCoreObject = Kernel::Language->new(
             UserLanguage    => $TranslitLanguagesMap{$Language}->{SourceLanguage},
             TranslationFile => 1,
@@ -1061,13 +1061,12 @@ EOF
     else {
 
         open( my $In, '<', $Param{LanguageFile} ) || die "Can't open: $Param{LanguageFile}\n";    ## no critic qw(InputOutput::RequireBriefOpen OTOBO::ProhibitOpen)
-        while (<$In>) {
-            my $Line = $_;
+        while ( my $Line = <$In> ) {
             $Kernel::OM->Get('Kernel::System::Encode')->EncodeInput( \$Line );
             if ( !$MetaData{DataPrinted} ) {
                 $NewOut .= $Line;
             }
-            if ( $_ =~ /\$\$START\$\$/ && !$MetaData{DataPrinted} ) {
+            if ( $Line =~ /\$\$START\$\$/ && !$MetaData{DataPrinted} ) {
                 $MetaData{DataPrinted} = 1;
 
                 $NewOut .= "    # possible charsets\n";
@@ -1112,7 +1111,7 @@ EOF
                 $NewOut .= $JSData . "\n";
             }
 
-            if ( $_ =~ /\$\$STOP\$\$/ ) {
+            if ( $Line =~ /\$\$STOP\$\$/ ) {
                 $NewOut .= $Line;
                 $MetaData{DataPrinted} = 0;
             }
