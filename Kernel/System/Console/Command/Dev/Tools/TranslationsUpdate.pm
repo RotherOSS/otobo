@@ -215,6 +215,9 @@ sub HandleLanguage {
 
     my $WritePOT = $Param{WritePO} || -e $TargetPOTFile;
 
+    # remember to add new package language files to the .sopm later
+    my $IsNewFile = !-e $TargetFile;
+
     if ( !-w $TargetFile ) {
         if ( -w $TargetPOFile || $Self->GetOption('language') ) {
             $Self->Print(
@@ -728,6 +731,77 @@ sub HandleLanguage {
         UsedInJS           => \%UsedInJS,
     );
 
+    # check if we are dealing with a package and need to edit the .sopm
+    if ( $IsSubTranslation && $IsNewFile ) {
+        my $MainObject = $Kernel::OM->Get('Kernel::System::Main');
+
+        my $File = "Kernel/Language/${Language}_$Module.pm";
+
+        my ($SOPMFile) = $MainObject->DirectoryRead(
+            Directory => $ModuleDirectory,
+            Filter    => '*.sopm',
+        );
+
+        if ( !$SOPMFile ) {
+            $Self->PrintError("Could not find a .sopm file to add $File to!");
+            return;
+        }
+
+        my $ContentRef = $MainObject->FileRead(
+            Location => $SOPMFile,
+            Mode     => 'utf8',
+        );
+
+        if ( !$ContentRef ) {
+            $Self->PrintError("Could not open $SOPMFile while trying to add $File!");
+            return;
+        }
+
+        my $Content = ${$ContentRef};
+
+        # check if the file already exists
+        return 1 if $Content =~ m{ Location="\Q$File\E" }xms;
+
+        # find the first lexicographically greater file list line
+        my @Lines = split /\n/, $Content, -1;
+        my $FileIndex;
+
+        LINE:
+        for my $Index ( 0 .. $#Lines ) {
+            next LINE if $Lines[$Index] !~ m{ ^ \s* <File \s .* Location="([^"]+)" }xms;
+
+            if ( $1 gt $File ) {
+                $FileIndex = $Index;
+                last LINE;
+            }
+
+            $FileIndex = $Index + 1;
+        }
+
+        if ( !$FileIndex ) {
+            $Self->PrintError("Could not find suitable location in $SOPMFile to add $File!");
+            return;
+        }
+
+        # reassemble new .sopm content
+        $Content = join "\n", @Lines[ 0 .. $FileIndex - 1 ],
+            "        <File Permission=\"660\" Location=\"$File\"/>",
+            @Lines[ $FileIndex .. $#Lines ];
+
+        my $Success = $MainObject->FileWrite(
+            Location => $SOPMFile,
+            Content  => \$Content,
+            Mode     => 'utf8',
+        );
+
+        if ( !$Success ) {
+            $Self->PrintError("Could not write to $SOPMFile to add $File!");
+            return;
+        }
+
+        $Self->Print("Added <yellow>$File</yellow> to <yellow>$SOPMFile</yellow>\n");
+    }
+
     return 1;
 }
 
@@ -1001,14 +1075,13 @@ EOF
     else {
 
         open( my $In, '<', $Param{LanguageFile} ) || die "Can't open: $Param{LanguageFile}\n";    ## no critic qw(InputOutput::RequireBriefOpen OTOBO::ProhibitOpen)
-                                                                                                  # TODO: it is not obvious why both $Line and $_ are used in this block
-        while (<$In>) {
-            my $Line = $_;
+        while ( my $Line = <$In> ) {
             $Kernel::OM->Get('Kernel::System::Encode')->EncodeInput( \$Line );
+
             if ( !$MetaData{DataPrinted} ) {
                 $NewOut .= $Line;
             }
-            if ( $_ =~ /\$\$START\$\$/ && !$MetaData{DataPrinted} ) {
+            if ( $Line =~ /\$\$START\$\$/ && !$MetaData{DataPrinted} ) {
                 $MetaData{DataPrinted} = 1;
 
                 $NewOut .= "    # possible charsets\n";
@@ -1053,7 +1126,7 @@ EOF
                 $NewOut .= $JSData . "\n";
             }
 
-            if ( $_ =~ /\$\$STOP\$\$/ ) {
+            if ( $Line =~ /\$\$STOP\$\$/ ) {
                 $NewOut .= $Line;
                 $MetaData{DataPrinted} = 0;
             }
