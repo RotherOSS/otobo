@@ -33,7 +33,7 @@ All ticket search functions.
 
 =head2 TicketSearch()
 
-To find tickets in your system.
+finds tickets in your system.
 
     my @TicketIDs = $TicketObject->TicketSearch(
         # result (optional, default is 'HASH')
