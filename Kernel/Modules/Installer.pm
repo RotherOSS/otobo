@@ -330,19 +330,25 @@ sub Run {    ## no critic qw(Subroutines::RequireFinalReturn)
                     InstallType         => $DBInstallType,
                     DefaultDBUser       => $DBInstallType eq 'CreateDB' ? 'root' : 'otobo',
                     PasswordExplanation => $PasswordExplanation,
+                    DatabaseHost        => $ConfigObject->Get('DatabaseHost'),
                 },
             );
             if ( $DBInstallType eq 'CreateDB' ) {
                 $LayoutObject->Block(
                     Name => 'DatabaseMySQLCreate',
                     Data => {
-                        Password => $GeneratedPassword,
+                        Database     => $ConfigObject->Get('Database'),
+                        DatabaseUser => $ConfigObject->Get('DatabaseUser'),
+                        Password     => $GeneratedPassword,
                     },
                 );
             }
             else {
                 $LayoutObject->Block(
                     Name => 'DatabaseMySQLUseExisting',
+                    Data => {
+                        Database => $ConfigObject->Get('Database'),
+                    },
                 );
             }
 
@@ -370,19 +376,25 @@ sub Run {    ## no critic qw(Subroutines::RequireFinalReturn)
                     Step          => $StepCounter,
                     InstallType   => $DBInstallType,
                     DefaultDBUser => $DBInstallType eq 'CreateDB' ? 'postgres' : 'otobo',
+                    DatabaseHost  => $ConfigObject->Get('DatabaseHost'),
                 },
             );
             if ( $DBInstallType eq 'CreateDB' ) {
                 $LayoutObject->Block(
                     Name => 'DatabasePostgreSQLCreate',
                     Data => {
-                        Password => $GeneratedPassword,
+                        Database     => $ConfigObject->Get('Database'),
+                        DatabaseUser => $ConfigObject->Get('DatabaseUser'),
+                        Password     => $GeneratedPassword,
                     },
                 );
             }
             else {
                 $LayoutObject->Block(
                     Name => 'DatabasePostgreSQLUseExisting',
+                    Data => {
+                        Database => $ConfigObject->Get('Database'),
+                    },
                 );
             }
 
