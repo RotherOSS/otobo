@@ -41,24 +41,25 @@ sub new {
     $Self->{IncludeInvalid} = $Preferences{ $Self->{PrefKeyIncludeInvalid} };
 
     # get the dynamic fields for ticket object
-    my $DynamicField = $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
-        Valid      => 1,
-        ObjectType => ['Ticket'],
-    );
+    my @DynamicField = @{
+        $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
+            Valid      => 1,
+            ObjectType => ['Ticket'],
+        )
+    };
 
-    # TODO Adjust GenericAgent module to handle multivalue and set fields correctly
-    $DynamicField->@* = grep { !$_->{Config}{MultiValue} && $_->{FieldType} !~ /^Set|Lens$/ } $DynamicField->@*;
+    # TODO Adjust GenericAgent module to handle multivalue, set and reference fields correctly
+    @DynamicField = grep { !$_->{Config}{MultiValue} && $_->{FieldType} !~ /^(Set|Lens)$/ } @DynamicField;
 
-    # TODO Adjust GenericAgent module to handle reference fields correctly
-    $DynamicField->@* = grep {
+    @DynamicField = grep {
         my $IsReferenceField = $Kernel::OM->Get('Kernel::System::DynamicField::Backend')->HasBehavior(
             DynamicFieldConfig => $_,
             Behavior           => 'IsReferenceField',
         );
         !$IsReferenceField
-    } $DynamicField->@*;
+    } @DynamicField;
 
-    $Self->{DynamicField} = $DynamicField;
+    $Self->{DynamicField} = \@DynamicField;
 
     return $Self;
 }
@@ -446,12 +447,7 @@ sub Run {
                 Behavior           => 'IsACLReducible',
             );
 
-            my $IsScriptField = $DynamicFieldBackendObject->HasBehavior(
-                DynamicFieldConfig => $DynamicFieldConfig,
-                Behavior           => 'IsScriptField',
-            );
-
-            if ( $IsACLReducible && !$IsScriptField ) {
+            if ($IsACLReducible) {
 
                 # Get PossibleValues.
                 my $PossibleValues = $DynamicFieldBackendObject->PossibleValuesGet(
