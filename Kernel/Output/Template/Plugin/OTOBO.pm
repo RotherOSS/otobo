@@ -77,7 +77,17 @@ sub new {
     Scalar::Util::weaken($LayoutObject);
 
     my $ConfigFunction = sub {
-        return $Kernel::OM->Get('Kernel::Config')->Get(@_);
+        my $ConfigKey = shift @_;
+
+        return unless defined $ConfigKey;
+
+        # blacklist contains sensitive keys from Kernel/Config.pm and Kernel/Config/Defaults.pm
+        #   intention is a distinction between system administrator and OTOBO administrator
+        return if $ConfigKey =~ /^Auth/;
+        return if $ConfigKey =~ /^Customer::Auth/;
+        return if $ConfigKey =~ /^Database/;
+
+        return $Kernel::OM->Get('Kernel::Config')->Get($ConfigKey);
     };
 
     my $EnvFunction = sub {
