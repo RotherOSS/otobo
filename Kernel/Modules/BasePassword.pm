@@ -164,7 +164,13 @@ sub Run {
         );
 
         # clear *all* sessions for this user (issue #3440)
-        if ( !$AuthSessionObject->RemoveSessionByUser( UserLogin => $UserData{UserLogin} ) ) {
+        if (
+            !$AuthSessionObject->RemoveSessionByUser(
+                UserLogin => $UserData{UserLogin},
+                UserType  => $FrontendType eq 'Agent' ? 'User' : 'Customer',
+            )
+            )
+        {
             $LayoutObject->FatalError(
                 Message => Translatable('Can`t remove SessionID.'),
                 Comment => Translatable('Please contact the administrator.'),

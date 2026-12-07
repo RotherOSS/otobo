@@ -193,7 +193,13 @@ sub Run {
             my %UserData = $UserObject->GetUserData( UserID => $Self->{CurrentUserID} );
 
             my $AuthSessionObject = $Kernel::OM->Get('Kernel::System::AuthSession');
-            if ( !$AuthSessionObject->RemoveSessionByUser( UserLogin => $UserData{UserLogin} ) ) {
+            if (
+                !$AuthSessionObject->RemoveSessionByUser(
+                    UserLogin => $UserData{UserLogin},
+                    UserType  => 'User',
+                )
+                )
+            {
 
                 $Kernel::OM->Get('Kernel::System::Log')->Log(
                     Priority => 'error',

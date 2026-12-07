@@ -222,6 +222,7 @@ sub Run {
                         FunctionName   => 'RemoveSessionByUser',
                         FunctionParams => {
                             UserLogin => $OldUserLogin,
+                            UserType  => 'User',
                         },
                     );
                 }
