@@ -498,36 +498,36 @@ my @ByteArrayTests = (
         ExceptionUTF8FLag => qr/malformed or illegal unicode character/,                              # also not accepted by JSON::XS
     },
     {
-        Line              => __LINE__,
-        Name              => '𐀀 - U+10000 - F0 90 80 80 - LINEAR B SYLLABLE B008 A in CESU-8',
-        Hex               => 'ED AE 80 + ED B0 80',
-        ExpectedUtf8Off   => qq{"\x{ED}\x{AE}\x{80}\x{ED}\x{B0}\x{80}"},
-        ExceptionUTF8FLag => qr/malformed or illegal unicode character/,
-        ExpectedJsonXS    => qq{"\x{db80}\x{dc00}"},
+        Line            => __LINE__,
+        Name            => '𐀀 - U+10000 - F0 90 80 80 - LINEAR B SYLLABLE B008 A in CESU-8',
+        Hex             => 'ED A0 80 + ED B0 80',                                                     # high and low surrogated U+D800 and U+DC00
+        ExpectedUtf8Off => qq{"\x{ED}\x{A0}\x{80}\x{ED}\x{B0}\x{80}"},
+        ExpectedUtf8On  => qq{"𐀀"},                                                                   # surrogate pairs are combined to a proper code point
+        ExpectedJsonXS  => qq{"\x{d800}\x{dc00}"},                                                    # surrogate pair is not combined, invalid UTF-8
     },
     {
-        Line              => __LINE__,
-        Name              => 'reversed surrogate pair for 𐀀',
-        Hex               => 'ED B0 80 + ED AE 80 ',
-        ExpectedUtf8Off   => qq{"\x{ED}\x{B0}\x{80}\x{ED}\x{AE}\x{80}"},
-        ExceptionUTF8FLag => qr/malformed or illegal unicode character/,
-        ExpectedJsonXS    => qq{"\x{dc00}\x{db80}"},
+        Line            => __LINE__,
+        Name            => 'reversed surrogate pair for 𐀀',
+        Hex             => 'ED B0 80 + ED A0 80 ',
+        ExpectedUtf8Off => qq{"\x{ED}\x{B0}\x{80}\x{ED}\x{A0}\x{80}"},
+        ExpectedUtf8On  => qq{"\x{fffd}\x{fffd}"},                                                    # two replacement characters, because high and low is swapped
+        ExpectedJsonXS  => qq{"\x{dc00}\x{d800}"},                                                    # not combined by JSON::XS
     },
     {
-        Line              => __LINE__,
-        Name              => 'a lone high surrogate',
-        Hex               => 'ED AE 80',
-        ExpectedUtf8Off   => qq{"\x{ED}\x{AE}\x{80}"},
-        ExceptionUTF8FLag => qr/malformed or illegal unicode character/,
-        ExpectedJsonXS    => qq{"\x{db80}"},
+        Line            => __LINE__,
+        Name            => 'a lone high surrogate',
+        Hex             => 'ED AE 80',
+        ExpectedUtf8Off => qq{"\x{ED}\x{AE}\x{80}"},
+        ExpectedUtf8On  => qq{"\x{fffd}"},                                                            # one replacement character, because high byte is replaced
+        ExpectedJsonXS  => qq{"\x{db80}"},
     },
     {
-        Line              => __LINE__,
-        Name              => 'a lone low surrogate',
-        Hex               => 'ED B0 80',
-        ExpectedUtf8Off   => qq{"\x{ED}\x{B0}\x{80}"},
-        ExceptionUTF8FLag => qr/malformed or illegal unicode character/,
-        ExpectedJsonXS    => qq{"\x{dc00}"},
+        Line            => __LINE__,
+        Name            => 'a lone low surrogate',
+        Hex             => 'ED B0 80',
+        ExpectedUtf8Off => qq{"\x{ED}\x{B0}\x{80}"},
+        ExpectedUtf8On  => qq{"\x{fffd}"},                                                            # one replacement character, because low byte is replaced
+        ExpectedJsonXS  => qq{"\x{dc00}"},
     },
 );
 
