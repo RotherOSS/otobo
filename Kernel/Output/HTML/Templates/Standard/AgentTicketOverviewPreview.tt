@@ -133,7 +133,7 @@
 [% RenderBlockStart("CustomerID") %]
                                 <label>[% Translate("Customer ID") | html %]</label>
 [% RenderBlockStart("CustomerIDRW") %]
-                                <div title="[% Data.CustomerID | html %]"><a href="[% Config("CustomerDBLink") | Interpolate %]" class="AsPopup PopupType_TicketAction" [% Config("CustomerDBLinkTarget") %]>[% Data.CustomerID | html %]</a></div>
+                                <div title="[% Data.CustomerID | html %]"><a href="[% Config("CustomerDBLink") | Interpolate | html %]" class="AsPopup PopupType_TicketAction" [% Config("CustomerDBLinkTarget") %]>[% Data.CustomerID | html %]</a></div>
 [% RenderBlockEnd("CustomerIDRW") %]
 [% RenderBlockStart("CustomerIDRO") %]
                                 <div title="[% Data.CustomerID | html %]">[% Data.CustomerID | html %]</div>
@@ -179,7 +179,7 @@
                             <td>
                                 <label>[% Translate(Data.Label) | html %]</label>
 [% RenderBlockStart("DynamicFieldTableRowRecordLink") %]
-                                <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
+                                <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate | html %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
 [% RenderBlockEnd("DynamicFieldTableRowRecordLink") %]
 [% RenderBlockStart("DynamicFieldTableRowRecordPlain") %]
                                 <div title="[% Data.Title | html %]"><span>[% Data.Value %]</span></div>
@@ -197,7 +197,7 @@
 #                        <td>
 #                            <label>[% Translate(Data.Label) | html %]</label>
 #[% RenderBlockStart("DynamicField_Field1_TableRowRecordLink") %]
-#                            <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
+#                            <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate | html %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
 #[% RenderBlockEnd("DynamicField_Field1_TableRowRecordLink") %]
 #[% RenderBlockStart("DynamicField_Field1_TableRowRecordPlain") %]
 #                            <div title="[% Data.Title | html %]"><span>[% Data.Value %]</span></div>
@@ -210,7 +210,7 @@
 #                        <td>
 #                            <label>[% Translate(Data.Label) | html %]</label>
 #[% RenderBlockStart("DynamicField_Field2_TableRowRecordLink") %]
-#                            <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
+#                            <div title="[% Data.Title | html %]"><a href="[% Data.Link | Interpolate | html %]" target="_blank" class="DynamicFieldLink">[% Data.Value %]</a></div>
 #[% RenderBlockEnd("DynamicField_Field2_TableRowRecordLink") %]
 #[% RenderBlockStart("DynamicField_Field2_TableRowRecordPlain") %]
 #                            <div title="[% Data.Title | html %]"><span>[% Data.Value %]</span></div>

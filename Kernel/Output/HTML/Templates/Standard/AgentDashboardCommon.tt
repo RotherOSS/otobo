@@ -133,7 +133,7 @@
         <ul class="Actions">
 [% RenderBlockStart("MainMenuItem") %]
             <li>
-                <a href="[% Data.Link | Interpolate %]">
+                <a href="[% Data.Link | Interpolate | html %]">
                     [% Translate(Data.Name) | html %]
                 </a>
             </li>
