@@ -15,7 +15,7 @@
 # --
 <div class="oooTicketList">
 [% RenderBlockStart("Ticket") %]
-    <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketNumber=[% Data.TicketNumber | uri %]" class="oooTicketListItem">
+    <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketNumber=[% Data.TicketNumber | uri %]" class="oooTicketListItem ColoredLink">
         <div class="oooTicketItemDesc">
             <h3 class="oooTIDTitle">[% Data.Subject | html %]</h3>
             <p class="oooTIDNumber ooo12g">[% Config('Ticket::Hook') %][% Config('Ticket::HookDivider') %][% Data.TicketNumber | html %]</p>
