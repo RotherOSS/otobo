@@ -385,6 +385,9 @@ sub EditAction {
     my $LayoutObject = $Kernel::OM->Get('Kernel::Output::HTML::Layout');
     my $ParamObject  = $Kernel::OM->Get('Kernel::System::Web::Request');
 
+    # challenge token check for write action
+    $LayoutObject->ChallengeTokenCheck();
+
     my %Errors;
 
     my $Stat = $Kernel::OM->Get('Kernel::System::Stats')->StatsGet(
@@ -453,7 +456,10 @@ sub EditAction {
             # This part is only needed if the block time is selected
             # perhaps a separate function is better
             my %Time;
-            $Data{UseAsXvalue}[0]{TimeScaleCount} = $ParamObject->GetParam( Param => $SelectedElement . 'TimeScaleCount' ) || 1;
+            $Data{UseAsXvalue}[0]{TimeScaleCount} = $ParamObject->GetParam(
+                Param => $SelectedElement . 'TimeScaleCount',
+                Check => 'positive_integer',
+            ) || 1;
             my $TimeSelect = $ParamObject->GetParam( Param => $SelectedElement . 'TimeSelect' ) || 'Absolut';
 
             if ( $TimeSelect eq 'Absolut' ) {
@@ -502,10 +508,12 @@ sub EditAction {
                     Param => $SelectedElement . 'TimeRelativeUnit'
                 );
                 $Data{UseAsXvalue}[0]{TimeRelativeCount} = $ParamObject->GetParam(
-                    Param => $SelectedElement . 'TimeRelativeCount'
+                    Param => $SelectedElement . 'TimeRelativeCount',
+                    Check => 'positive_integer',
                 );
                 $Data{UseAsXvalue}[0]{TimeRelativeUpcomingCount} = $ParamObject->GetParam(
-                    Param => $SelectedElement . 'TimeRelativeUpcomingCount'
+                    Param => $SelectedElement . 'TimeRelativeUpcomingCount',
+                    Check => 'positive_integer',
                 );
             }
         }
@@ -541,7 +549,8 @@ sub EditAction {
 
                 # for working with extended time
                 $Data{UseAsValueSeries}[$Index]{TimeScaleCount} = $ParamObject->GetParam(
-                    Param => $Element . 'TimeScaleCount'
+                    Param => $Element . 'TimeScaleCount',
+                    Check => 'positive_integer',
                 ) || 1;
 
                 # check if the current selected value is allowed for the x axis selected time scale
@@ -646,10 +655,12 @@ sub EditAction {
                         Param => $Element . 'TimeRelativeUnit'
                     );
                     $Data{UseAsRestriction}[$Index]{TimeRelativeCount} = $ParamObject->GetParam(
-                        Param => $Element . 'TimeRelativeCount'
+                        Param => $Element . 'TimeRelativeCount',
+                        Check => 'positive_integer',
                     );
                     $Data{UseAsRestriction}[$Index]{TimeRelativeUpcomingCount} = $ParamObject->GetParam(
-                        Param => $Element . 'TimeRelativeUpcomingCount'
+                        Param => $Element . 'TimeRelativeUpcomingCount',
+                        Check => 'positive_integer',
                     );
                 }
             }
@@ -834,6 +845,9 @@ sub AddAction {
 
     my $LayoutObject = $Kernel::OM->Get('Kernel::Output::HTML::Layout');
     my $ParamObject  = $Kernel::OM->Get('Kernel::System::Web::Request');
+
+    # challenge token check for write action
+    $LayoutObject->ChallengeTokenCheck();
 
     my %Errors;
 
