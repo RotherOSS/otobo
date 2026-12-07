@@ -132,34 +132,36 @@ sub Encode {
     # for an empty string in that case.
     # Note that the string `q{0}` is valid JSON and thus should not be
     # turned into the string `q{""}`.
-    my $JSONEncoded = eval {
+    my $JSONEncoded = try {
         $JSONObject->encode( $Param{Data} ) // q{""};
-    };
-
-    # Handle the case when encode() throws an exception.
-    if ($@) {
+    }
+    catch {
+        my $Error = $_;
 
         # Check if error is related to surrogates or malformed unicode
-        die $@ unless $@ =~ m/malformed or illegal unicode|surrogate/i;    # Re-throw other errors
+        # Rethrow if there was an other error
+        die $Error unless $Error =~ m/malformed or illegal unicode|surrogate/i;
 
         # Make a deep copy of the data to avoid modifying the original
         my $CleanData = $Self->_DeepCopySurrogateClean( $Param{Data} );
 
         # Try encoding again with cleaned data
-        $JSONEncoded = eval {
+        my $JSONEncodedSecondTry = try {
             $JSONObject->encode($CleanData) // q{""};
-        };
+        }
+        catch {
 
-        # do not try again
-        if ($@) {
+            # do not try again
             $Kernel::OM->Get('Kernel::System::Log')->Log(
                 Priority => 'error',
-                Message  => "JSON encoding still failed after surrogate cleaning: $@",
+                Message  => "JSON encoding still failed after surrogate cleaning: $_",
             );
 
-            die $@;
-        }
-    }
+            die $_;
+        };
+
+        return $JSONEncodedSecondTry;
+    };
 
     # Special handling of problematic unicode code points:
     #   U+02028 - LINE SEPARATOR
