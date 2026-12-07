@@ -1063,9 +1063,12 @@ sub CustomerUserUpdate {
 to set customer users passwords
 
     $CustomerUserObject->SetPassword(
-        UserLogin => 'some-login',
-        PW        => 'some-new-password'
+        UserLogin     => 'some-login',
+        PW            => 'some-new-password',
+        KeepSessionID => '1234567890123456',    # optional, keep this session
     );
+
+All existing sessions of the customer user, except the one given in C<KeepSessionID>, are removed.
 
 =cut
 
