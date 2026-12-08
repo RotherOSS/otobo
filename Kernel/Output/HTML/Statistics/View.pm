@@ -336,9 +336,13 @@ sub StatsParamsWidget {
                             $LayoutObject->Block(
                                 Name => 'TimeRelativeFixed',
                                 Data => {
-                                    TimeRelativeUnit          => $TimeScale->{ $ObjectAttribute->{TimeRelativeUnit} }->{Value},
-                                    TimeRelativeCount         => $ObjectAttribute->{TimeRelativeCount},
-                                    TimeRelativeUpcomingCount => $ObjectAttribute->{TimeRelativeUpcomingCount},
+                                    TimeRelativeUnit  => $TimeScale->{ $ObjectAttribute->{TimeRelativeUnit} }->{Value},
+                                    TimeRelativeCount => $LayoutObject->Ascii2Html(
+                                        Text => $ObjectAttribute->{TimeRelativeCount} // '',
+                                    ),
+                                    TimeRelativeUpcomingCount => $LayoutObject->Ascii2Html(
+                                        Text => $ObjectAttribute->{TimeRelativeUpcomingCount} // '',
+                                    ),
                                 },
                             );
                         }
