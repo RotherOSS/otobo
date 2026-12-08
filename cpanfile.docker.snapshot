@@ -1638,10 +1638,10 @@ DISTRIBUTIONS
       Time::Zone 0
       perl 5.006002
       strict 0
-  HTTP-Entity-Parser-0.25
-    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.25.tar.gz
+  HTTP-Entity-Parser-0.26
+    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz
     provides:
-      HTTP::Entity::Parser 0.25
+      HTTP::Entity::Parser 0.26
       HTTP::Entity::Parser::JSON undef
       HTTP::Entity::Parser::MultiPart undef
       HTTP::Entity::Parser::OctetStream undef
@@ -1808,11 +1808,11 @@ DISTRIBUTIONS
       IPC::Signal 1.00
     requirements:
       ExtUtils::MakeMaker 0
-  JSON-4.11
-    pathname: I/IS/ISHIGAKI/JSON-4.11.tar.gz
+  JSON-4.12
+    pathname: I/IS/ISHIGAKI/JSON-4.12.tar.gz
     provides:
-      JSON 4.11
-      JSON::Backend::PP 4.11
+      JSON 4.12
+      JSON::Backend::PP 4.12
     requirements:
       ExtUtils::MakeMaker 0
       Scalar::Util 1.08
@@ -2533,8 +2533,8 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006000
-  Mojolicious-9.54
-    pathname: S/SR/SRI/Mojolicious-9.54.tar.gz
+  Mojolicious-9.55
+    pathname: S/SR/SRI/Mojolicious-9.55.tar.gz
     provides:
       Mojo undef
       Mojo::Asset undef
@@ -2604,7 +2604,7 @@ DISTRIBUTIONS
       Mojo::UserAgent::Transactor undef
       Mojo::Util undef
       Mojo::WebSocket undef
-      Mojolicious 9.54
+      Mojolicious 9.55
       Mojolicious::Command undef
       Mojolicious::Command::Author::cpanify undef
       Mojolicious::Command::Author::generate undef
@@ -4239,11 +4239,11 @@ DISTRIBUTIONS
       strict 0
       vars 0
       warnings 0
-  XML-Parser-2.59
-    pathname: T/TO/TODDR/XML-Parser-2.59.tar.gz
+  XML-Parser-2.61
+    pathname: T/TO/TODDR/XML-Parser-2.61.tar.gz
     provides:
-      XML::Parser 2.59
-      XML::Parser::Expat 2.59
+      XML::Parser 2.61
+      XML::Parser::Expat 2.61
       XML::Parser::Style::Debug undef
       XML::Parser::Style::Objects undef
       XML::Parser::Style::Stream undef
