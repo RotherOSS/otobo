@@ -124,6 +124,9 @@ sub Content {
         $Param{NextScreen} = $ParamObject->GetParam( Param => 'NextScreen' ) || '';
     }
 
+    # security check Action Param (replace non-word chars)
+    $Param{Action} =~ s/\W//g;
+
     $Kernel::OM->ObjectParamAdd(
         'Kernel::Output::HTML::Layout' => {
             %Param,
