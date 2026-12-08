@@ -76,8 +76,8 @@
                     <label>[% Translate(ArticleField.value.Label) | html %]:</label>
                     [% IF ArticleField.value.Link %]
                         <p class="Value" title="[% ArticleField.value.Title %]">
-                            <a href="[% ArticleField.value.Link | Interpolate %]"
-                                [% IF ArticleField.value.LinkPreview %] data-trigger="floater" data-floater-url="[% ArticleField.value.LinkPreview | Interpolate %]"[% END %]
+                            <a href="[% ArticleField.value.Link | Interpolate | html %]"
+                                [% IF ArticleField.value.LinkPreview %] data-trigger="floater" data-floater-url="[% ArticleField.value.LinkPreview | Interpolate | html %]"[% END %]
                                 target="_blank" class="DynamicFieldLink">
                                     [% ArticleField.value.Value %]
                             </a>

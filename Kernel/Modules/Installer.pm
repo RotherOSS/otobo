@@ -329,19 +329,25 @@ sub Run {
                     InstallType         => $DBInstallType,
                     DefaultDBUser       => $DBInstallType eq 'CreateDB' ? 'root' : 'otobo',
                     PasswordExplanation => $PasswordExplanation,
+                    DatabaseHost        => $ConfigObject->Get('DatabaseHost'),
                 },
             );
             if ( $DBInstallType eq 'CreateDB' ) {
                 $LayoutObject->Block(
                     Name => 'DatabaseMySQLCreate',
                     Data => {
-                        Password => $GeneratedPassword,
+                        Database     => $ConfigObject->Get('Database'),
+                        DatabaseUser => $ConfigObject->Get('DatabaseUser'),
+                        Password     => $GeneratedPassword,
                     },
                 );
             }
             else {
                 $LayoutObject->Block(
                     Name => 'DatabaseMySQLUseExisting',
+                    Data => {
+                        Database => $ConfigObject->Get('Database'),
+                    },
                 );
             }
 
@@ -369,19 +375,25 @@ sub Run {
                     Step          => $StepCounter,
                     InstallType   => $DBInstallType,
                     DefaultDBUser => $DBInstallType eq 'CreateDB' ? 'postgres' : 'otobo',
+                    DatabaseHost  => $ConfigObject->Get('DatabaseHost'),
                 },
             );
             if ( $DBInstallType eq 'CreateDB' ) {
                 $LayoutObject->Block(
                     Name => 'DatabasePostgreSQLCreate',
                     Data => {
-                        Password => $GeneratedPassword,
+                        Database     => $ConfigObject->Get('Database'),
+                        DatabaseUser => $ConfigObject->Get('DatabaseUser'),
+                        Password     => $GeneratedPassword,
                     },
                 );
             }
             else {
                 $LayoutObject->Block(
                     Name => 'DatabasePostgreSQLUseExisting',
+                    Data => {
+                        Database => $ConfigObject->Get('Database'),
+                    },
                 );
             }
 
@@ -512,7 +524,7 @@ sub Run {
                 # Also note that there are multiple authentication plugins for MySQL/MariaDB.
                 # 'mysql_native_password' works without an encrypted DB connection and is used here.
                 # The advantage is that no encryption keys have to be set up.
-                # The syntax for CREATE USER is not completely the same between MySQL and MariaDB. Therfore
+                # The syntax for CREATE USER is not completely the same between MySQL and MariaDB. Therefore
                 # a case switch must be used here.
                 my $CreateUserSQL;
                 {
@@ -564,7 +576,7 @@ sub Run {
         # Execute database statements.
         for my $Statement (@Statements) {
 
-            # For better readabilty and for hiding sensitive info show only the first three words
+            # For better readability and for hiding sensitive info show only the first three words
             # in the description of the action.
             # Note that using a single space as the split pattern, introduces AWK compatible whitespace splitting.
             my $ThreeWordDescription = join ' ',
@@ -1041,7 +1053,7 @@ sub Run {
         my $OTOBOHandle = $ParamObject->ScriptName;
         $OTOBOHandle =~ s/\/(.*)\/installer\.pl/$1/;
 
-        # Under Docker the scheme is correctly recognised as there are only two relevant cases:
+        # Under Docker the scheme is correctly recognized as there are only two relevant cases:
         #   a) HTTP should actually be used
         #   b) HTTPS should be used and it works because nginx sets HTTPS
         my $Scheme = $ParamObject->HttpsIsOn ? 'https' : 'http';

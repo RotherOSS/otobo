@@ -121,6 +121,7 @@ sub Run {
             return $LayoutObject->Attachment(
                 Type => 'inline',
                 %{$Attachment},
+                Sandbox => 1,
             );
         }
     }
