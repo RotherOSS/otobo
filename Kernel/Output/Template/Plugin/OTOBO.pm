@@ -86,6 +86,7 @@ sub new {
         return if $ConfigKey =~ /^Auth/;
         return if $ConfigKey =~ /^Customer::Auth/;
         return if $ConfigKey =~ /^Database/;
+        return if $ConfigKey =~ /^Customer(?:Company|User)[0-9]*?$/;
 
         return $Kernel::OM->Get('Kernel::Config')->Get($ConfigKey);
     };
