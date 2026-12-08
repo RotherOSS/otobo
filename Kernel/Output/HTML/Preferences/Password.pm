@@ -316,9 +316,13 @@ sub Run {
     }
 
     # set new password
+    # Other sessions of the user are removed, the current session is kept here.
+    # Callers like AgentPreferences, CustomerPreferences and BasePassword decide themselves
+    # whether the current session is removed as well.
     my $Success = $Self->{UserObject}->SetPassword(
-        UserLogin => $Login,
-        PW        => $Pw,
+        UserLogin     => $Login,
+        PW            => $Pw,
+        KeepSessionID => $Self->{SessionID},
     );
 
     return unless $Success;

@@ -387,6 +387,26 @@ sub Run {
                     %GetParam,
                     UserID => $Self->{UserID},
                 );
+
+                # If the login changed or the customer user is set to invalid,
+                #   remove all sessions of that customer user (as done for agents in AdminUser).
+                if (
+                    $UpdateSuccess
+                    && $CurrentUserData{UserLogin}
+                    && (
+                        $CurrentUserData{UserLogin} ne ( $GetParam{UserLogin} // '' )
+                        || (
+                            $GetParam{ValidID}
+                            && !grep { $_ eq $GetParam{ValidID} } @ValidIDList
+                        )
+                    )
+                    )
+                {
+                    $Kernel::OM->Get('Kernel::System::AuthSession')->RemoveSessionByUser(
+                        UserLogin => $CurrentUserData{UserLogin},
+                        UserType  => 'Customer',
+                    );
+                }
             }
 
             if ( $GetParam{UserPassword} && ( $CurrentUserData{UserPassword} // '' ) ne $GetParam{UserPassword} ) {

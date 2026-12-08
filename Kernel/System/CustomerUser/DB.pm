@@ -31,6 +31,7 @@ use Kernel::System::VariableCheck qw(:all);
 our @ObjectDependencies = (
     'Kernel::Config',
     'Kernel::Language',
+    'Kernel::System::AuthSession',
     'Kernel::System::Cache',
     'Kernel::System::CheckItem',
     'Kernel::System::DateTime',
@@ -1843,6 +1844,13 @@ sub SetPassword {
         );
 
         $Self->_CustomerUserCacheClear( UserLogin => $Param{UserLogin} );
+
+        # Drop existing sessions so a previous login cannot be reused.
+        $Kernel::OM->Get('Kernel::System::AuthSession')->RemoveSessionByUser(
+            UserLogin     => $Param{UserLogin},
+            UserType      => 'Customer',
+            KeepSessionID => $Param{KeepSessionID},
+        );
 
         return 1;
     }
