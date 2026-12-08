@@ -62,7 +62,7 @@
                     <label>[% Translate(ArticleField.value.Label) | html %]:</label>
                     [% IF ArticleField.value.Link %]
                         <p class="Value" title="[% ArticleField.value.Title %]">
-                            <a href="[% ArticleField.value.Link | Interpolate %]" target="_blank" class="DynamicFieldLink">[% ArticleField.value.Value %]</a>
+                            <a href="[% ArticleField.value.Link | Interpolate | html %]" target="_blank" class="DynamicFieldLink">[% ArticleField.value.Value %]</a>
                         </p>
                     [% ELSE %]
                         <p class="Value" title="[% ArticleField.value.Title %]">[% ArticleField.value.Value %]</p>

@@ -47,14 +47,14 @@
 
                     <label for="DBHost">[% Translate("Host") | html %]:</label>
                     <div class="Field">
-                        <input type="text" id="DBHost" name="DBHost" value="[% Config("DatabaseHost") %]" class="W50pc" />
+                        <input type="text" id="DBHost" name="DBHost" value="[% Data.DatabaseHost | html %]" class="W50pc" />
                     </div>
                     <div class="Clear"></div>
 
 [% RenderBlockStart("DatabaseMSSQLUseExisting") %]
                     <label for="DBName">[% Translate("Database name") | html %]:</label>
                     <div class="Field">
-                        <input type="text" id="DBName" name="DBName" value="[% Config("Database") %]" class="W50pc" />
+                        <input type="text" id="DBName" name="DBName" value="[% Data.Database | html %]" class="W50pc" />
                     </div>
                     <div class="Clear"></div>
 [% RenderBlockEnd("DatabaseMSSQLUseExisting") %]
@@ -93,7 +93,7 @@
 
                     <label for="OTOBODBUser">[% Translate("User") | html %]:</label>
                     <div class="Field">
-                        <input type="text" id="OTOBODBUser" name="OTOBODBUser" value="[% Config("DatabaseUser") %]" class="W50pc" autocomplete="off" />
+                        <input type="text" id="OTOBODBUser" name="OTOBODBUser" value="[% Data.DatabaseUser | html %]" class="W50pc" autocomplete="off" />
                         <p class="FieldExplanation">
                             [% Translate("A new database user with limited permissions will be created for this OTOBO system.") | html %]
                         </p>
@@ -122,7 +122,7 @@
 
                     <label for="DBName">[% Translate("Database name") | html %]:</label>
                     <div class="Field">
-                        <input type="text" id="DBName" name="DBName" value="[% Config("Database") %]" class="W50pc" />
+                        <input type="text" id="DBName" name="DBName" value="[% Data.Database | html %]" class="W50pc" />
                     </div>
                     <div class="Clear"></div>
                 </fieldset>
