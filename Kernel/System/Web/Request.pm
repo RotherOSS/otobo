@@ -210,12 +210,16 @@ The trimming can be turned of by passing the parameter C<Raw>.
                                      # specifying 'raw' will suppress input validation
         Check => 'check_identifier', # optional, can be a compiled regex (qr/^abc$/) or
                                      # a named check indetifier from K/S/Checkitem
-        Default => 'some_value',     # default value to use if input param validation
-                                     # failed. If not present an exception will be raised
+        Default => 'some_value',     # optional, value to use if the input param is missing,
+                                     # empty after trimming or the validation fails.
+                                     # If not present when validation fails, an exception will be raised.
                                      # A default value of 0 or of the empty string is allowed.
     );
 
-When the parameter is not part of the query then C<undef> is returned.
+When the parameter is not part of the query then C<Default> is returned, or C<undef> when no C<Default> is given.
+A value of C<0> is not replaced by C<Default>.
+When C<Raw> is set, a value that is part of the query is returned as is, also when it is empty.
+When input validation is turned off via C<ValidateInputParams>, C<Default> is still used for missing and empty values.
 
 The parameters B<POSTDATA>, B<PUTDATA>, and B<PATCHDATA> are a special case.
 If the parameter corresponds to the request method, then the body of the request
@@ -260,10 +264,10 @@ sub GetParam {
         $Value = $PlackRequest->uploads->{$Key}->filename;
     }
 
-    # no string cleaning is needed for undefined values
-    return $Value unless defined $Value;
+    # no validation or string cleaning is done for undefined values
+    return $Param{Default} unless defined $Value;
 
-    # no string cleaning when specifically so requested
+    # no validation or string cleaning is done when specifically requested
     return $Value if $Param{Raw};
 
     if ( $Kernel::OM->Get('Kernel::Config')->Get('ValidateInputParams') ) {
@@ -309,6 +313,10 @@ sub GetParam {
         TrimLeft  => 1,
         TrimRight => 1,
     );
+
+    if ( !length $Value && defined $Param{Default} ) {
+        return $Param{Default};
+    }
 
     return $Value;
 }
