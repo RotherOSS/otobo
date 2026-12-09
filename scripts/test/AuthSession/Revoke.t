@@ -22,7 +22,6 @@ use utf8;
 # core modules
 
 # CPAN modules
-use CGI;
 use HTTP::Request::Common qw(POST);
 use Test2::V0;
 
@@ -369,11 +368,9 @@ sub AdminCustomerUserChange {
         )
     {
         next FIELD unless defined $Param{$Field};
+
         $CGIParam{$Field} = $Param{$Field};
     }
-
-    CGI->initialize_globals();
-    my $CGI = CGI->new( \%CGIParam );
 
     $Kernel::OM->ObjectsDiscard(
         Objects => [
@@ -383,7 +380,7 @@ sub AdminCustomerUserChange {
     );
     $Kernel::OM->ObjectParamAdd(
         'Kernel::System::Web::Request' => {
-            WebRequest => $CGI,
+            HTTPRequest => POST( '/', [%CGIParam] ),
         },
         'Kernel::Output::HTML::Layout' => {
             UserID   => 1,
