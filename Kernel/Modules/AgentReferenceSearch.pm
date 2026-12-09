@@ -128,6 +128,34 @@ sub Run {
         );
     }
 
+    # prevent querying of ACL-hidden reference fields
+    my $FormID = $ParamObject->GetParam( Param => 'FormID' );
+    if ( !$FormID ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'notice',
+            Message  => 'Need FormID!',
+        );
+
+        return $LayoutObject->JSONReply(
+            Data => {
+                Success => 0,
+            },
+        );
+    }
+
+    my $CachedVisibility = $Kernel::OM->Get('Kernel::System::Cache')->Get(
+        Type => 'HiddenFields',
+        Key  => $FormID,
+    );
+    if ( !IsHashRefWithData($CachedVisibility) || !$CachedVisibility->{"DynamicField_$FieldName"} ) {
+        return $LayoutObject->JSONReply(
+            Data => {
+                Success => 0,
+                Message => qq{Error reading the dynamic field '$FieldName'!},
+            }
+        );
+    }
+
     # search referenced object
     my $MaxResults = int( $ParamObject->GetParam( Param => 'MaxResults' ) || 20 );
     my $Term       = $ParamObject->GetParam( Param => 'Term' ) || '';
@@ -148,8 +176,6 @@ sub Run {
         ParamObject        => $ParamObject,
         %UserData,
     );
-
-    my $FormID = $ParamObject->GetParam( Param => 'FormID' );
 
     # differentiate depending on whether field is multivalue
     my @FormDataObjectIDs = @ObjectIDs;
