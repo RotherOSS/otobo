@@ -292,6 +292,12 @@ feature 'div:locallib', 'Support for feature div:locallib' => sub {
 
 };
 
+feature 'div:perl_core_modules', 'Support for feature div:perl_core_modules' => sub {
+    # Core module. Version 3.17 fixes CVE-2026-40558
+    requires 'Net::FTP', '>= 3.17';
+
+};
+
 feature 'div:qrcode', 'Support for feature div:qrcode' => sub {
     # Support for QR code in PDF files
     requires 'Text::QRCode';
@@ -437,6 +443,9 @@ feature 'optional', 'Support for feature optional' => sub {
 
     # command history in Perl debugger and in Dev::Tools::Shell
     requires 'Term::ReadLine::Gnu', '>= 1.35';
+
+    # Core module. Version 3.17 fixes CVE-2026-40558
+    requires 'Net::FTP', '>= 3.17';
 
     # for deeply inspecting scalars, especially strings
     requires 'Data::Peek';
