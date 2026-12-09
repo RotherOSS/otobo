@@ -28,7 +28,7 @@ use List::Util  qw(any);
 
 # OTOBO modules
 use Kernel::Language              qw(Translatable);
-use Kernel::System::VariableCheck qw(IsHashRefWithData);
+use Kernel::System::VariableCheck qw(IsHashRefWithData IsArrayRefWithData);
 
 our $ObjectManagerDisabled = 1;
 
