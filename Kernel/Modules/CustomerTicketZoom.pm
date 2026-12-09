@@ -2558,16 +2558,13 @@ sub _Mask {
         # render dynamic fields
         if ( $Self->{FollowUpDynamicField}->%* ) {
 
-            # grep dynamic field values
-            my %DynamicFieldValues = map { $_ => $Param{$_} } grep {/^DynamicField_/} keys %Param;
-
             # TODO rendering throws error 'Need ID in DynamicFieldConfig!' in process case because ids in %DynamicFieldConfig are concatenated with activitydialogid
             $Param{DynamicFieldHTML} = $Kernel::OM->Get('Kernel::Output::HTML::DynamicField::Mask')->EditSectionRender(
                 Content               => $Self->{MaskDefinition},
                 DynamicFields         => $Self->{FollowUpDynamicField},
                 LayoutObject          => $LayoutObject,
                 ParamObject           => $Kernel::OM->Get('Kernel::System::Web::Request'),
-                DynamicFieldValues    => \%DynamicFieldValues,
+                DynamicFieldValues    => $Param{DynamicField},
                 PossibleValuesFilter  => $Param{DFPossibleValues},
                 Errors                => $Param{DFErrors},
                 Visibility            => $Param{Visibility},
@@ -2576,7 +2573,7 @@ sub _Mask {
                 Object                => {
                     CustomerID     => $Self->{CustomerID},
                     CustomerUserID => $Self->{UserID},
-                    %DynamicFieldValues,
+                    $Param{DynamicField}->%*,
                 },
             );
 
