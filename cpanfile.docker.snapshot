@@ -734,10 +734,10 @@ DISTRIBUTIONS
     requirements:
       DBI 1.605
       perl 5.008001
-  Data-Dump-1.27
-    pathname: G/GA/GARU/Data-Dump-1.27.tar.gz
+  Data-Dump-1.28
+    pathname: G/GA/GARU/Data-Dump-1.28.tar.gz
     provides:
-      Data::Dump 1.27
+      Data::Dump 1.28
       Data::Dump::FilterContext undef
       Data::Dump::Filtered undef
       Data::Dump::Trace 0.02
@@ -1283,10 +1283,10 @@ DISTRIBUTIONS
       base 0
       strict 0
       warnings 0
-  Email-Address-XS-1.05
-    pathname: P/PA/PALI/Email-Address-XS-1.05.tar.gz
+  Email-Address-XS-1.06
+    pathname: P/PA/PALI/Email-Address-XS-1.06.tar.gz
     provides:
-      Email::Address::XS 1.05
+      Email::Address::XS 1.06
     requirements:
       Carp 0
       Exporter 0
@@ -1676,10 +1676,10 @@ DISTRIBUTIONS
       Time::Zone 0
       perl 5.006002
       strict 0
-  HTTP-Entity-Parser-0.25
-    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.25.tar.gz
+  HTTP-Entity-Parser-0.26
+    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz
     provides:
-      HTTP::Entity::Parser 0.25
+      HTTP::Entity::Parser 0.26
       HTTP::Entity::Parser::JSON undef
       HTTP::Entity::Parser::MultiPart undef
       HTTP::Entity::Parser::OctetStream undef
@@ -1846,11 +1846,11 @@ DISTRIBUTIONS
       IPC::Signal 1.00
     requirements:
       ExtUtils::MakeMaker 0
-  JSON-4.11
-    pathname: I/IS/ISHIGAKI/JSON-4.11.tar.gz
+  JSON-4.12
+    pathname: I/IS/ISHIGAKI/JSON-4.12.tar.gz
     provides:
-      JSON 4.11
-      JSON::Backend::PP 4.11
+      JSON 4.12
+      JSON::Backend::PP 4.12
     requirements:
       ExtUtils::MakeMaker 0
       Scalar::Util 1.08
@@ -2584,8 +2584,8 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006000
-  Mojolicious-9.54
-    pathname: S/SR/SRI/Mojolicious-9.54.tar.gz
+  Mojolicious-9.55
+    pathname: S/SR/SRI/Mojolicious-9.55.tar.gz
     provides:
       Mojo undef
       Mojo::Asset undef
@@ -2655,7 +2655,7 @@ DISTRIBUTIONS
       Mojo::UserAgent::Transactor undef
       Mojo::Util undef
       Mojo::WebSocket undef
-      Mojolicious 9.54
+      Mojolicious 9.55
       Mojolicious::Command undef
       Mojolicious::Command::Author::cpanify undef
       Mojolicious::Command::Author::generate undef
@@ -3932,51 +3932,51 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006
-  TimeDate-2.35
-    pathname: A/AT/ATOOMIC/TimeDate-2.35.tar.gz
+  TimeDate-2.36
+    pathname: A/AT/ATOOMIC/TimeDate-2.36.tar.gz
     provides:
-      Date::Format 2.35
-      Date::Format::Generic 2.35
-      Date::Language 2.35
-      Date::Language::Afar 2.35
-      Date::Language::Amharic 2.35
-      Date::Language::Arabic 2.35
-      Date::Language::Austrian 2.35
-      Date::Language::Brazilian 2.35
-      Date::Language::Bulgarian 2.35
-      Date::Language::Chinese 2.35
-      Date::Language::Chinese_GB 2.35
-      Date::Language::Czech 2.35
-      Date::Language::Danish 2.35
-      Date::Language::Dutch 2.35
-      Date::Language::English 2.35
-      Date::Language::Finnish 2.35
-      Date::Language::French 2.35
-      Date::Language::Gedeo 2.35
-      Date::Language::German 2.35
-      Date::Language::Greek 2.35
-      Date::Language::Hungarian 2.35
-      Date::Language::Icelandic 2.35
-      Date::Language::Italian 2.35
-      Date::Language::Norwegian 2.35
-      Date::Language::Occitan 2.35
-      Date::Language::Oromo 2.35
-      Date::Language::Portuguese 2.35
-      Date::Language::Romanian 2.35
-      Date::Language::Russian 2.35
-      Date::Language::Russian_cp1251 2.35
-      Date::Language::Russian_koi8r 2.35
-      Date::Language::Sidama 2.35
-      Date::Language::Somali 2.35
-      Date::Language::Spanish 2.35
-      Date::Language::Swedish 2.35
-      Date::Language::Tigrinya 2.35
-      Date::Language::TigrinyaEritrean 2.35
-      Date::Language::TigrinyaEthiopian 2.35
-      Date::Language::Turkish 2.35
-      Date::Parse 2.35
-      Time::Zone 2.35
-      TimeDate 2.35
+      Date::Format 2.36
+      Date::Format::Generic 2.36
+      Date::Language 2.36
+      Date::Language::Afar 2.36
+      Date::Language::Amharic 2.36
+      Date::Language::Arabic 2.36
+      Date::Language::Austrian 2.36
+      Date::Language::Brazilian 2.36
+      Date::Language::Bulgarian 2.36
+      Date::Language::Chinese 2.36
+      Date::Language::Chinese_GB 2.36
+      Date::Language::Czech 2.36
+      Date::Language::Danish 2.36
+      Date::Language::Dutch 2.36
+      Date::Language::English 2.36
+      Date::Language::Finnish 2.36
+      Date::Language::French 2.36
+      Date::Language::Gedeo 2.36
+      Date::Language::German 2.36
+      Date::Language::Greek 2.36
+      Date::Language::Hungarian 2.36
+      Date::Language::Icelandic 2.36
+      Date::Language::Italian 2.36
+      Date::Language::Norwegian 2.36
+      Date::Language::Occitan 2.36
+      Date::Language::Oromo 2.36
+      Date::Language::Portuguese 2.36
+      Date::Language::Romanian 2.36
+      Date::Language::Russian 2.36
+      Date::Language::Russian_cp1251 2.36
+      Date::Language::Russian_koi8r 2.36
+      Date::Language::Sidama 2.36
+      Date::Language::Somali 2.36
+      Date::Language::Spanish 2.36
+      Date::Language::Swedish 2.36
+      Date::Language::Tigrinya 2.36
+      Date::Language::TigrinyaEritrean 2.36
+      Date::Language::TigrinyaEthiopian 2.36
+      Date::Language::Turkish 2.36
+      Date::Parse 2.36
+      Time::Zone 2.36
+      TimeDate 2.36
     requirements:
       Carp 0
       ExtUtils::MakeMaker 0
@@ -4299,11 +4299,11 @@ DISTRIBUTIONS
       strict 0
       vars 0
       warnings 0
-  XML-Parser-2.59
-    pathname: T/TO/TODDR/XML-Parser-2.59.tar.gz
+  XML-Parser-2.61
+    pathname: T/TO/TODDR/XML-Parser-2.61.tar.gz
     provides:
-      XML::Parser 2.59
-      XML::Parser::Expat 2.59
+      XML::Parser 2.61
+      XML::Parser::Expat 2.61
       XML::Parser::Style::Debug undef
       XML::Parser::Style::Objects undef
       XML::Parser::Style::Stream undef
@@ -4391,6 +4391,49 @@ DISTRIBUTIONS
       common::sense 3.75
     requirements:
       ExtUtils::MakeMaker 0
+  libnet-3.17
+    pathname: S/SH/SHAY/libnet-3.17.tar.gz
+    provides:
+      Net undef
+      Net::Cmd 3.17
+      Net::Config 3.17
+      Net::Domain 3.17
+      Net::FTP 3.17
+      Net::FTP::A 3.17
+      Net::FTP::E 3.17
+      Net::FTP::I 3.17
+      Net::FTP::L 3.17
+      Net::FTP::dataconn 3.17
+      Net::NNTP 3.17
+      Net::NNTP::_SSL 3.17
+      Net::Netrc 3.17
+      Net::POP3 3.17
+      Net::POP3::_SSL 3.17
+      Net::SMTP 3.17
+      Net::SMTP::_SSL 3.17
+      Net::Time 3.17
+    requirements:
+      Carp 0
+      Errno 0
+      Exporter 0
+      ExtUtils::MakeMaker 6.64
+      Fcntl 0
+      File::Basename 0
+      FileHandle 0
+      Getopt::Std 0
+      IO::File 0
+      IO::Select 0
+      IO::Socket 1.05
+      POSIX 0
+      Socket 2.016
+      Symbol 0
+      Time::Local 0
+      constant 0
+      perl 5.008001
+      strict 0
+      utf8 0
+      vars 0
+      warnings 0
   libwww-perl-6.83
     pathname: O/OA/OALDERS/libwww-perl-6.83.tar.gz
     provides:
@@ -4543,6 +4586,7 @@ DISTRIBUTIONS
       Net::LDAPI 0.04
       Net::LDAPS 0.06
     requirements:
+      Authen::SASL 2.00
       Convert::ASN1 0.2
       Digest::HMAC_MD5 0
       Digest::MD5 0
@@ -4550,19 +4594,10 @@ DISTRIBUTIONS
       File::Basename 0
       File::Compare 0
       File::Path 0
-      HTTP::Negotiate 0
-      HTTP::Response 0
-      HTTP::Status 0
       IO::File 0
       IO::Socket::SSL 1.26
-      JSON 0
-      LWP 0
-      LWP::MediaTypes 0
-      LWP::Protocol 0
       MIME::Base64 0
       Test::More 0
       Text::Soundex 0
       Time::Local 0
-      URI::ldap 1.1
-      XML::SAX::Base 0
       perl 5.008001
