@@ -302,18 +302,6 @@ sub EditFieldRender {
 
     my $Value = $Param{Value} // '';
 
-    # Extract the dynamic field value from the web request and set it if present. Do this after
-    #   stored value is retrieved and processed, so it can be overridden if form has refreshed for
-    #   some reasons (i.e. attachment has been uploaded). See bug#12453 for more information.
-    my $FieldValue = $Self->EditFieldValueGet(
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( defined $FieldValue && $FieldValue && $FieldValue->@* ) {
-        $Value = $FieldValue;
-    }
-
     if ( !ref $Value ) {
         $Value = [$Value];
     }

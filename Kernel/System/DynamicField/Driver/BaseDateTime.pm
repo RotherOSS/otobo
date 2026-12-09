@@ -204,23 +204,6 @@ sub EditFieldRender {
     }
     $Value = $Param{Value} // $Value;
 
-    # extract the dynamic field value from the web request
-    # TransformDates is always needed from EditFieldRender Bug#8452
-    my $FieldValue = $Self->EditFieldValueGet(
-        TransformDates => 1,
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( $FieldConfig->{MultiValue} ) {
-        if ( defined $FieldValue ) {
-            $Value = $FieldValue->@*;
-        }
-    }
-    elsif ( defined $FieldValue ) {
-        $Value = $FieldValue;
-    }
-
     if ( !ref $Value ) {
         $Value = [$Value];
     }
