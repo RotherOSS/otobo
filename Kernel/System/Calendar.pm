@@ -663,6 +663,7 @@ import a calendar
         OverwriteExistingEntities => 0,     # (optional) Overwrite existing calendar and appointments, default: 0
                                             # Calendar with same name will be overwritten
                                             # Appointments with same UniqueID in existing calendar will be overwritten
+        SkipCalendarPermissionCheck => 0,   # (optional) Create the appointments as UserID 1, who has rw on every calendar, default: 0
         UserID => 1,
     );
 
@@ -789,9 +790,10 @@ sub CalendarImport {
                 $Appointment->{ParentID} = $AppointmentID;
             }
 
+            # UserID 1 skips calendar permission checks
             $AppointmentID = $AppointmentObject->AppointmentCreate(
                 %{$Appointment},
-                UserID => $Param{UserID},
+                UserID => $Param{SkipCalendarPermissionCheck} ? 1 : $Param{UserID},
             );
             return if !$AppointmentID;
         }

@@ -619,11 +619,12 @@ sub Run {
             );
         }
 
-        # import the calendar
+        # import the calendar, the admin may fill calendars of groups they are no member of
         my $Success = $CalendarObject->CalendarImport(
-            Data                      => $CalendarData,
-            OverwriteExistingEntities => $OverwriteExistingEntities,
-            UserID                    => $Self->{UserID},
+            Data                        => $CalendarData,
+            OverwriteExistingEntities   => $OverwriteExistingEntities,
+            SkipCalendarPermissionCheck => 1,
+            UserID                      => $Self->{UserID},
         );
 
         if ( !$Success ) {
