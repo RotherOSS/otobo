@@ -19,12 +19,17 @@ use strict;
 use warnings;
 use utf8;
 
-# Set up the test driver $Self when we are running as a standalone script.
-use Kernel::System::UnitTest::RegisterDriver;
+# core modules
 
-use vars (qw($Self));
-
+# CPAN modules
 use CGI;
+use HTTP::Request::Common qw(POST);
+use Test2::V0;
+
+# OTOBO modules
+use Kernel::System::UnitTest::RegisterDriver;    # Set up $Kernel::OM and the test driver $Self
+
+our $Self;
 
 $Kernel::OM->ObjectParamAdd(
     'Kernel::System::UnitTest::Helper' => {
@@ -330,7 +335,7 @@ $Self->True(
     "Unrelated customer session is still valid",
 );
 
-$Self->DoneTesting();
+done_testing;
 
 sub SessionCountForLogin {
     my (%Param) = @_;
@@ -363,7 +368,7 @@ sub AdminCustomerUserChange {
         qw(ID UserTitle UserFirstname UserLastname UserLogin UserEmail UserCustomerID UserPhone UserFax UserMobile UserStreet UserZip UserCity UserCountry UserComment ValidID)
         )
     {
-        next FIELD if !defined $Param{$Field};
+        next FIELD unless defined $Param{$Field};
         $CGIParam{$Field} = $Param{$Field};
     }
 
