@@ -331,6 +331,11 @@ sub EditFieldRender {
         @Values = ( $Param{Value} );
     }
 
+    # check if there is a Template and retrieve the dynamic field value from there
+    if ( IsHashRefWithData( $Param{Template} ) && defined $Param{Template}->{$FieldName} ) {
+        @Values = ref $Param{Template}->{$FieldName} eq 'ARRAY' ? $Param{Template}->{$FieldName}->@* : ( $Param{Template}->{$FieldName} );
+    }
+
     if ( $FieldConfig->{Multiselect} ) {
 
         # prevent joining undef values

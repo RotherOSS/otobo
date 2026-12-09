@@ -57,13 +57,13 @@
 
 [% RenderBlockStart("RecordTicketAge") %]
                     <td>
-                        <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketID=[% Data.TicketID | uri %]" title="[%  Data.Title | html %]" class="MasterActionLink">[% Data.TicketAge %]</a>
+                        <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketID=[% Data.TicketID | uri %]" title="[%  Data.Title | html %]" class="MasterActionLink">[% Data.TicketAge | html %]</a>
                     </td>
 [% RenderBlockEnd("RecordTicketAge") %]
 
 [% RenderBlockStart("RecordTicketTitle") %]
                     <td>
-                        <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketID=[% Data.TicketID | uri %]" title="[% Data.Title | html %]" class="MasterActionLink">[% Data.TicketTitle %]</a>
+                        <a href="[% Env("Baselink") %]Action=CustomerTicketZoom;TicketID=[% Data.TicketID | uri %]" title="[% Data.Title | html %]" class="MasterActionLink">[% Data.TicketTitle | html %]</a>
                     </td>
 [% RenderBlockEnd("RecordTicketTitle") %]
                 </tr>
@@ -79,7 +79,7 @@
 
 [% RenderBlockStart("RecordFAQTitle") %]
                     <td>
-                        <a href="[% Env("Baselink") %]Action=CustomerFAQZoom;ItemID=[% Data.FAQID | uri %]" title="[%  Data.Title | html %]" class="MasterActionLink">[% Data.FAQTitle %]</a>
+                        <a href="[% Env("Baselink") %]Action=CustomerFAQZoom;ItemID=[% Data.FAQID | uri %]" title="[%  Data.Title | html %]" class="MasterActionLink">[% Data.FAQTitle | html %]</a>
                     </td>
 [% RenderBlockEnd("RecordFAQTitle") %]
                 </tr>
