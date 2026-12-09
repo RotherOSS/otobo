@@ -322,6 +322,22 @@ sub EditFieldRender {
         @Values = map { { FieldValue => $_ } } @SimpleValues;
     }
 
+    # check if there is a Template and retrieve the dynamic field value from there
+    if (
+        IsHashRefWithData( $Param{Template} ) && (
+            defined $Param{Template}->{$FieldName}
+            || defined $Param{Template}->{ $FieldName . 'Used' }
+        )
+        )
+    {
+        @Values = (
+            {
+                FieldValue => $Param{Template}->{$FieldName},
+                UsedValue  => $Param{Template}->{ $FieldName . 'Used' },
+            }
+        );
+    }
+
     # check and set class if necessary
     my $FieldClass = 'DynamicFieldCheckbox';
     if ( defined $Param{Class} && $Param{Class} ne '' ) {

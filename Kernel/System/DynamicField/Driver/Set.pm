@@ -280,6 +280,11 @@ sub EditFieldRender {
     my @ResultHTML;
     my @SetValue = $Param{Value} ? $Param{Value}->@* : ( {} );
 
+    # check if there is a Template and retrieve the dynamic field value from there
+    if ( IsHashRefWithData( $Param{Template} ) && defined $Param{Template}->{$FieldName} ) {
+        @SetValue = $Param{Template}->{$FieldName} ? $Param{Template}->{$FieldName}->@* : ( {} );
+    }
+
     # TODO: Improve
     my $StoreBlockData = delete $Param{LayoutObject}{BlockData};
 
