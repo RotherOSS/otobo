@@ -19,10 +19,15 @@ package Kernel::Modules::CustomerTicketMessage;
 use strict;
 use warnings;
 
-our $ObjectManagerDisabled = 1;
+# core modules
 
-use Kernel::System::VariableCheck qw(:all);
+# CPAN modules
+
+# OTOBO modules
+use Kernel::System::VariableCheck qw(IsHashRefWithData);
 use Kernel::Language              qw(Translatable);
+
+our $ObjectManagerDisabled = 1;
 
 sub new {
     my ( $Type, %Param ) = @_;

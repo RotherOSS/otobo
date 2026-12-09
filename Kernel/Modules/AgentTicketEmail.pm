@@ -19,9 +19,13 @@ package Kernel::Modules::AgentTicketEmail;
 use strict;
 use warnings;
 
+# core modules
+
+# CPAN modules
 use Mail::Address ();
 
-use Kernel::System::VariableCheck qw(:all);
+# OTOBO modules
+use Kernel::System::VariableCheck qw(IsHashRefWithData IsPositiveInteger IsStringWithData);
 use Kernel::Language              qw(Translatable);
 
 our $ObjectManagerDisabled = 1;
