@@ -212,16 +212,6 @@ sub EditFieldRender {
     # set the field value
     $Value = $Param{Value} // $Value;
 
-    # extract the dynamic field value form the web request
-    my $FieldValue = $Self->EditFieldValueGet(
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( defined $FieldValue ) {
-        $Value = $FieldValue;
-    }
-
     # check and set class if necessary
     # The CSS class DynamicFieldContactWD is needed for Autocomplete
     my $FieldClass = 'W50pc DynamicFieldContactWD';
