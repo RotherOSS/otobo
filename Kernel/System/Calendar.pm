@@ -789,7 +789,9 @@ sub CalendarImport {
                 $Appointment->{ParentID} = $AppointmentID;
             }
 
-            $AppointmentID = $AppointmentObject->AppointmentCreate(
+            # the admin import may fill calendars of groups the admin is no member of,
+            # so the calendar permission check of AppointmentCreate() is skipped
+            $AppointmentID = $AppointmentObject->_AppointmentCreate(
                 %{$Appointment},
                 UserID => $Param{UserID},
             );
