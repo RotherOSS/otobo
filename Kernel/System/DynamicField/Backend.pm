@@ -3219,4 +3219,67 @@ sub GetFieldState {
     return;
 }
 
+=head2 FormCacheInitialize()
+
+Filters reference field values, sets the form cache and returns the filtered values. Works for plain reference fields, lenses on reference fields, reference fields in set fields and lenses on sets which contain reference fields.
+
+    my $Return = $BackendObject->FormCacheInitialize(
+        DynamicFieldConfig => $DynamicFieldConfig,
+        FormID             => $Self->{FormID},
+        ParamObject        => $ParamObject,
+        LayoutObject       => $LayoutObject,
+        Value              => $DynamicFieldValue,
+        Object             => {
+            %GetParam,
+            $GetParam{DynamicField}->%*,
+            CustomerUserID => $CustomerUserID || '',
+        },
+        UserID   => $Self->{UserID},
+        SetIndex => 0,
+    );
+
+Returns:
+
+    $FilteredValues = ['1', undef, '2'];
+
+or
+
+    $FilteredValues = [
+        {
+            InnerField1 => '1',
+            InnerField2 => 'text',
+        },
+        {
+            InnerField1 => undef,
+            InnerField2 => 'othertext',
+        },
+    ];
+
+=cut
+
+sub FormCacheInitialize {
+    my ( $Self, %Param ) = @_;
+
+    # check needed stuff
+    for my $Needed (qw(DynamicFieldConfig)) {
+        if ( !$Param{$Needed} ) {
+            $Kernel::OM->Get('Kernel::System::Log')->Log(
+                Priority => 'error',
+                Message  => "Need $Needed!"
+            );
+
+            return;
+        }
+    }
+
+    # set the dynamic field specific backend
+    my $DynamicFieldBackend = 'DynamicField' . $Param{DynamicFieldConfig}->{FieldType} . 'Object';
+
+    if ( $Self->{$DynamicFieldBackend}->can('FormCacheInitialize') ) {
+        return $Self->{$DynamicFieldBackend}->FormCacheInitialize(%Param);
+    }
+
+    return $Param{Value};
+}
+
 1;
