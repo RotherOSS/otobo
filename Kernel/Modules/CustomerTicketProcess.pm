@@ -1350,22 +1350,26 @@ sub _OutputActivityDialog {
         # build hash of field configs without suffix attached to name
         my %FieldConfigsPlain = map { $_ => { $Self->{DynamicField}{$_}->%*, Name => $_ } } keys $Self->{DynamicField}->%*;
 
-        # pre-filling cache for reference field - necessary for ACL calculation of lens fields
+        # validate values and set form cache for reference fields
         DYNAMICFIELDNAME:
         for my $DynamicFieldName ( keys $Self->{DynamicField}->%* ) {
             my $DynamicFieldConfig = $Self->{DynamicField}{$DynamicFieldName};
-            my $IsReferenceField   = $DynamicFieldBackendObject->HasBehavior(
-                Behavior           => 'IsReferenceField',
+
+            next DYNAMICFIELDNAME unless IsHashRefWithData($DynamicFieldConfig);
+            next DYNAMICFIELDNAME unless $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"};
+
+            $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"} = $DynamicFieldBackendObject->FormCacheInitialize(
                 DynamicFieldConfig => $DynamicFieldConfig,
-            );
-
-            next DYNAMICFIELDNAME unless $IsReferenceField;
-
-            $Kernel::OM->Get('Kernel::System::Web::FormCache')->SetFormData(
-                LayoutObject => $LayoutObject,
-                FormID       => $Self->{FormID},
-                Key          => 'PossibleValues_DynamicField_' . $DynamicFieldConfig->{Name},
-                Value        => $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"},
+                FormID             => $Self->{FormID},
+                ParamObject        => $Kernel::OM->Get('Kernel::System::Web::Request'),
+                LayoutObject       => $LayoutObject,
+                Value              => $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"},
+                Object             => {
+                    $Param{GetParam}->%*,
+                    $Param{GetParam}{DynamicField}->%*,
+                    CustomerUserID => $Self->{UserID},
+                },
+                CustomerUserID => $Self->{UserID},
             );
         }
 
