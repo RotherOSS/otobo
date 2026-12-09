@@ -2408,6 +2408,156 @@ for my $Count ( 1 .. 3 ) {
     };
 }
 
+# Filename confinement: only a single path component inside the certificate
+# and private directories may be read or deleted.
+subtest 'filename confinement' => sub {
+    my $SampleDirectory = "$Home/scripts/test/sample/SMIME/";
+    my $CertString      = $MainObject->FileRead(
+        Directory => $SampleDirectory,
+        Filename  => 'SMIMECertificate-1.asc',
+    );
+    my %CertificateAdd = $SMIMEObject->CertificateAdd(
+        Certificate => $CertString->$*,
+    );
+    ok( $CertificateAdd{Successful}, 'CertificateAdd()' );
+
+    my $KeyString = $MainObject->FileRead(
+        Directory => $SampleDirectory,
+        Filename  => 'SMIMEPrivateKey-1.asc',
+    );
+    my $Secret = $MainObject->FileRead(
+        Directory => $SampleDirectory,
+        Filename  => 'SMIMEPrivateKeyPass-1.asc',
+    );
+    my %PrivateAdd = $SMIMEObject->PrivateAdd(
+        Private => $KeyString->$*,
+        Secret  => $Secret->$*,
+    );
+    ok( $PrivateAdd{Successful}, 'PrivateAdd()' );
+
+    my $CertificateFilename = $CertificateAdd{Filename} || '';
+    my $PrivateFilename     = $PrivateAdd{Filename}     || '';
+
+    is(
+        $SMIMEObject->CertificateGet( Filename => $CertificateFilename ) // '',
+        $CertString->$*,
+        'CertificateGet() reads a stored certificate filename',
+    );
+    ok(
+        $SMIMEObject->CertificateRead( Filename => $CertificateFilename ),
+        'CertificateRead() reads a stored certificate filename',
+    );
+
+    my ( $StoredPrivate, $StoredSecret ) = $SMIMEObject->PrivateGet(
+        Filename => $PrivateFilename,
+    );
+    ok( $StoredPrivate && $StoredSecret, 'PrivateGet() reads a stored private key filename' );
+
+    my $UnsafeFilename = '../smime-confinement-outside.txt';
+    my $OutsideContent = 'smime-confinement-outside';
+    my $OutsideFile    = "$Home/var/tmp/smime-confinement-outside.txt";
+    ok(
+        $MainObject->FileWrite(
+            Location => $OutsideFile,
+            Content  => \$OutsideContent,
+        ),
+        'Created file outside the S/MIME directories',
+    );
+
+    is(
+        scalar $SMIMEObject->CertificateGet( Filename => $UnsafeFilename ) // '',
+        '',
+        'CertificateGet() rejects a filename that is not a single path component',
+    );
+    is(
+        scalar $SMIMEObject->CertificateRead( Filename => $UnsafeFilename ) // '',
+        '',
+        'CertificateRead() rejects a filename that is not a single path component',
+    );
+
+    my ($UnsafePrivate) = $SMIMEObject->PrivateGet(
+        Filename => $UnsafeFilename,
+    );
+    ok( !$UnsafePrivate, 'PrivateGet() rejects a filename that is not a single path component' );
+
+    my %UnsafeCertificateRemove = $SMIMEObject->CertificateRemove(
+        Filename => $UnsafeFilename,
+    );
+    ok(
+        !$UnsafeCertificateRemove{Successful},
+        'CertificateRemove() rejects a filename that is not a single path component',
+    );
+
+    my %UnsafePrivateRemove = $SMIMEObject->PrivateRemove(
+        Filename => $UnsafeFilename,
+    );
+    ok(
+        !$UnsafePrivateRemove{Successful},
+        'PrivateRemove() rejects a filename that is not a single path component',
+    );
+
+    my $OutsideAfter = $MainObject->FileRead(
+        Location => $OutsideFile,
+    );
+    ok(
+        $OutsideAfter && $OutsideAfter->$* eq $OutsideContent,
+        'Rejected filenames leave the file outside the S/MIME directories unchanged',
+    );
+
+    my $TargetContent = 'smime-confinement-target';
+    my $TargetFile    = "$Home/var/tmp/smime-confinement-target.txt";
+    ok(
+        $MainObject->FileWrite(
+            Location => $TargetFile,
+            Content  => \$TargetContent,
+        ),
+        'Created symlink target outside the certificate directory',
+    );
+
+    my $SymlinkName = 'symlink1.0';
+    my $SymlinkPath = "$CertPath/$SymlinkName";
+    ok(
+        symlink( $TargetFile, $SymlinkPath ),
+        'Created a certificate directory symlink to a file outside that directory',
+    );
+
+    is(
+        scalar $SMIMEObject->CertificateGet( Filename => $SymlinkName ) // '',
+        '',
+        'CertificateGet() rejects a symlink that leaves the certificate directory',
+    );
+
+    my %SymlinkRemove = $SMIMEObject->CertificateRemove(
+        Filename => $SymlinkName,
+    );
+    ok(
+        !$SymlinkRemove{Successful},
+        'CertificateRemove() rejects a symlink that leaves the certificate directory',
+    );
+
+    my $TargetAfter = $MainObject->FileRead(
+        Location => $TargetFile,
+    );
+    ok(
+        $TargetAfter && $TargetAfter->$* eq $TargetContent,
+        'CertificateRemove() does not delete the symlink target',
+    );
+
+    unlink $SymlinkPath if -l $SymlinkPath;
+    unlink $TargetFile;
+    unlink $OutsideFile;
+
+    my %PrivateRemoveResult = $SMIMEObject->PrivateRemove(
+        Filename => $PrivateFilename,
+    );
+    ok( $PrivateRemoveResult{Successful}, 'PrivateRemove() deletes a stored private key filename' );
+
+    my %CertificateRemoveResult = $SMIMEObject->CertificateRemove(
+        Filename => $CertificateFilename,
+    );
+    ok( $CertificateRemoveResult{Successful}, 'CertificateRemove() deletes a stored certificate filename' );
+};
+
 rmtree($CertPath);
 rmtree($PrivatePath);
 
