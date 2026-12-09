@@ -32,7 +32,7 @@ use List::Util qw(any none);
 
 # OTOBO modules
 use Kernel::Language              qw(Translatable);
-use Kernel::System::VariableCheck qw(DataIsDifferent IsArrayRefWithData IsStringWithData);
+use Kernel::System::VariableCheck qw(DataIsDifferent IsArrayRefWithData IsHashRefWithData IsStringWithData);
 
 our @ObjectDependencies = (
     'Kernel::Config',
@@ -276,6 +276,11 @@ sub EditFieldRender {
         $Value = $DFDetails->{DefaultValue} // '';
     }
     $Value = $Param{Value} // $Value;
+
+    # check if there is a Template and retrieve the dynamic field value from there
+    if ( IsHashRefWithData( $Param{Template} ) && defined $Param{Template}{$FieldName} ) {
+        $Value = $Param{Template}{$FieldName};
+    }
 
     if ( !ref $Value ) {
         $Value = [$Value];
