@@ -25,7 +25,7 @@ use warnings;
 use Mail::Address ();
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(:all);
+use Kernel::System::VariableCheck qw(IsHashRefWithData IsPositiveInteger IsStringWithData);
 use Kernel::Language              qw(Translatable);
 
 our $ObjectManagerDisabled = 1;

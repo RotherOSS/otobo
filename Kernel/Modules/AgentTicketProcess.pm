@@ -20,13 +20,12 @@ use strict;
 use warnings;
 
 # core modules
-use List::Util qw(none);
 
 # CPAN modules
 use Mail::Address ();
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(:all);
+use Kernel::System::VariableCheck qw(IsArrayRefWithData IsHashRefWithData IsPositiveInteger IsStringWithData);
 use Kernel::Language              qw(Translatable);
 
 our $ObjectManagerDisabled = 1;
@@ -558,7 +557,6 @@ sub _RenderAjax {
     # get needed objects
     my $ConfigObject            = $Kernel::OM->Get('Kernel::Config');
     my $FieldRestrictionsObject = $Kernel::OM->Get('Kernel::System::Ticket::FieldRestrictions');
-    my $ParamObject             = $Kernel::OM->Get('Kernel::System::Web::Request');
     my $TicketObject            = $Kernel::OM->Get('Kernel::System::Ticket');
 
     # Get the activity dialog's Submit Params or Config Params
