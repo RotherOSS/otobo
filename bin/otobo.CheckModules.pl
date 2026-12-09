@@ -202,17 +202,18 @@ my %IsStandardFeature = (
 # used for creating the file 'cpanfile.docker'
 my %IsDockerFeature = (
     %IsCommonFeature,
-    'db:odbc'            => 1,
-    'db:postgresql'      => 1,
-    'db:sqlite'          => 1,
-    'devel:encoding'     => 1,
-    'devel:test'         => 1,
-    'div:locallib'       => 1,
-    'div:zlib'           => 1,
-    'gazelle'            => 1,
-    'performance:redis'  => 1,
-    'storage:s3'         => 1,
-    'auth:openidconnect' => 1,
+    'db:odbc'               => 1,
+    'db:postgresql'         => 1,
+    'db:sqlite'             => 1,
+    'devel:encoding'        => 1,
+    'devel:test'            => 1,
+    'div:locallib'          => 1,
+    'div:zlib'              => 1,
+    'div:perl_core_modules' => 1,
+    'gazelle'               => 1,
+    'performance:redis'     => 1,
+    'storage:s3'            => 1,
+    'auth:openidconnect'    => 1,
 
     # Devel::NYTProf is not installed by default in the Docker image.
     # Uncomment the next line in order to add profiling modules during development.
@@ -1067,6 +1068,14 @@ my @NeededModules = (
             emerge => 'dev-perl/Const-Fast',
             zypper => 'perl-Const-Fast',
             ports  => 'devel/p5-Const-Fast',
+        },
+    },
+    {
+        Module          => 'Net::FTP',
+        Features        => ['div:perl_core_modules'],
+        VersionRequired => '>= 3.17',
+        Comment         => 'Core module. Version 3.17 fixes CVE-2026-40558',
+        InstTypes       => {
         },
     },
 

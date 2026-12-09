@@ -213,6 +213,12 @@ feature 'div:locallib', 'Support for feature div:locallib' => sub {
 
 };
 
+feature 'div:perl_core_modules', 'Support for feature div:perl_core_modules' => sub {
+    # Core module. Version 3.17 fixes CVE-2026-40558
+    requires 'Net::FTP', '>= 3.17';
+
+};
+
 feature 'div:xmlparser', 'Support for feature div:xmlparser' => sub {
     # Recommended for XML processing.
     requires 'XML::Parser';
@@ -340,6 +346,9 @@ feature 'optional', 'Support for feature optional' => sub {
 
     # Recommended for XML processing.
     requires 'XML::Parser';
+
+    # Core module. Version 3.17 fixes CVE-2026-40558
+    requires 'Net::FTP', '>= 3.17';
 
     # for deeply inspecting scalars, especially strings
     requires 'Data::Peek';
