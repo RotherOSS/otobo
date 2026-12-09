@@ -230,6 +230,15 @@ sub EditFieldRender {
         };
     }
 
+    # check if there is a Template and retrieve the dynamic field value from there
+    if ( IsHashRefWithData( $Param{Template} ) && defined $Param{Template}->{ $FieldName . 'Used' } ) {
+        my %TemplateValue;
+        for my $Type (qw(Used Year Month Day Hour Minute)) {
+            $TemplateValue{ $FieldName . $Type } = $Param{Template}->{ $FieldName . $Type } || 0;
+        }
+        @ValueParts = ( \%TemplateValue );
+    }
+
     # check and set class if necessary
     # Bug#9358: Class 'DateSelection' is needed for CustomerInterface
     my $FieldClass = 'DynamicFieldText DateSelection';

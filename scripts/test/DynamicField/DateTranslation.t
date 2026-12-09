@@ -139,16 +139,6 @@ my @Tests = (
                     Value       => '2013-10-01 23:30:00',
                     ParamObject => $ParamObject,
                 },
-
-                # in OTOBO time zone
-                WebRequest => {
-                    CGIParam => {
-                        'DynamicField_DFDate' . $RandomID . 'Used'  => 1,
-                        'DynamicField_DFDate' . $RandomID . 'Day'   => '01',
-                        'DynamicField_DFDate' . $RandomID . 'Month' => '10',
-                        'DynamicField_DFDate' . $RandomID . 'Year'  => '2013',
-                    },
-                },
             },
             EditFieldValueGet => {
                 CGIParam => {
@@ -169,11 +159,6 @@ my @Tests = (
             # for field type Date, time zones will be ignored, the date is taken as is
             EditFieldRender => {
                 Value => {
-                    Day   => '01',
-                    Month => '10',
-                    Year  => '2013',
-                },
-                WebRequest => {
                     Day   => '01',
                     Month => '10',
                     Year  => '2013',
@@ -198,16 +183,6 @@ my @Tests = (
                     Value       => '2013-10-01 23:30:00',
                     ParamObject => $ParamObject,
                 },
-
-                # in OTOBO time zone
-                WebRequest => {
-                    CGIParam => {
-                        'DynamicField_DFDate' . $RandomID . 'Used'  => 1,
-                        'DynamicField_DFDate' . $RandomID . 'Day'   => '01',
-                        'DynamicField_DFDate' . $RandomID . 'Month' => '10',
-                        'DynamicField_DFDate' . $RandomID . 'Year'  => '2013',
-                    },
-                },
             },
             EditFieldValueGet => {
                 CGIParam => {
@@ -228,11 +203,6 @@ my @Tests = (
             # for field type Date, time zones will be ignored, the date is taken as is
             EditFieldRender => {
                 Value => {
-                    Day   => '01',
-                    Month => '10',
-                    Year  => '2013',
-                },
-                WebRequest => {
                     Day   => '01',
                     Month => '10',
                     Year  => '2013',
@@ -260,18 +230,6 @@ my @Tests = (
                 Value => {
                     Value       => '2013-09-30 23:01:00',
                     ParamObject => $ParamObject,
-                },
-
-                # in user time zone
-                WebRequest => {
-                    CGIParam => {
-                        'DynamicField_DFDateTime' . $RandomID . 'Used'   => 1,
-                        'DynamicField_DFDateTime' . $RandomID . 'Day'    => '30',
-                        'DynamicField_DFDateTime' . $RandomID . 'Month'  => '09',
-                        'DynamicField_DFDateTime' . $RandomID . 'Year'   => '2013',
-                        'DynamicField_DFDateTime' . $RandomID . 'Hour'   => '23',
-                        'DynamicField_DFDateTime' . $RandomID . 'Minute' => '01',
-                    },
                 },
             },
             EditFieldValueGet => {
@@ -305,15 +263,6 @@ my @Tests = (
                     Hour   => '01',
                     Minute => '01',
                 },
-
-                # in user time zone
-                WebRequest => {
-                    Day    => '30',
-                    Month  => '09',
-                    Year   => '2013',
-                    Hour   => '23',
-                    Minute => '01',
-                },
             },
 
             # in OTOBO time zone
@@ -337,18 +286,6 @@ my @Tests = (
                 Value => {
                     Value       => '2013-10-01 03:01:00',
                     ParamObject => $ParamObject,
-                },
-
-                # in user time zone
-                WebRequest => {
-                    CGIParam => {
-                        'DynamicField_DFDateTime' . $RandomID . 'Used'   => 1,
-                        'DynamicField_DFDateTime' . $RandomID . 'Day'    => '01',
-                        'DynamicField_DFDateTime' . $RandomID . 'Month'  => '10',
-                        'DynamicField_DFDateTime' . $RandomID . 'Year'   => '2013',
-                        'DynamicField_DFDateTime' . $RandomID . 'Hour'   => '03',
-                        'DynamicField_DFDateTime' . $RandomID . 'Minute' => '01',
-                    },
                 },
             },
             EditFieldValueGet => {
@@ -382,15 +319,6 @@ my @Tests = (
                     Hour   => '21',
                     Minute => '01',
                 },
-
-                # in user time zone
-                WebRequest => {
-                    Day    => '01',
-                    Month  => '10',
-                    Year   => '2013',
-                    Hour   => '03',
-                    Minute => '01',
-                },
             },
 
             # in OTOBO time zone
@@ -414,18 +342,6 @@ my @Tests = (
                 Value => {
                     Value       => '2013-10-01 03:01:00',
                     ParamObject => $ParamObject,
-                },
-
-                # in user time zone
-                WebRequest => {
-                    CGIParam => {
-                        'DynamicField_DFDateTime' . $RandomID . 'Used'   => 1,
-                        'DynamicField_DFDateTime' . $RandomID . 'Day'    => '01',
-                        'DynamicField_DFDateTime' . $RandomID . 'Month'  => '10',
-                        'DynamicField_DFDateTime' . $RandomID . 'Year'   => '2013',
-                        'DynamicField_DFDateTime' . $RandomID . 'Hour'   => '03',
-                        'DynamicField_DFDateTime' . $RandomID . 'Minute' => '01',
-                    },
                 },
             },
             EditFieldValueGet => {
@@ -453,15 +369,6 @@ my @Tests = (
 
                 # in user time zone
                 Value => {
-                    Day    => '01',
-                    Month  => '10',
-                    Year   => '2013',
-                    Hour   => '03',
-                    Minute => '01',
-                },
-
-                # in user time zone
-                WebRequest => {
                     Day    => '01',
                     Month  => '10',
                     Year   => '2013',

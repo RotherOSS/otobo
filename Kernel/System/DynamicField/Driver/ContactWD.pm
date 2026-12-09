@@ -212,6 +212,11 @@ sub EditFieldRender {
     # set the field value
     $Value = $Param{Value} // $Value;
 
+    # check if there is a Template and retrieve the dynamic field value from there
+    if ( IsHashRefWithData( $Param{Template} ) ) {
+        $Value = $Param{Template}->{$FieldName};
+    }
+
     # check and set class if necessary
     # The CSS class DynamicFieldContactWD is needed for Autocomplete
     my $FieldClass = 'W50pc DynamicFieldContactWD';
