@@ -41,19 +41,24 @@ sub new {
     $Self->{IncludeInvalid} = $Preferences{ $Self->{PrefKeyIncludeInvalid} };
 
     # get the dynamic fields for ticket object
-    my $DynamicField = $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
-        Valid      => 1,
-        ObjectType => ['Ticket'],
-    );
+    my @DynamicField = @{
+        $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
+            Valid      => 1,
+            ObjectType => ['Ticket'],
+        )
+    };
 
-    # TODO Adjust GenericAgent module to handle multivalue and set fields correctly
-    $Self->{DynamicField}->@* = grep {
-        my $IsSetField = $Kernel::OM->Get('Kernel::System::DynamicField::Backend')->HasBehavior(
+    @DynamicField = grep { !$_->{Config}{MultiValue} && $_->{FieldType} !~ /^(Set|Lens)$/ } @DynamicField;
+
+    @DynamicField = grep {
+        my $IsReferenceField = $Kernel::OM->Get('Kernel::System::DynamicField::Backend')->HasBehavior(
             DynamicFieldConfig => $_,
-            Behavior           => 'IsSetField',
+            Behavior           => 'IsReferenceField',
         );
-        !$_->{Config}{MultiValue} && !$IsSetField
-    } $DynamicField->@*;
+        !$IsReferenceField
+    } @DynamicField;
+
+    $Self->{DynamicField} = \@DynamicField;
 
     return $Self;
 }
@@ -1271,6 +1276,14 @@ sub _MaskUpdate {
             Behavior           => 'IsAttachment',
         );
         next DYNAMICFIELD if $IsAttachment;
+
+        # Check if field is Script type
+        #   this field is not updatable by Generic Agent
+        my $IsScriptField = $DynamicFieldBackendObject->HasBehavior(
+            DynamicFieldConfig => $DynamicFieldConfig,
+            Behavior           => 'IsScriptField',
+        );
+        next DYNAMICFIELD if $IsScriptField;
 
         my $PossibleValuesFilter;
 

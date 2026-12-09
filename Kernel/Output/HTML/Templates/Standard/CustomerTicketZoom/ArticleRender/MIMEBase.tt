@@ -53,8 +53,8 @@
                         <!-- show accounted time and dynamic fields -->
                         <p class='ooo12'><span class='ooo12g'>[% Translate(ArticleField.value.Label) | html %]:</span>
                         [% IF ArticleField.value.Link %]
-                            <a href="[% ArticleField.value.Link | Interpolate %]"
-                                [% IF ArticleField.value.LinkPreview %] data-trigger="floater" data-floater-url="[% ArticleField.value.LinkPreview | Interpolate %]"[% END %]
+                            <a href="[% ArticleField.value.Link | Interpolate | html %]"
+                                [% IF ArticleField.value.LinkPreview %] data-trigger="floater" data-floater-url="[% ArticleField.value.LinkPreview | Interpolate | html %]"[% END %]
                                 target="_blank" class="DynamicFieldLink">
                                     [% ArticleField.value.Value %]
                             </a>

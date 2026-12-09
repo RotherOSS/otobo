@@ -193,7 +193,7 @@ button.oooXS {
  * @subsection  Links
  */
 
-a {
+a.ColoredLink {
     text-decoration: none;
     color: #001bff;
     color: var(--colTextLink);

@@ -211,7 +211,7 @@
                 <td>
                     <div title="[% Data.Title | html %]">
 [% RenderBlockStart("ContentLargeTicketGenericDynamicFieldLink") %]
-                        <a href="[% Data.Link | Interpolate %]"  target="_blank" class="DynamicFieldLink">[% Data.Value %]</a>
+                        <a href="[% Data.Link | Interpolate | html %]"  target="_blank" class="DynamicFieldLink">[% Data.Value %]</a>
 [% RenderBlockEnd("ContentLargeTicketGenericDynamicFieldLink") %]
 [% RenderBlockStart("ContentLargeTicketGenericDynamicFieldPlain") %]
                         [% Data.Value %]

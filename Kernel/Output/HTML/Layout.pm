@@ -923,6 +923,8 @@ sub ChallengeTokenCheck {
 
         next SESSION if !$Data{UserID};
         next SESSION if $Data{UserID} ne $Self->{UserID};
+        next SESSION if !$Data{UserType};
+        next SESSION if $Data{UserType} ne ( $Self->{UserType} // '' );
         next SESSION if !$Data{UserChallengeToken};
 
         # check ChallengeToken
@@ -2681,7 +2683,10 @@ sub Attachment {
         $Headers{'X-Frame-Options'} = 'SAMEORIGIN';
     }
 
-    if ( $Param{Sandbox} && !$Kernel::OM->Get('Kernel::Config')->Get('DisableContentSecurityPolicy') ) {
+    # prevent browsers from sniffing a different content type than the declared one
+    $Headers{'X-Content-Type-Options'} = 'nosniff';
+
+    if ( $Param{Sandbox} && !$ConfigObject->Get('DisableContentSecurityPolicy') ) {
 
         # Do not allow external and inline scripts, active content, frames, but keep allowing inline styles
         #   as this is a common use case in emails.

@@ -82,6 +82,15 @@ my @Tests = (
         Result   => 'Test: B&B 1234',
     },
     {
+        Name => 'Interpolate filter with to-be-escaped character',
+        Data => {
+            Title  => 'B&B [% Data.String %]',
+            String => 'https://some.url&other=stuff'
+        },
+        Template => 'Test: [% Data.Title | Interpolate | html %]',
+        Result   => 'Test: B&amp;B https://some.url&amp;other=stuff',
+    },
+    {
         Name => 'Interpolate function',
         Data => {
             Title    => 'B&B [% Data.TicketID %]',
