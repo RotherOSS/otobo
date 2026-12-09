@@ -4680,9 +4680,7 @@ via the Preferences button after logging in.
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOLineChart.js</Item>
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOMultiBarChart.js</Item>
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOStackedAreaChart.js</Item>
-                        <Item>thirdparty/canvg-1.4/rgbcolor.js</Item>
-                        <Item>thirdparty/canvg-1.4/StackBlur.js</Item>
-                        <Item>thirdparty/canvg-1.4/canvg.js</Item>
+                        <Item>thirdparty/canvg-4.0.3/canvg.min.js</Item>
                         <Item>thirdparty/StringView-8/stringview.js</Item>
                         <Item>Core.UI.AdvancedChart.js</Item>
                         <Item>Core.UI.AllocationList.js</Item>
@@ -8401,9 +8399,7 @@ via the Preferences button after logging in.
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOLineChart.js</Item>
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOMultiBarChart.js</Item>
                         <Item>thirdparty/nvd3-1.7.1/models/OTOBOStackedAreaChart.js</Item>
-                        <Item>thirdparty/canvg-1.4/rgbcolor.js</Item>
-                        <Item>thirdparty/canvg-1.4/StackBlur.js</Item>
-                        <Item>thirdparty/canvg-1.4/canvg.js</Item>
+                        <Item>thirdparty/canvg-4.0.3/canvg.min.js</Item>
                         <Item>thirdparty/StringView-8/stringview.js</Item>
                         <Item>Core.Agent.Statistics.js</Item>
                         <Item>Core.UI.AdvancedChart.js</Item>

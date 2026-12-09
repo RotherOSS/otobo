@@ -242,6 +242,9 @@ requires 'Plack::Middleware::ReverseProxy';
 
 # };
 
+# Feature 'div:perl_core_modules' is not needed
+
+
 # Feature 'div:qrcode' is not needed
 
 

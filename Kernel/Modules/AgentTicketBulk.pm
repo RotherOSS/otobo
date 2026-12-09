@@ -631,6 +631,19 @@ sub Run {
                 if ( !$TicketID ) {
                     $Error{'MergeToInvalid'} = 'ServerError';
                 }
+
+                # Same response as an unknown ticket number, so a denied target
+                # does not confirm that the ticket number exists.
+                elsif (
+                    !$TicketObject->TicketPermission(
+                        Type     => 'rw',
+                        TicketID => $TicketID,
+                        UserID   => $Self->{UserID},
+                    )
+                    )
+                {
+                    $Error{'MergeToInvalid'} = 'ServerError';
+                }
             }
             if ( $GetParam{'LinkTogetherParent'} ) {
                 $CheckItemObject->StringClean(
@@ -687,7 +700,21 @@ sub Run {
         # (it's the same for all tickets, so do it only once):
         my $MainTicketID;
 
+        # tickets the agent can read, only these are linked together
+        my @LinkPartnerTicketIDs;
+
         if ( ( $Self->{Subaction} eq 'Do' ) && ( !%Error ) ) {
+
+            # link together, checked once instead of for every ticket pair
+            if ( $GetParam{'LinkTogether'} ) {
+                @LinkPartnerTicketIDs = grep {
+                    $TicketObject->TicketPermission(
+                        Type     => 'ro',
+                        TicketID => $_,
+                        UserID   => $Self->{UserID},
+                    )
+                } @TicketIDs;
+            }
 
             # merge to
             if ( $GetParam{'MergeToSelection'} eq 'OptionMergeTo' && $GetParam{'MergeTo'} ) {
@@ -699,10 +726,18 @@ sub Run {
             # merge to oldest
             elsif ( $GetParam{'MergeToSelection'} eq 'OptionMergeToOldest' ) {
 
-                # find oldest
+                # find oldest ticket the agent can write
                 my $OldestCreateTime;
                 my $OldestTicketID;
+                TICKETIDCHECK:
                 for my $TicketIDCheck (@TicketIDs) {
+                    my $TicketAccess = $TicketObject->TicketPermission(
+                        Type     => 'rw',
+                        TicketID => $TicketIDCheck,
+                        UserID   => $Self->{UserID},
+                    );
+                    next TICKETIDCHECK if !$TicketAccess;
+
                     my %Ticket = $TicketObject->TicketGet(
                         TicketID      => $TicketIDCheck,
                         DynamicFields => 0,
@@ -1097,7 +1132,7 @@ sub Run {
 
                 # link together
                 if ( $GetParam{'LinkTogether'} ) {
-                    for my $TicketIDPartner (@TicketIDs) {
+                    for my $TicketIDPartner (@LinkPartnerTicketIDs) {
                         if ( $TicketID ne $TicketIDPartner ) {
                             $LinkObject->LinkAdd(
                                 SourceObject => 'Ticket',

@@ -34,7 +34,16 @@ sub new {
     my ( $Type, %Param ) = @_;
 
     # allocate new hash for object
-    return bless {%Param}, $Type;
+    my $Self = {%Param};
+    bless( $Self, $Type );
+
+    # get form id
+    $Self->{FormID} = $Kernel::OM->Get('Kernel::System::Web::FormCache')->PrepareFormID(
+        ParamObject  => $Kernel::OM->Get('Kernel::System::Web::Request'),
+        LayoutObject => $Kernel::OM->Get('Kernel::Output::HTML::Layout'),
+    );
+
+    return $Self;
 }
 
 sub Run {
@@ -250,6 +259,15 @@ sub Run {
     }
 
     push @{$DynamicField}, @SetInnerFields;
+
+    # populate all configured dynamic fields as ACL-visible
+    my %Visibility = map { ( "DynamicField_$_->{Name}" => 1 ) } $DynamicField->@*;
+    $Kernel::OM->Get('Kernel::System::Cache')->Set(
+        Type  => 'HiddenFields',
+        Key   => $Self->{FormID},
+        Value => {%Visibility},
+        TTL   => 60 * 20,           # 20 min
+    );
 
     # collect all searchable article field definitions and add the fields to the attributes array
     my %ArticleSearchableFields = $Kernel::OM->Get('Kernel::System::Ticket::Article')->ArticleSearchableFieldsList();
@@ -562,6 +580,15 @@ sub Run {
                 );
             }
         }
+
+        # delete hidden fields cache
+        $Kernel::OM->Get('Kernel::System::Cache')->Delete(
+            Type => 'HiddenFields',
+            Key  => $Self->{FormID},
+        );
+
+        # remove all form data
+        $Kernel::OM->Get('Kernel::System::Web::FormCache')->FormIDRemove( FormID => $Self->{FormID} );
 
         my %TimeMap = (
             ArticleCreate    => 'ArticleTime',
@@ -2529,6 +2556,7 @@ sub Run {
             Data => {
                 %Param,
                 %GetParam,
+                FormID      => $Self->{FormID},
                 EmptySearch => $EmptySearch,
             },
         );
@@ -2755,7 +2783,7 @@ sub _ExtractInnerDynamicFields {
         my %InnerFieldConfig = $InnerFieldConfigRef->%*;
 
         $InnerFieldConfig{Label} = $Label . '::' . $InnerFieldConfig{Label};
-        push @$SetInnerFields, \%InnerFieldConfig;
+        push $SetInnerFields->@*, \%InnerFieldConfig;
     }
 
     # otherwise if it is a Grid, walk the Grid and find it's contained DFs
