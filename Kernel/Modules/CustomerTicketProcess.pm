@@ -1032,14 +1032,11 @@ sub _GetParam {
         $DynamicFieldConfig->{ProcessSuffix} = $Self->{IDSuffix};
 
         # Get DynamicField Values
-        $GetParam{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
+        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
             DynamicFieldConfig => $DynamicFieldConfig,
             ParamObject        => $ParamObject,
             LayoutObject       => $LayoutObject,
         );
-
-        # ACLCompat
-        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $GetParam{ 'DynamicField_' . $DynamicFieldName };
     }
 
     return \%GetParam;
@@ -1302,7 +1299,7 @@ sub _OutputActivityDialog {
 
             DYNAMICFIELD:
             for my $Name ( keys $Self->{DynamicField}->%* ) {
-                $Param{GetParam}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
+                $Param{GetParam}{DynamicField}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
             }
         }
 
@@ -1435,7 +1432,7 @@ sub _OutputActivityDialog {
     # some fields should be skipped for the customer interface
     my $SkipFields = [ 'Owner', 'Responsible', 'Lock', 'PendingTime', 'CustomerID' ];
 
-    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}->{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
+    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
 
     # Loop through ActivityDialogFields and render their output
     DIALOGFIELD:
@@ -1502,7 +1499,7 @@ sub _OutputActivityDialog {
             my $Response         = $Self->_RenderDynamicField(
                 ActivityDialogField => $ActivityDialog->{Fields}{$CurrentField},
                 FieldName           => $DynamicFieldName,
-                Value               => $Param{GetParam}{ 'DynamicField_' . $DynamicFieldName },
+                Value               => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $DynamicFieldName },
                 DescriptionShort    => $ActivityDialog->{Fields}{$CurrentField}{DescriptionShort},
                 DescriptionLong     => $ActivityDialog->{Fields}{$CurrentField}{DescriptionLong},
                 Ticket              => \%Ticket        || {},

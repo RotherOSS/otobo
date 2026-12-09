@@ -1492,14 +1492,11 @@ sub _GetParam {
         }
 
         # Get DynamicField Values
-        $GetParam{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
+        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
             DynamicFieldConfig => $DynamicFieldConfig,
             ParamObject        => $ParamObject,
             LayoutObject       => $LayoutObject,
         );
-
-        # ACLCompat
-        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $GetParam{ 'DynamicField_' . $DynamicFieldName };
     }
 
     return \%GetParam;
@@ -1899,7 +1896,7 @@ sub _OutputActivityDialog {
             for my $DynamicFieldConfig ( values $Self->{DynamicField}->%* ) {
                 next DYNAMICFIELD unless IsHashRefWithData($DynamicFieldConfig);
 
-                $Param{GetParam}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } = $DynamicFieldBackendObject->ValueGet(
+                $Param{GetParam}{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } = $DynamicFieldBackendObject->ValueGet(
                     DynamicFieldConfig => $DynamicFieldConfig,
                     ObjectID           => $Self->{LinkTicketID},
                     ProcessSuffix      => $Self->{IDSuffix},
@@ -1912,7 +1909,7 @@ sub _OutputActivityDialog {
 
             DYNAMICFIELD:
             for my $Name ( keys $Self->{DynamicField}->%* ) {
-                $Param{GetParam}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
+                $Param{GetParam}{DynamicField}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
             }
         }
 
@@ -2040,7 +2037,7 @@ sub _OutputActivityDialog {
         }
     }
 
-    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
+    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
 
     # Loop through ActivityDialogFields and render their output
     DIALOGFIELD:
@@ -2102,7 +2099,7 @@ sub _OutputActivityDialog {
             my $Response         = $Self->_RenderDynamicField(
                 ActivityDialogField => $ActivityDialog->{Fields}{$CurrentField},
                 FieldName           => $DynamicFieldName,
-                Value               => $Param{GetParam}{ 'DynamicField_' . $DynamicFieldName },
+                Value               => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $DynamicFieldName },
                 DescriptionShort    => $ActivityDialog->{Fields}{$CurrentField}{DescriptionShort},
                 DescriptionLong     => $ActivityDialog->{Fields}{$CurrentField}{DescriptionLong},
                 Ticket              => \%Ticket        || {},
