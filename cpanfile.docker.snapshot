@@ -2391,7 +2391,6 @@ DISTRIBUTIONS
     requirements:
       CPAN 0
       Encode 1.98
-      Encode::HanExtra 0.20
       ExtUtils::MakeMaker 6.42
       Test::More 0
       perl 5.005
@@ -3872,51 +3871,51 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006
-  TimeDate-2.35
-    pathname: A/AT/ATOOMIC/TimeDate-2.35.tar.gz
+  TimeDate-2.36
+    pathname: A/AT/ATOOMIC/TimeDate-2.36.tar.gz
     provides:
-      Date::Format 2.35
-      Date::Format::Generic 2.35
-      Date::Language 2.35
-      Date::Language::Afar 2.35
-      Date::Language::Amharic 2.35
-      Date::Language::Arabic 2.35
-      Date::Language::Austrian 2.35
-      Date::Language::Brazilian 2.35
-      Date::Language::Bulgarian 2.35
-      Date::Language::Chinese 2.35
-      Date::Language::Chinese_GB 2.35
-      Date::Language::Czech 2.35
-      Date::Language::Danish 2.35
-      Date::Language::Dutch 2.35
-      Date::Language::English 2.35
-      Date::Language::Finnish 2.35
-      Date::Language::French 2.35
-      Date::Language::Gedeo 2.35
-      Date::Language::German 2.35
-      Date::Language::Greek 2.35
-      Date::Language::Hungarian 2.35
-      Date::Language::Icelandic 2.35
-      Date::Language::Italian 2.35
-      Date::Language::Norwegian 2.35
-      Date::Language::Occitan 2.35
-      Date::Language::Oromo 2.35
-      Date::Language::Portuguese 2.35
-      Date::Language::Romanian 2.35
-      Date::Language::Russian 2.35
-      Date::Language::Russian_cp1251 2.35
-      Date::Language::Russian_koi8r 2.35
-      Date::Language::Sidama 2.35
-      Date::Language::Somali 2.35
-      Date::Language::Spanish 2.35
-      Date::Language::Swedish 2.35
-      Date::Language::Tigrinya 2.35
-      Date::Language::TigrinyaEritrean 2.35
-      Date::Language::TigrinyaEthiopian 2.35
-      Date::Language::Turkish 2.35
-      Date::Parse 2.35
-      Time::Zone 2.35
-      TimeDate 2.35
+      Date::Format 2.36
+      Date::Format::Generic 2.36
+      Date::Language 2.36
+      Date::Language::Afar 2.36
+      Date::Language::Amharic 2.36
+      Date::Language::Arabic 2.36
+      Date::Language::Austrian 2.36
+      Date::Language::Brazilian 2.36
+      Date::Language::Bulgarian 2.36
+      Date::Language::Chinese 2.36
+      Date::Language::Chinese_GB 2.36
+      Date::Language::Czech 2.36
+      Date::Language::Danish 2.36
+      Date::Language::Dutch 2.36
+      Date::Language::English 2.36
+      Date::Language::Finnish 2.36
+      Date::Language::French 2.36
+      Date::Language::Gedeo 2.36
+      Date::Language::German 2.36
+      Date::Language::Greek 2.36
+      Date::Language::Hungarian 2.36
+      Date::Language::Icelandic 2.36
+      Date::Language::Italian 2.36
+      Date::Language::Norwegian 2.36
+      Date::Language::Occitan 2.36
+      Date::Language::Oromo 2.36
+      Date::Language::Portuguese 2.36
+      Date::Language::Romanian 2.36
+      Date::Language::Russian 2.36
+      Date::Language::Russian_cp1251 2.36
+      Date::Language::Russian_koi8r 2.36
+      Date::Language::Sidama 2.36
+      Date::Language::Somali 2.36
+      Date::Language::Spanish 2.36
+      Date::Language::Swedish 2.36
+      Date::Language::Tigrinya 2.36
+      Date::Language::TigrinyaEritrean 2.36
+      Date::Language::TigrinyaEthiopian 2.36
+      Date::Language::Turkish 2.36
+      Date::Parse 2.36
+      Time::Zone 2.36
+      TimeDate 2.36
     requirements:
       Carp 0
       ExtUtils::MakeMaker 0
@@ -4484,21 +4483,16 @@ DISTRIBUTIONS
       Net::LDAPS 0.06
     requirements:
       Convert::ASN1 0.2
-      Digest::HMAC_MD5 0
       Digest::MD5 0
       ExtUtils::MakeMaker 6.59
       File::Basename 0
       File::Compare 0
       File::Path 0
-      HTTP::Negotiate 0
       HTTP::Response 0
       HTTP::Status 0
       IO::File 0
       IO::Socket::SSL 1.26
-      JSON 0
-      LWP 0
       LWP::MediaTypes 0
-      LWP::Protocol 0
       MIME::Base64 0
       Test::More 0
       Text::Soundex 0
