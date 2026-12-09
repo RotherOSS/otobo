@@ -332,21 +332,6 @@ sub EditFieldRender {
     }
     $Value = $Param{Value} // $Value;
 
-    # extract the dynamic field value from the web request
-    my $FieldValue = $Self->EditFieldValueGet(
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( $FieldConfig->{MultiValue} ) {
-        if ( $FieldValue->@* ) {
-            $Value = $FieldValue;
-        }
-    }
-    elsif ( defined $FieldValue ) {
-        $Value = $FieldValue;
-    }
-
     if ( !ref $Value ) {
         $Value = [$Value];
     }

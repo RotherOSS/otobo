@@ -677,7 +677,7 @@ my $OTOBOApp = builder {
             };
         };
 
-        Kernel::System::Web::InterfaceAgent->new(
+        Kernel::System::Web::InterfaceCustomer->new(
             Debug => 0,
         )->to_app;
     };

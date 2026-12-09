@@ -285,11 +285,17 @@ sub RemoveSessionID {
 
 =head2 RemoveSessionByUser()
 
-Removes a session from a user.
+Removes all sessions that match the given user login.
 
     $SessionObject->RemoveSessionByUser(
-        UserLogin => 'some_user_login'
+        UserLogin     => 'some_user_login',
+        UserType      => 'User',                # optional, 'User' or 'Customer'
+        KeepSessionID => '1234567890123456',    # optional, keep this session
     );
+
+C<UserType> limits removal to agent sessions (C<User>) or customer user sessions
+(C<Customer>). If it is omitted, sessions are matched by C<UserLogin> only. An
+agent and a customer user who share that login then both lose their sessions.
 
 Returns true (session deleted) or false (if session can't get deleted).
 
@@ -298,11 +304,26 @@ Returns true (session deleted) or false (if session can't get deleted).
 sub RemoveSessionByUser {
     my ( $Self, %Param ) = @_;
 
+    my $LogObject = $Kernel::OM->Get('Kernel::System::Log');
+
     # Check needed stuff.
     if ( !$Param{UserLogin} ) {
-        $Kernel::OM->Get('Kernel::System::Log')->Log(
+        $LogObject->Log(
             Priority => 'error',
             Message  => 'Need UserLogin!'
+        );
+        return;
+    }
+
+    if (
+        $Param{UserType}
+        && $Param{UserType} ne 'User'
+        && $Param{UserType} ne 'Customer'
+        )
+    {
+        $LogObject->Log(
+            Priority => 'error',
+            Message  => 'Got wrong UserType!'
         );
         return;
     }
@@ -311,11 +332,18 @@ sub RemoveSessionByUser {
 
     SESSIONID:
     for my $SessionID (@SessionIDs) {
+
+        # Keep the session that performed the change, when one was given.
+        next SESSIONID if $Param{KeepSessionID} && $SessionID eq $Param{KeepSessionID};
+
         my %SessionData = $Self->{Backend}->GetSessionIDData(
             SessionID => $SessionID,
         );
 
-        next SESSIONID if $SessionData{UserLogin} ne $Param{UserLogin};
+        next SESSIONID if ( $SessionData{UserLogin} // '' ) ne $Param{UserLogin};
+
+        # Keep the previous behavior when UserType is omitted.
+        next SESSIONID if $Param{UserType} && ( $SessionData{UserType} // '' ) ne $Param{UserType};
 
         $Self->{Backend}->RemoveSessionID(
             SessionID => $SessionID,

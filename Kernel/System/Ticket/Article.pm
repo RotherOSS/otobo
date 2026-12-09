@@ -26,7 +26,7 @@ use parent qw(Kernel::System::EventHandler);
 # CPAN modules
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(IsArrayRefWithData);
+use Kernel::System::VariableCheck qw(IsArrayRefWithData IsPositiveInteger);
 
 our @ObjectDependencies = (
     'Kernel::Config',
@@ -268,6 +268,9 @@ sub ArticleList {
     return unless @MetaArticleList;
 
     if ( $Param{ArticleID} ) {
+
+        # Non-canonical values like '1_6' compare numerically as 1 in Perl, but PostgreSQL 16+ resolves them to 16.
+        return if !IsPositiveInteger( $Param{ArticleID} );
         @MetaArticleList = grep { $_->{ArticleID} == $Param{ArticleID} } @MetaArticleList;
     }
 

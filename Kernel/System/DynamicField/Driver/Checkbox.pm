@@ -294,43 +294,6 @@ sub EditFieldRender {
 
     my @Values;
 
-    # extract the dynamic field value from the web request
-    my $FieldValue = $Self->EditFieldValueGet(
-        ReturnValueStructure => 1,
-        %Param,
-    );
-
-    # cover the single value case
-    if ( !$FieldConfig->{MultiValue} ) {
-        $FieldValue = [$FieldValue];
-    }
-
-    # set values from ParamObject if present
-    if ( defined $FieldValue && $FieldValue->@* ) {
-
-        VALUE_ITEM:
-        for my $ValueItem ( $FieldValue->@* ) {
-            next VALUE_ITEM unless defined $ValueItem;
-            next VALUE_ITEM unless IsHashRefWithData($ValueItem);
-            next VALUE_ITEM unless defined $ValueItem->{UsedValue};
-            next VALUE_ITEM unless defined $ValueItem->{UsedValue} eq '1';
-
-            my $ValueIsUsed = ( $ValueItem->{UsedValue} // '' ) eq '1';
-            if ( !defined $ValueItem->{FieldValue} && $ValueIsUsed ) {
-                push @Values, {
-                    FieldValue => 0,
-                    UsedValue  => 1,
-                };
-                next VALUE_ITEM;
-            }
-
-            push @Values, {
-                FieldValue => $ValueItem->{FieldValue},
-                UsedValue  => $ValueItem->{UsedValue},
-            };
-        }
-    }
-
     if ( !@Values ) {
 
         my @SimpleValues;

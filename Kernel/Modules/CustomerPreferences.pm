@@ -120,7 +120,13 @@ sub Run {
 
             # clear *all* sessions for this user (issue #3440)
             my $AuthSessionObject = $Kernel::OM->Get('Kernel::System::AuthSession');
-            if ( !$AuthSessionObject->RemoveSessionByUser( UserLogin => $UserData{UserLogin} ) ) {
+            if (
+                !$AuthSessionObject->RemoveSessionByUser(
+                    UserLogin => $UserData{UserLogin},
+                    UserType  => 'Customer',
+                )
+                )
+            {
                 $LayoutObject->FatalError(
                     Message => Translatable('Can`t remove SessionID.'),
                     Comment => Translatable('Please contact the administrator.'),

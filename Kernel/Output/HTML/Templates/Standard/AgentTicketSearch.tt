@@ -19,6 +19,7 @@
     <form action="[% Env("CGIHandle") %]" method="post" id="SearchForm" class="Validate">
         <input type="hidden" name="Action" value="[% Env("Action") %]" id="SearchAction"/>
         <input type="hidden" name="Subaction" value="Search"/>
+        <input type="hidden" name="FormID" value="[% Data.FormID | html %]"/>
         <input type="hidden" name="EmptySearch" value="[% Data.EmptySearch | html %]" id="EmptySearch"/>
         <input type="hidden" name="ShownAttributes" value="" id="ShownAttributes">
         <fieldset class="TableLike">

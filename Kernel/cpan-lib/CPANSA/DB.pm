@@ -1,5 +1,5 @@
-# created by util/generate at Sun Nov 29 19:30:43 2026
-# https://github.com/briandfoy/cpan-security-advisory.git 9ad98b09d628c8efc21bb8a19434820b3620b554
+# created by util/generate at Tue Dec  1 07:04:00 2026
+# https://github.com/briandfoy/cpan-security-advisory.git fc065d1d087d566d7e426a20a27fa6277666d291
 
 =encoding utf8
 
@@ -82,7 +82,7 @@ package CPANSA::DB;
 use strict;
 use warnings;
 
-our $VERSION = '20261129.002';
+our $VERSION = '20261201.001';
 
 sub db {
 	{
@@ -757,36 +757,56 @@ sub db {
             ">=0.001,<=0.011"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Alien-FreeImage",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-FreeImage-2025-65803-freeimage",
+          "id" => "CPANSA-Alien-FreeImage-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             ">=1.000_1"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Alien-FreeImage",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-FreeImage-2025-65803-freeimage",
+          "id" => "CPANSA-Alien-FreeImage-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         }
       ],
       "main_module" => "Alien::FreeImage",
@@ -1130,55 +1150,21 @@ sub db {
             ">=1.4.5.0,<=1.4.5.3"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2016-8734"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "Apache Subversion's mod_dontdothat module and HTTP clients 1.4.0 through 1.8.16, and 1.9.0 through 1.9.4 are vulnerable to a denial-of-service attack caused by exponential XML entity expansion. The attack can cause the targeted process to consume an excessive amount of CPU resources or memory.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2016-8734-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
+            "https://subversion.apache.org/security/CVE-2016-8734-advisory.txt",
+            "https://lists.apache.org/thread.html/7798f5cda1b2a3c70db4be77694b12dec8fcc1a441b00009d44f0e09\@%3Cannounce.apache.org%3E",
+            "http://www.securitytracker.com/id/1037361",
+            "http://www.securityfocus.com/bid/94588",
+            "http://www.debian.org/security/2017/dsa-3932",
             "https://www.oracle.com/security-alerts/cpuoct2020.html"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.4.5.0,<=1.4.5.3"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
+          "reported" => "2017-10-16",
           "severity" => "medium"
         },
         {
@@ -1186,55 +1172,21 @@ sub db {
             ">=1.4.6.0,<=1.4.6.0"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2016-8734"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "Apache Subversion's mod_dontdothat module and HTTP clients 1.4.0 through 1.8.16, and 1.9.0 through 1.9.4 are vulnerable to a denial-of-service attack caused by exponential XML entity expansion. The attack can cause the targeted process to consume an excessive amount of CPU resources or memory.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2016-8734-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
+            "https://subversion.apache.org/security/CVE-2016-8734-advisory.txt",
+            "https://lists.apache.org/thread.html/7798f5cda1b2a3c70db4be77694b12dec8fcc1a441b00009d44f0e09\@%3Cannounce.apache.org%3E",
+            "http://www.securitytracker.com/id/1037361",
+            "http://www.securityfocus.com/bid/94588",
+            "http://www.debian.org/security/2017/dsa-3932",
             "https://www.oracle.com/security-alerts/cpuoct2020.html"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.4.6.0,<=1.4.6.0"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
+          "reported" => "2017-10-16",
           "severity" => "medium"
         },
         {
@@ -1242,280 +1194,147 @@ sub db {
             ">=1.6.12.0,<=1.6.12.1"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2015-0251"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "The mod_dav_svn server in Subversion 1.5.0 through 1.7.19 and 1.8.0 through 1.8.11 allows remote authenticated users to spoof the svn:author property via a crafted v1 HTTP protocol request sequences.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2015-0251-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
+            "http://subversion.apache.org/security/CVE-2015-0251-advisory.txt",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2015:192",
+            "http://lists.opensuse.org/opensuse-updates/2015-04/msg00008.html",
+            "http://rhn.redhat.com/errata/RHSA-2015-1633.html",
+            "https://support.apple.com/HT205217",
+            "http://lists.apple.com/archives/security-announce/2015/Sep/msg00002.html",
+            "http://www.oracle.com/technetwork/topics/security/bulletinoct2015-2511968.html",
+            "http://www.securityfocus.com/bid/74259",
+            "http://rhn.redhat.com/errata/RHSA-2015-1742.html",
+            "http://www.ubuntu.com/usn/USN-2721-1",
+            "http://seclists.org/fulldisclosure/2015/Jun/32",
+            "http://www.debian.org/security/2015/dsa-3231",
             "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
+            "http://www.securitytracker.com/id/1033214"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.6.12.0,<=1.6.12.1"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
+          "reported" => "2015-04-08",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             ">=1.7.3.0,<=1.17.3.0"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2015-0251"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "The mod_dav_svn server in Subversion 1.5.0 through 1.7.19 and 1.8.0 through 1.8.11 allows remote authenticated users to spoof the svn:author property via a crafted v1 HTTP protocol request sequences.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2015-0251-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
+            "http://subversion.apache.org/security/CVE-2015-0251-advisory.txt",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2015:192",
+            "http://lists.opensuse.org/opensuse-updates/2015-04/msg00008.html",
+            "http://rhn.redhat.com/errata/RHSA-2015-1633.html",
+            "https://support.apple.com/HT205217",
+            "http://lists.apple.com/archives/security-announce/2015/Sep/msg00002.html",
+            "http://www.oracle.com/technetwork/topics/security/bulletinoct2015-2511968.html",
+            "http://www.securityfocus.com/bid/74259",
+            "http://rhn.redhat.com/errata/RHSA-2015-1742.html",
+            "http://www.ubuntu.com/usn/USN-2721-1",
+            "http://seclists.org/fulldisclosure/2015/Jun/32",
+            "http://www.debian.org/security/2015/dsa-3231",
             "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
+            "http://www.securitytracker.com/id/1033214"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.7.3.0,<=1.17.3.0"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
+          "reported" => "2015-04-08",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             ">=1.7.17.0,<=1.17.1.0"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2015-0251"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "The mod_dav_svn server in Subversion 1.5.0 through 1.7.19 and 1.8.0 through 1.8.11 allows remote authenticated users to spoof the svn:author property via a crafted v1 HTTP protocol request sequences.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2015-0251-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
+            "http://subversion.apache.org/security/CVE-2015-0251-advisory.txt",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2015:192",
+            "http://lists.opensuse.org/opensuse-updates/2015-04/msg00008.html",
+            "http://rhn.redhat.com/errata/RHSA-2015-1633.html",
+            "https://support.apple.com/HT205217",
+            "http://lists.apple.com/archives/security-announce/2015/Sep/msg00002.html",
+            "http://www.oracle.com/technetwork/topics/security/bulletinoct2015-2511968.html",
+            "http://www.securityfocus.com/bid/74259",
+            "http://rhn.redhat.com/errata/RHSA-2015-1742.html",
+            "http://www.ubuntu.com/usn/USN-2721-1",
+            "http://seclists.org/fulldisclosure/2015/Jun/32",
+            "http://www.debian.org/security/2015/dsa-3231",
             "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
+            "http://www.securitytracker.com/id/1033214"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.7.17.0,<=1.17.1.0"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
+          "reported" => "2015-04-08",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             "==1.7.19.0"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2015-0251"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "The mod_dav_svn server in Subversion 1.5.0 through 1.7.19 and 1.8.0 through 1.8.11 allows remote authenticated users to spoof the svn:author property via a crafted v1 HTTP protocol request sequences.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2015-0251-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
+            "http://subversion.apache.org/security/CVE-2015-0251-advisory.txt",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2015:192",
+            "http://lists.opensuse.org/opensuse-updates/2015-04/msg00008.html",
+            "http://rhn.redhat.com/errata/RHSA-2015-1633.html",
+            "https://support.apple.com/HT205217",
+            "http://lists.apple.com/archives/security-announce/2015/Sep/msg00002.html",
+            "http://www.oracle.com/technetwork/topics/security/bulletinoct2015-2511968.html",
+            "http://www.securityfocus.com/bid/74259",
+            "http://rhn.redhat.com/errata/RHSA-2015-1742.html",
+            "http://www.ubuntu.com/usn/USN-2721-1",
+            "http://seclists.org/fulldisclosure/2015/Jun/32",
+            "http://www.debian.org/security/2015/dsa-3231",
             "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
+            "http://www.securitytracker.com/id/1033214"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "==1.7.19.0"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
+          "reported" => "2015-04-08",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             "==1.8.11.0"
           ],
           "cves" => [
-            "CVE-2016-2167"
+            "CVE-2015-3187"
           ],
-          "description" => "The canonicalize_username function in svnserve/cyrus_auth.c in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4, when Cyrus SASL authentication is used, allows remote attackers to authenticate and bypass intended access restrictions via a realm string that is a prefix of an expected repository realm string.\n",
+          "description" => "The svn_repos_trace_node_locations function in Apache Subversion before 1.7.21 and 1.8.x before 1.8.14, when path-based authorization is used, allows remote authenticated users to obtain sensitive path information by reading the history of a node that has been moved from a hidden path.\n",
           "distribution" => "Alien-SVN",
           "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2167-subversion",
+          "id" => "CPANSA-Alien-SVN-2015-3187-subversion",
           "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://www.securitytracker.com/id/1035706",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://subversion.apache.org/security/CVE-2016-2167-advisory.txt",
-            "http://www.securityfocus.com/bid/89417",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
+            "http://www.securitytracker.com/id/1033215",
+            "http://subversion.apache.org/security/CVE-2015-3187-advisory.txt",
+            "http://www.debian.org/security/2015/dsa-3331",
+            "http://lists.opensuse.org/opensuse-updates/2015-08/msg00022.html",
+            "http://rhn.redhat.com/errata/RHSA-2015-1633.html",
+            "https://support.apple.com/HT206172",
+            "http://lists.apple.com/archives/security-announce/2016/Mar/msg00003.html",
+            "http://www.securityfocus.com/bid/76273",
+            "http://rhn.redhat.com/errata/RHSA-2015-1742.html",
+            "http://www.ubuntu.com/usn/USN-2721-1",
+            "https://security.gentoo.org/glsa/201610-05"
           ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "==1.8.11.0"
-          ],
-          "cves" => [
-            "CVE-2016-2168"
-          ],
-          "description" => "The req_check_access function in the mod_authz_svn module in the httpd server in Apache Subversion before 1.8.16 and 1.9.x before 1.9.4 allows remote authenticated users to cause a denial of service (NULL pointer dereference and crash) via a crafted header in a (1) MOVE or (2) COPY request, involving an authorization check.\n",
-          "distribution" => "Alien-SVN",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Alien-SVN-2016-2168-subversion",
-          "references" => [
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgJet+7_MAhomFVOXPgLtewcUw9w=k9zdPCkq5tvPxVMA\@mail.gmail.com%3E",
-            "http://www.debian.org/security/2016/dsa-3561",
-            "http://subversion.apache.org/security/CVE-2016-2168-advisory.txt",
-            "http://mail-archives.apache.org/mod_mbox/subversion-announce/201604.mbox/%3CCAP_GPNgfn1iKueW51EpmXzXi_URNfGNofZSgOyW1_jnSeNm5DQ\@mail.gmail.com%3E",
-            "http://www.securitytracker.com/id/1035707",
-            "http://www.securityfocus.com/bid/89320",
-            "http://www.slackware.com/security/viewer.php?l=slackware-security&y=2016&m=slackware-security.417496",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00044.html",
-            "http://lists.opensuse.org/opensuse-updates/2016-05/msg00043.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2016-May/184545.html",
-            "https://security.gentoo.org/glsa/201610-05",
-            "https://www.oracle.com/security-alerts/cpuoct2020.html"
-          ],
-          "reported" => "2016-05-05",
-          "severity" => "medium"
+          "reported" => "2015-08-12",
+          "severity" => undef
         },
         {
           "affected_versions" => [
@@ -8790,19 +8609,16 @@ sub db {
             ">=0.01,<=0.19"
           ],
           "cves" => [
-            "CVE-2022-0776"
+            "CVE-2020-8127"
           ],
-          "description" => "Cross-site Scripting (XSS) - DOM in GitHub repository hakimel/reveal.js prior to 4.3.0.\n",
+          "description" => "Insufficient validation in cross-origin communication (postMessage) in reveal.js version 3.9.1 and earlier allow attackers to perform cross-site scripting attacks.\n",
           "distribution" => "App-revealup",
           "fixed_versions" => [],
-          "id" => "CPANSA-App-revealup-2022-0776-revealjs",
+          "id" => "CPANSA-App-revealup-2020-8127-revealjs",
           "references" => [
-            "https://github.com/hakimel/reveal.js/commit/32cdd3b1872ba8e2267c9e87ae216cb55f40f4d2",
-            "https://huntr.dev/bounties/be2b7ee4-f487-42e1-874a-6bcc410e4001",
-            "https://github.com/yusukebe/App-revealup/issues/12#issuecomment-1169417411",
-            "https://github.com/yusukebe/App-revealup/commit/c8fea67994b1aa6d734066bff9ada4e834b09cb7"
+            "https://hackerone.com/reports/691977"
           ],
-          "reported" => "2022-03-01",
+          "reported" => "2020-02-28",
           "severity" => "medium"
         },
         {
@@ -8810,19 +8626,16 @@ sub db {
             ">=0.20,<=0.21"
           ],
           "cves" => [
-            "CVE-2022-0776"
+            "CVE-2020-8127"
           ],
-          "description" => "Cross-site Scripting (XSS) - DOM in GitHub repository hakimel/reveal.js prior to 4.3.0.\n",
+          "description" => "Insufficient validation in cross-origin communication (postMessage) in reveal.js version 3.9.1 and earlier allow attackers to perform cross-site scripting attacks.\n",
           "distribution" => "App-revealup",
           "fixed_versions" => [],
-          "id" => "CPANSA-App-revealup-2022-0776-revealjs",
+          "id" => "CPANSA-App-revealup-2020-8127-revealjs",
           "references" => [
-            "https://github.com/hakimel/reveal.js/commit/32cdd3b1872ba8e2267c9e87ae216cb55f40f4d2",
-            "https://huntr.dev/bounties/be2b7ee4-f487-42e1-874a-6bcc410e4001",
-            "https://github.com/yusukebe/App-revealup/issues/12#issuecomment-1169417411",
-            "https://github.com/yusukebe/App-revealup/commit/c8fea67994b1aa6d734066bff9ada4e834b09cb7"
+            "https://hackerone.com/reports/691977"
           ],
-          "reported" => "2022-03-01",
+          "reported" => "2020-02-28",
           "severity" => "medium"
         },
         {
@@ -10399,18 +10212,17 @@ sub db {
             ">=0.2.0,<=0.8.4"
           ],
           "cves" => [
-            "CVE-2023-0437"
+            "CVE-2024-6383"
           ],
-          "description" => "When calling bson_utf8_validate on some inputs a loop with an exit condition that cannot be reached may occur, i.e. an infinite loop. This issue affects All MongoDB C Driver versions prior to versions 1.25.0.\n",
+          "description" => "The bson_string_append function in MongoDB C Driver may be vulnerable to a buffer overflow where the function might attempt to allocate too small of buffer and may lead to memory corruption of neighbouring heap memory. This issue affects libbson versions prior to 1.27.1\n",
           "distribution" => "BSON-XS",
           "fixed_versions" => [],
-          "id" => "CPANSA-BSON-XS-2023-0437-libbson",
+          "id" => "CPANSA-BSON-XS-2024-6383-libbson",
           "references" => [
-            "https://nvd.nist.gov/vuln/detail/CVE-2023-0437",
-            "https://jira.mongodb.org/browse/CDRIVER-4747",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/7GUVOAFZFSYTNBF6R7H4XJM5DHWBRQ6P"
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-6383",
+            "https://jira.mongodb.org/browse/CDRIVER-5628"
           ],
-          "reported" => "2024-01-12",
+          "reported" => "2024-07-03",
           "severity" => "moderate"
         }
       ],
@@ -20992,7 +20804,7 @@ sub db {
         {
           "date" => "2023-07-02T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.038",
+          "perl_release" => "5.038000",
           "version" => "2.204_001"
         }
       ]
@@ -21607,7 +21419,7 @@ sub db {
         {
           "date" => "2023-07-02T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.038",
+          "perl_release" => "5.038000",
           "version" => "2.204_001"
         }
       ]
@@ -31060,3879 +30872,2012 @@ sub db {
             ">=1.00,<=1.02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.00,<=1.02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.00,<=1.02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.03,<=1.04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.03,<=1.04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.03,<=1.04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.06"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.06"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.07"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.07"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.07"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.08"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.08"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.08"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.09"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.09"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.09"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.10,<=1.11"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.10,<=1.11"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.10,<=1.11"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.12"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.12"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.12"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.13"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.13"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.13"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.14"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.14"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.14"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.19_01,<=1.22_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.19_01,<=1.22_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.19_01,<=1.22_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.22_05,<=1.26_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.22_05,<=1.26_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.22_05,<=1.26_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.26_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.26_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.26_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.26_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.26_05,<=1.26_06"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.26_05,<=1.26_06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.26_05,<=1.26_06"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.26_07,<=1.27"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.26_07,<=1.27"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.26_07,<=1.27"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.28_01,<=1.28_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.28_01,<=1.28_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.28_01,<=1.28_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.29,<=1.30_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.29,<=1.30_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.29,<=1.30_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.30_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.30_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.30_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.30_04,<=1.31"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.30_04,<=1.31"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.30_04,<=1.31"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.32_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.32_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.32_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.32_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.32_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.33"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.33"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.33"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.34_01,<=1.34_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.34_01,<=1.34_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.34_01,<=1.34_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.36_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.36_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.36_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.36_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.36_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.37"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.37"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.37"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.38_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.38_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.38_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.38_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.38_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.38_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.38_03,<=1.40"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.38_03,<=1.40"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.38_03,<=1.40"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.41_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.41_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.41_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.41_04,<=1.41_05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.41_04,<=1.41_05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.41_04,<=1.41_05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.41_06"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.41_06"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.41_07,<=1.43_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.41_07,<=1.43_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.41_07,<=1.43_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.43_03,<=1.43_07"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.43_03,<=1.43_07"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.43_03,<=1.43_07"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.43_08,<=1.44"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.43_08,<=1.44"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.43_08,<=1.44"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.45_01,<=1.45_05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.45_01,<=1.45_05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.45_01,<=1.45_05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.45_06,<=1.46"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.45_06,<=1.46"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.45_06,<=1.46"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.47_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.47_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.47_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.47_02,<1.47_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.47_02,<1.47_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.47_02,<1.47_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.47_05,<=1.48"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.47_05,<=1.48"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.47_05,<=1.48"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.49_01,<=1.49_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_01,<=1.49_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_01,<=1.49_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.49_03,<=1.49_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_03,<=1.49_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_03,<=1.49_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.49_05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.49_05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.49_05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.49_06"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.49_06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.49_06"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.49_07,<=1.50"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_07,<=1.50"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.49_07,<=1.50"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.51_01,<=1.51_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.51_01,<=1.51_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.51_01,<=1.51_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.51_04"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_04"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_04"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.51_05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.51_06"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.51_06"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.51_07,<=1.54"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.51_07,<=1.54"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.51_07,<=1.54"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.55_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.55_02"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_02"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_02"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "=1.55_03"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2017-10989"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_03"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_03"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.55_04,<=1.55_05"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2018-8740"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "In SQLite through 3.22.0, databases whose schema is corrupted using a CREATE TABLE AS statement could cause a NULL pointer dereference, related to build.c and prepare.c.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2018-8740-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
+            "https://www.sqlite.org/cgi/src/timeline?r=corrupt-schema",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1756349",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6964",
+            "https://www.sqlite.org/cgi/src/vdiff?from=1774f1c3baf0bc3d&to=d75e67654aa9620b",
+            "http://www.securityfocus.com/bid/103466",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/PU4NZ6DDU4BEM3ACM3FM6GLEPX56ZQXK/",
             "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://usn.ubuntu.com/4394-1/",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://lists.apache.org/thread.html/rf4c02775860db415b4955778a131c2795223f61cb8c6a450893651e4\@%3Cissues.bookkeeper.apache.org%3E",
+            "https://lists.apache.org/thread.html/r58af02e294bd07f487e2c64ffc0a29b837db5600e33b6e698b9d696b\@%3Cissues.bookkeeper.apache.org%3E"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.55_04,<=1.55_05"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.55_04,<=1.55_05"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_06"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
-          ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.55_06"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
+          "reported" => "2018-03-17",
           "severity" => "high"
         },
         {
@@ -34940,121 +32885,60 @@ sub db {
             "=1.55_06"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2017-10989"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "The getNodeSize function in ext/rtree/rtree.c in SQLite through 3.19.3, as used in GDAL and other products, mishandles undersized RTree blobs in a crafted database, leading to a heap-based buffer over-read or possibly unspecified other impact.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2017-10989-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
+            "https://sqlite.org/src/info/66de6f4a",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1700937",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2405",
+            "https://sqlite.org/src/vpatch?from=0db20efe201736b3&to=66de6f4a9504ec26",
+            "http://marc.info/?l=sqlite-users&m=149933696214713&w=2",
+            "http://www.securityfocus.com/bid/99502",
+            "http://www.securitytracker.com/id/1039427",
+            "https://support.apple.com/HT208144",
+            "https://support.apple.com/HT208115",
+            "https://support.apple.com/HT208113",
+            "https://support.apple.com/HT208112",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/"
           ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2017-07-07",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=1.55_07,<=1.58"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2018-8740"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "In SQLite through 3.22.0, databases whose schema is corrupted using a CREATE TABLE AS statement could cause a NULL pointer dereference, related to build.c and prepare.c.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2018-8740-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
+            "https://www.sqlite.org/cgi/src/timeline?r=corrupt-schema",
+            "https://bugs.launchpad.net/ubuntu/+source/sqlite3/+bug/1756349",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6964",
+            "https://www.sqlite.org/cgi/src/vdiff?from=1774f1c3baf0bc3d&to=d75e67654aa9620b",
+            "http://www.securityfocus.com/bid/103466",
+            "https://lists.debian.org/debian-lts-announce/2019/01/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00050.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/PU4NZ6DDU4BEM3ACM3FM6GLEPX56ZQXK/",
             "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://usn.ubuntu.com/4394-1/",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://lists.apache.org/thread.html/rf4c02775860db415b4955778a131c2795223f61cb8c6a450893651e4\@%3Cissues.bookkeeper.apache.org%3E",
+            "https://lists.apache.org/thread.html/r58af02e294bd07f487e2c64ffc0a29b837db5600e33b6e698b9d696b\@%3Cissues.bookkeeper.apache.org%3E"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.55_07,<=1.58"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            ">=1.55_07,<=1.58"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.59_01"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
-          ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.59_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
+          "reported" => "2018-03-17",
           "severity" => "high"
         },
         {
@@ -35062,60 +32946,56 @@ sub db {
             "=1.59_01"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.59_02,<=1.60"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.59_02,<=1.60"
+            "=1.59_01"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35123,60 +33003,56 @@ sub db {
             ">=1.59_02,<=1.60"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.61_01,<=1.61_02"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.61_01,<=1.61_02"
+            ">=1.59_02,<=1.60"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35184,60 +33060,56 @@ sub db {
             ">=1.61_01,<=1.61_02"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.61_03,<=1.63_01"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.61_03,<=1.63_01"
+            ">=1.61_01,<=1.61_02"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35245,60 +33117,56 @@ sub db {
             ">=1.61_03,<=1.63_01"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.63_02,<=1.63_03"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.63_02,<=1.63_03"
+            ">=1.61_03,<=1.63_01"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35306,60 +33174,56 @@ sub db {
             ">=1.63_02,<=1.63_03"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.63_04"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            "=1.63_04"
+            ">=1.63_02,<=1.63_03"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35367,60 +33231,56 @@ sub db {
             "=1.63_04"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.63_05,<=1.64"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.63_05,<=1.64"
+            "=1.63_04"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35428,60 +33288,56 @@ sub db {
             ">=1.63_05,<=1.64"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.65_01"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            "=1.65_01"
+            ">=1.63_05,<=1.64"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35489,60 +33345,56 @@ sub db {
             "=1.65_01"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.65_02"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            "=1.65_02"
+            "=1.65_01"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35550,60 +33402,56 @@ sub db {
             "=1.65_02"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-11656"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite through 3.31.1, the ALTER TABLE implementation has a use-after-free, as demonstrated by an ORDER BY clause that belongs to a compound SELECT statement.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11656-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www3.sqlite.org/cgi/src/info/b64674919f673602",
+            "https://www.sqlite.org/src/info/d09f8c3621d5f7f8",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=1.65_03,<=1.66"
-          ],
-          "cves" => [
-            "CVE-2019-19242"
-          ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
-          "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.tenable.com/security/tns-2021-14",
             "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
+          "reported" => "2020-04-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
-            ">=1.65_03,<=1.66"
+            "=1.65_02"
           ],
           "cves" => [
-            "CVE-2018-3906"
+            "CVE-2020-11655"
           ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
+          "description" => "SQLite through 3.31.1 allows attackers to cause a denial of service (segmentation fault) via a malformed window-function query because the AggInfo object's initialization is mishandled.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-11655-sqlite",
           "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
+            "https://www3.sqlite.org/cgi/src/info/4a302b42c7bf5e11",
+            "https://www3.sqlite.org/cgi/src/tktview?name=af4556bb5c",
+            "https://security.netapp.com/advisory/ntap-20200416-0001/",
+            "https://lists.debian.org/debian-lts-announce/2020/05/msg00006.html",
+            "https://usn.ubuntu.com/4394-1/",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://security.FreeBSD.org/advisories/FreeBSD-SA-20:22.sqlite.asc",
+            "https://lists.debian.org/debian-lts-announce/2020/08/msg00037.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.tenable.com/security/tns-2021-14",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
           ],
-          "reported" => "2018-09-21",
+          "reported" => "2020-04-09",
           "severity" => "high"
         },
         {
@@ -35611,23 +33459,37 @@ sub db {
             ">=1.65_03,<=1.66"
           ],
           "cves" => [
-            "CVE-2021-20227"
+            "CVE-2020-15358"
           ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
+          "description" => "In SQLite before 3.32.3, select.c mishandles query-flattener optimization, leading to a multiSelectOrderBy heap overflow because of misuse of transitive properties for constant propagation.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2020-15358-sqlite",
           "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
+            "https://www.sqlite.org/src/info/10fa79d00f8091e5",
+            "https://www.sqlite.org/src/timeline?p=version-3.32.3&bt=version-3.32.2",
+            "https://www.sqlite.org/src/tktview?name=8f157e8010",
+            "https://security.netapp.com/advisory/ntap-20200709-0001/",
+            "https://security.gentoo.org/glsa/202007-26",
+            "https://usn.ubuntu.com/4438-1/",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://support.apple.com/kb/HT211931",
+            "https://support.apple.com/kb/HT211844",
+            "https://support.apple.com/kb/HT211850",
+            "https://support.apple.com/kb/HT211843",
+            "https://support.apple.com/kb/HT211847",
+            "http://seclists.org/fulldisclosure/2020/Nov/19",
+            "http://seclists.org/fulldisclosure/2020/Nov/22",
+            "http://seclists.org/fulldisclosure/2020/Nov/20",
+            "http://seclists.org/fulldisclosure/2020/Dec/32",
+            "https://www.oracle.com/security-alerts/cpujan2021.html",
+            "https://support.apple.com/kb/HT212147",
+            "http://seclists.org/fulldisclosure/2021/Feb/14",
             "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html"
           ],
-          "reported" => "2021-03-23",
+          "reported" => "2020-06-27",
           "severity" => "medium"
         },
         {
@@ -35635,61 +33497,19 @@ sub db {
             "=1.67_01"
           ],
           "cves" => [
-            "CVE-2019-19242"
+            "CVE-2021-20223"
           ],
-          "description" => "SQLite 3.30.1 mishandles pExpr->y.pTab, as demonstrated by the TK_COLUMN case in sqlite3ExprCodeTarget in expr.c.\n",
+          "description" => "An issue was found in fts5UnicodeTokenize() in ext/fts5/fts5_tokenize.c in Sqlite. A unicode61 tokenizer configured to treat unicode \"control-characters\" (class Cc), was treating embedded nul characters as tokens. The issue was fixed in sqlite-3.34.0 and later.\n",
           "distribution" => "DBD-SQLite",
           "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2019-19242-sqlite",
+          "id" => "CPANSA-DBD-SQLite-2021-20223-sqlite",
           "references" => [
-            "https://github.com/sqlite/sqlite/commit/57f7ece78410a8aae86aa4625fb7556897db384c",
-            "https://usn.ubuntu.com/4205-1/",
-            "https://www.oracle.com/security-alerts/cpuapr2020.html",
-            "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+            "https://github.com/sqlite/sqlite/commit/d1d43efa4fb0f2098c0e2c5bf2e807c58d5ec05b",
+            "https://www.sqlite.org/forum/forumpost/09609d7e22",
+            "https://sqlite.org/src/info/b7b7bde9b7a03665"
           ],
-          "reported" => "2019-11-27",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "=1.67_01"
-          ],
-          "cves" => [
-            "CVE-2018-3906"
-          ],
-          "description" => "An exploitable stack-based buffer overflow vulnerability exists in the retrieval of a database field in video-core's HTTP server of Samsung SmartThings Hub. The video-core process insecurely extracts the shard.videoHostURL field from its SQLite database, leading to a buffer overflow on the stack. An attacker can send an HTTP request to trigger this vulnerability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2018-3906-sqlite",
-          "references" => [
-            "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0576"
-          ],
-          "reported" => "2018-09-21",
-          "severity" => "high"
-        },
-        {
-          "affected_versions" => [
-            "=1.67_01"
-          ],
-          "cves" => [
-            "CVE-2021-20227"
-          ],
-          "description" => "A flaw was found in SQLite's SELECT query functionality (src/select.c). This flaw allows an attacker who is capable of running SQL queries locally on the SQLite database to cause a denial of service or possible code execution by triggering a use-after-free. The highest threat from this vulnerability is to system availability.\n",
-          "distribution" => "DBD-SQLite",
-          "fixed_versions" => [],
-          "id" => "CPANSA-DBD-SQLite-2021-20227-sqlite",
-          "references" => [
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1924886",
-            "https://www.sqlite.org/releaselog/3_34_1.html",
-            "https://security.gentoo.org/glsa/202103-04",
-            "https://security.netapp.com/advisory/ntap-20210423-0010/",
-            "https://www.oracle.com/security-alerts/cpuApr2021.html",
-            "https://www.oracle.com//security-alerts/cpujul2021.html",
-            "https://www.oracle.com/security-alerts/cpuoct2021.html",
-            "https://security.gentoo.org/glsa/202210-40"
-          ],
-          "reported" => "2021-03-23",
-          "severity" => "medium"
+          "reported" => "2022-08-25",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
@@ -40427,6 +38247,14 @@ sub db {
         {
           "date" => "2026-11-28T08:13:44",
           "version" => "0.000031"
+        },
+        {
+          "date" => "2026-11-29T23:35:34",
+          "version" => "0.000032"
+        },
+        {
+          "date" => "2026-12-01T06:07:39",
+          "version" => "0.000033"
         }
       ]
     },
@@ -43130,7 +40958,7 @@ sub db {
         {
           "date" => "2015-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.02101",
+          "perl_release" => "5.021010",
           "version" => "2.158"
         },
         {
@@ -43220,7 +41048,7 @@ sub db {
         {
           "date" => "2021-05-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.034000",
+          "perl_release" => "5.034",
           "version" => "2.179"
         },
         {
@@ -43250,7 +41078,7 @@ sub db {
         {
           "date" => "2023-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.037010",
+          "perl_release" => "5.03701",
           "version" => "2.188"
         },
         {
@@ -46168,7 +43996,7 @@ sub db {
         {
           "date" => "2003-10-27T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.009",
+          "perl_release" => "5.009000",
           "version" => "2.008"
         },
         {
@@ -47073,7 +44901,7 @@ sub db {
         {
           "date" => "2023-07-02T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.038",
+          "perl_release" => "5.038000",
           "version" => "2.58_01"
         }
       ]
@@ -48066,20 +45894,19 @@ sub db {
             ">=0.01,<=0.04"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "EV-Hiredis",
           "fixed_versions" => [],
-          "id" => "CPANSA-EV-Hiredis-2021-32765-hiredis",
+          "id" => "CPANSA-EV-Hiredis-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         }
       ],
@@ -49094,6 +46921,62 @@ sub db {
         {
           "date" => "2023-01-10T00:42:33",
           "version" => "1.913"
+        }
+      ]
+    },
+    "Email-Address-XS" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            "<1.06"
+          ],
+          "cves" => [
+            "CVE-2026-120362"
+          ],
+          "description" => "Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains \"=?\".\n\nThe formatter treats any display name or group name containing \"=?\" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as \"=? <admin\@example.com>, x\" is emitted as address-list syntax.\n\nAn attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.",
+          "distribution" => "Email-Address-XS",
+          "fixed_versions" => [
+            ">=1.06"
+          ],
+          "id" => "CPANSA-Email-Address-XS-2026-120362",
+          "references" => [
+            "https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes",
+            "https://metacpan.org/release/PALI/Email-Address-XS-1.06/diff/PALI/Email-Address-XS-1.05",
+            "http://www.openwall.com/lists/oss-security/2026/11/30/2"
+          ],
+          "reported" => "2026-11-30",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "Email::Address::XS",
+      "versions" => [
+        {
+          "date" => "2017-02-18T14:58:41",
+          "version" => "1.00"
+        },
+        {
+          "date" => "2017-10-18T16:34:22",
+          "version" => "1.01"
+        },
+        {
+          "date" => "2018-02-03T12:51:46",
+          "version" => "1.02"
+        },
+        {
+          "date" => "2018-03-15T21:06:00",
+          "version" => "1.03"
+        },
+        {
+          "date" => "2018-06-09T16:40:25",
+          "version" => "1.04"
+        },
+        {
+          "date" => "2022-08-07T13:35:48",
+          "version" => "1.05"
+        },
+        {
+          "date" => "2026-11-28T13:43:16",
+          "version" => "1.06"
         }
       ]
     },
@@ -52576,7 +50459,7 @@ sub db {
         {
           "date" => "1994-10-17T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.000",
+          "perl_release" => 5,
           "version" => undef
         },
         {
@@ -52630,7 +50513,7 @@ sub db {
         {
           "date" => "2010-04-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.013",
+          "perl_release" => "5.013000",
           "version" => "6.5601"
         },
         {
@@ -53161,7 +51044,7 @@ sub db {
         {
           "date" => "2012-05-26T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.017000",
+          "perl_release" => "5.017",
           "version" => "3.17"
         },
         {
@@ -53275,7 +51158,7 @@ sub db {
         {
           "date" => "2022-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.03501",
+          "perl_release" => "5.035010",
           "version" => "3.45"
         },
         {
@@ -55564,6 +53447,548 @@ sub db {
         }
       ]
     },
+    "FindBin-libs" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            ">=4.0.1,<5.4.0"
+          ],
+          "cves" => [
+            "CVE-2026-120361"
+          ],
+          "description" => "FindBin::Bin versions from 4.0.1 before 5.4.0 for Perl execute code from the script's directory name via a string eval.\n\nThe module defines Bin by interpolating the script's directory, or the current directory for perl -e, into a single-quoted literal inside a string eval, without escaping. A single quote in any directory name ends the literal and the rest of the name is compiled as Perl code. FindBin::Bin is installed only on Perl 5.40 and later, and FindBin::libs loads it.\n\nAn attacker who can name a directory can run code as any user who runs a script inside it.",
+          "distribution" => "FindBin-libs",
+          "fixed_versions" => [
+            ">=5.4.0"
+          ],
+          "id" => "CPANSA-FindBin-libs-2026-120361",
+          "references" => [
+            "https://metacpan.org/release/LEMBARK/FindBin-libs-v5.4.0/changes"
+          ],
+          "reported" => "2026-11-30",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            ">=4.1.0,<5.4.0"
+          ],
+          "cves" => [
+            "CVE-2026-120359"
+          ],
+          "description" => "FindBin::libs versions from 4.1.0 before 5.4.0 for Perl add the current directory to LD_LIBRARY_PATH with the ld_lib option.\n\nWhen LD_LIBRARY_PATH is unset, ld_lib sets it to the directories found followed by a trailing colon. The dynamic linker reads the empty element after it as the current directory. The option exists only in the module installed on Perl 5.40 and later.\n\nA local attacker who can write to the working directory of a program the script runs can plant a shared library that runs as the script's user.",
+          "distribution" => "FindBin-libs",
+          "fixed_versions" => [
+            ">=5.4.0"
+          ],
+          "id" => "CPANSA-FindBin-libs-2026-120359",
+          "references" => [
+            "https://gitlab.com/lembark/findbin-libs/-/commit/9cf0a05e97f56899f125d53b9a5e87ea265c9179.patch",
+            "https://metacpan.org/release/LEMBARK/FindBin-libs-v5.4.0/changes"
+          ],
+          "reported" => "2026-11-30",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "FindBin::libs",
+      "versions" => [
+        {
+          "date" => "2003-11-25T00:00:45",
+          "version" => "0.10"
+        },
+        {
+          "date" => "2003-11-26T22:17:19",
+          "version" => "0.11"
+        },
+        {
+          "date" => "2003-11-27T04:57:01",
+          "version" => "0.12"
+        },
+        {
+          "date" => "2003-12-03T16:16:53",
+          "version" => "0.13"
+        },
+        {
+          "date" => "2004-01-24T20:29:30",
+          "version" => "0.15"
+        },
+        {
+          "date" => "2004-01-24T20:46:41",
+          "version" => "0.16"
+        },
+        {
+          "date" => "2004-03-09T05:18:46",
+          "version" => "0.17"
+        },
+        {
+          "date" => "2004-03-17T08:21:52",
+          "version" => "0.18"
+        },
+        {
+          "date" => "2004-03-22T17:10:49",
+          "version" => "1.00"
+        },
+        {
+          "date" => "2004-06-09T19:20:42",
+          "version" => "1.01"
+        },
+        {
+          "date" => "2004-10-19T21:29:02",
+          "version" => "1.03"
+        },
+        {
+          "date" => "2004-10-20T16:08:03",
+          "version" => "1.04"
+        },
+        {
+          "date" => "2004-11-04T22:40:29",
+          "version" => "1.05"
+        },
+        {
+          "date" => "2005-04-30T04:26:38",
+          "version" => "1.06"
+        },
+        {
+          "date" => "2005-09-08T13:32:46",
+          "version" => "1.07"
+        },
+        {
+          "date" => "2006-01-31T05:17:23",
+          "version" => "1.20"
+        },
+        {
+          "date" => "2006-02-27T18:00:44",
+          "version" => "1.23"
+        },
+        {
+          "date" => "2006-02-28T18:05:19",
+          "version" => "1.24"
+        },
+        {
+          "date" => "2006-03-03T18:35:35",
+          "version" => "1.25"
+        },
+        {
+          "date" => "2006-08-01T16:55:31",
+          "version" => "1.26"
+        },
+        {
+          "date" => "2006-12-07T19:38:53",
+          "version" => "1.30"
+        },
+        {
+          "date" => "2006-12-07T20:05:07",
+          "version" => "1.31"
+        },
+        {
+          "date" => "2007-01-20T21:00:10",
+          "version" => "1.32"
+        },
+        {
+          "date" => "2007-02-08T14:55:38",
+          "version" => "1.33"
+        },
+        {
+          "date" => "2007-03-29T19:50:34",
+          "version" => "1.34"
+        },
+        {
+          "date" => "2007-03-30T17:10:03",
+          "version" => "1.35"
+        },
+        {
+          "date" => "2008-01-14T03:46:40",
+          "version" => "1.36"
+        },
+        {
+          "date" => "2008-03-31T23:22:44",
+          "version" => "1.37"
+        },
+        {
+          "date" => "2009-06-09T21:14:13",
+          "version" => "1.38"
+        },
+        {
+          "date" => "2009-06-10T11:28:24",
+          "version" => "1.40"
+        },
+        {
+          "date" => "2009-06-14T03:27:14",
+          "version" => "1.41"
+        },
+        {
+          "date" => "2010-06-30T19:08:55",
+          "version" => "1.4200"
+        },
+        {
+          "date" => "2010-09-02T16:52:34",
+          "version" => "1.4300"
+        },
+        {
+          "date" => "2010-09-02T18:54:13",
+          "version" => "1.5"
+        },
+        {
+          "date" => "2010-09-02T22:42:15",
+          "version" => "1.51"
+        },
+        {
+          "date" => "2011-09-09T21:19:57",
+          "version" => "1.52"
+        },
+        {
+          "date" => "2011-10-09T16:07:12",
+          "version" => "1.53"
+        },
+        {
+          "date" => "2011-11-21T04:12:50",
+          "version" => "1.54"
+        },
+        {
+          "date" => "2011-11-23T22:55:31",
+          "version" => "1.55"
+        },
+        {
+          "date" => "2011-12-16T18:22:07",
+          "version" => "1.56"
+        },
+        {
+          "date" => "2011-12-16T18:31:15",
+          "version" => "1.57"
+        },
+        {
+          "date" => "2011-12-16T19:03:02",
+          "version" => "1.58"
+        },
+        {
+          "date" => "2011-12-16T19:08:21",
+          "version" => "1.59"
+        },
+        {
+          "date" => "2011-12-20T23:57:35",
+          "version" => "1.60"
+        },
+        {
+          "date" => "2012-02-10T16:21:29",
+          "version" => "1.61"
+        },
+        {
+          "date" => "2012-02-14T22:04:07",
+          "version" => "1.62"
+        },
+        {
+          "date" => "2012-02-16T14:08:06",
+          "version" => "1.63"
+        },
+        {
+          "date" => "2012-03-08T21:51:08",
+          "version" => "1.64"
+        },
+        {
+          "date" => "2012-12-23T05:52:36",
+          "version" => "v1.65.1"
+        },
+        {
+          "date" => "2013-02-20T02:04:27",
+          "version" => "v1.65.2"
+        },
+        {
+          "date" => "2013-03-14T15:26:33",
+          "version" => "1.7"
+        },
+        {
+          "date" => "2013-05-29T01:55:10",
+          "version" => "1.65"
+        },
+        {
+          "date" => "2013-05-29T02:01:43",
+          "version" => "1.66"
+        },
+        {
+          "date" => "2013-05-29T02:07:08",
+          "version" => "1.8"
+        },
+        {
+          "date" => "2014-05-24T14:23:09",
+          "version" => "1.9"
+        },
+        {
+          "date" => "2014-07-12T15:11:48",
+          "version" => "1.10"
+        },
+        {
+          "date" => "2014-07-21T13:42:56",
+          "version" => "1.11"
+        },
+        {
+          "date" => "2014-07-24T18:09:53",
+          "version" => "2.00"
+        },
+        {
+          "date" => "2014-07-26T07:25:14",
+          "version" => "2.01"
+        },
+        {
+          "date" => "2014-07-26T08:03:01",
+          "version" => "2.02"
+        },
+        {
+          "date" => "2014-07-26T08:31:44",
+          "version" => "2.03"
+        },
+        {
+          "date" => "2014-07-26T09:47:02",
+          "version" => "2.06"
+        },
+        {
+          "date" => "2014-07-27T14:34:03",
+          "version" => "2.07"
+        },
+        {
+          "date" => "2014-07-28T07:54:29",
+          "version" => "2.08"
+        },
+        {
+          "date" => "2014-08-09T19:44:56",
+          "version" => "2.09"
+        },
+        {
+          "date" => "2014-09-02T18:54:46",
+          "version" => "2.11"
+        },
+        {
+          "date" => "2015-01-15T17:44:04",
+          "version" => "2.12"
+        },
+        {
+          "date" => "2015-09-01T19:09:24",
+          "version" => "2.14"
+        },
+        {
+          "date" => "2015-09-01T20:06:52",
+          "version" => "2.15"
+        },
+        {
+          "date" => "2018-01-26T16:20:51",
+          "version" => "2.1501"
+        },
+        {
+          "date" => "2018-01-30T18:20:13",
+          "version" => "2.1502"
+        },
+        {
+          "date" => "2018-02-25T23:09:53",
+          "version" => "2.16"
+        },
+        {
+          "date" => "2018-03-04T17:57:42",
+          "version" => "2.016001"
+        },
+        {
+          "date" => "2018-03-04T22:02:23",
+          "version" => "2.016002"
+        },
+        {
+          "date" => "2018-03-06T04:13:53",
+          "version" => "2.016003"
+        },
+        {
+          "date" => "2018-03-06T05:02:00",
+          "version" => "2.016004"
+        },
+        {
+          "date" => "2018-03-06T18:58:06",
+          "version" => "2.170"
+        },
+        {
+          "date" => "2018-03-06T19:01:14",
+          "version" => "2.017000"
+        },
+        {
+          "date" => "2018-03-16T01:31:39",
+          "version" => "2.017002"
+        },
+        {
+          "date" => "2018-03-16T21:36:50",
+          "version" => "2.017003"
+        },
+        {
+          "date" => "2018-03-18T18:08:34",
+          "version" => "2.017004"
+        },
+        {
+          "date" => "2018-03-19T00:13:56",
+          "version" => "2.017005"
+        },
+        {
+          "date" => "2018-03-19T07:11:00",
+          "version" => "2.017006"
+        },
+        {
+          "date" => "2018-03-20T03:32:57",
+          "version" => "2.017008"
+        },
+        {
+          "date" => "2018-04-02T17:44:56",
+          "version" => "2.017009"
+        },
+        {
+          "date" => "2018-04-05T07:02:58",
+          "version" => "2.017010"
+        },
+        {
+          "date" => "2018-04-18T15:51:24",
+          "version" => "2.017011"
+        },
+        {
+          "date" => "2018-04-19T05:28:17",
+          "version" => "2.017012"
+        },
+        {
+          "date" => "2018-04-19T19:57:52",
+          "version" => "2.017013"
+        },
+        {
+          "date" => "2018-04-20T05:40:22",
+          "version" => "2.017014"
+        },
+        {
+          "date" => "2018-04-21T21:55:38",
+          "version" => "2.017015"
+        },
+        {
+          "date" => "2018-04-25T17:25:01",
+          "version" => "2.018000"
+        },
+        {
+          "date" => "2018-05-09T20:42:29",
+          "version" => "2.019000"
+        },
+        {
+          "date" => "2018-05-10T13:17:15",
+          "version" => "2.019001"
+        },
+        {
+          "date" => "2018-05-14T16:11:24",
+          "version" => "2.019002"
+        },
+        {
+          "date" => "2020-12-30T17:55:25",
+          "version" => "v2.20.01"
+        },
+        {
+          "date" => "2021-01-04T14:36:02",
+          "version" => "v2.20.2"
+        },
+        {
+          "date" => "2021-03-08T18:10:16",
+          "version" => "v2.21.0"
+        },
+        {
+          "date" => "2022-02-25T03:42:41",
+          "version" => "v3.0.0"
+        },
+        {
+          "date" => "2022-02-25T04:09:07",
+          "version" => "v3.0.1"
+        },
+        {
+          "date" => "2022-10-17T16:10:22",
+          "version" => "v3.0.2"
+        },
+        {
+          "date" => "2024-10-24T03:05:31",
+          "version" => "v4.0.1"
+        },
+        {
+          "date" => "2024-10-25T04:46:01",
+          "version" => "v4.0.2"
+        },
+        {
+          "date" => "2024-10-26T02:52:26",
+          "version" => "v4.0.3"
+        },
+        {
+          "date" => "2024-10-26T23:41:18",
+          "version" => "v4.0.4"
+        },
+        {
+          "date" => "2026-10-17T18:27:36",
+          "version" => "v4.1.0"
+        },
+        {
+          "date" => "2026-10-17T20:52:34",
+          "version" => "v4.2.0"
+        },
+        {
+          "date" => "2026-10-27T01:01:56",
+          "version" => "v5.0.0"
+        },
+        {
+          "date" => "2026-10-28T00:22:21",
+          "version" => "v5.0.1"
+        },
+        {
+          "date" => "2026-10-28T01:31:57",
+          "version" => "v5.0.2"
+        },
+        {
+          "date" => "2026-10-28T06:39:26",
+          "version" => "v5.0.3"
+        },
+        {
+          "date" => "2026-10-30T02:57:43",
+          "version" => "v5.0.4"
+        },
+        {
+          "date" => "2026-10-30T19:26:14",
+          "version" => "v5.0.5"
+        },
+        {
+          "date" => "2026-10-30T19:41:32",
+          "version" => "v5.0.6"
+        },
+        {
+          "date" => "2026-10-30T23:01:46",
+          "version" => "v5.1.1"
+        },
+        {
+          "date" => "2026-10-31T19:09:15",
+          "version" => "v5.1.2"
+        },
+        {
+          "date" => "2026-10-31T23:33:20",
+          "version" => "v5.1.3"
+        },
+        {
+          "date" => "2026-11-01T02:01:43",
+          "version" => "v5.1.4"
+        },
+        {
+          "date" => "2026-11-01T02:53:27",
+          "version" => "v5.1.5"
+        },
+        {
+          "date" => "2026-11-15T05:57:35",
+          "version" => "v5.4.0"
+        },
+        {
+          "date" => "2026-11-15T06:36:46",
+          "version" => "v5.4.1"
+        },
+        {
+          "date" => "2026-11-20T17:26:47",
+          "version" => "v5.5.1"
+        },
+        {
+          "date" => "2026-11-24T05:25:01",
+          "version" => "v5.5.2"
+        },
+        {
+          "date" => "2026-11-27T20:18:37",
+          "version" => "v5.5.3"
+        }
+      ]
+    },
     "Form-Processor" => {
       "advisories" => [
         {
@@ -57804,410 +56229,274 @@ sub db {
             ">=0.08,<=0.24"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.08,<=0.24"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.25,<=0.28"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.25,<=0.28"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.29,<=0.40"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.29,<=0.40"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.41,<=0.50"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.41,<=0.50"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.51,<=0.53"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.51,<=0.53"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.54,<=0.58"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.54,<=0.58"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.59,<=0.60"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.59,<=0.60"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.61,<=0.74"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.61,<=0.74"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             "==0.75"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8098-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            "==0.75"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.76,<=0.82"
           ],
           "cves" => [
-            "CVE-2018-10888"
+            "CVE-2014-9390"
           ],
-          "description" => "A flaw was found in libgit2 before version 0.27.3. A missing check in git_delta_apply function in delta.c file, may lead to an out-of-bound read while reading a binary delta file. An attacker may use this flaw to cause a Denial of Service.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-10888-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://github.com/libgit2/libgit2/releases/tag/v0.27.3",
-            "https://github.com/libgit2/libgit2/commit/9844d38bed10e9ff17174434b3421b227ae710f3",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1598024",
-            "https://lists.debian.org/debian-lts-announce/2018/08/msg00024.html",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-07-10",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.76,<=0.82"
-          ],
-          "cves" => [
-            "CVE-2018-10887"
-          ],
-          "description" => "A flaw was found in libgit2 before version 0.27.3. It has been discovered that an unexpected sign extension in git_delta_apply function in delta.c file may lead to an integer overflow which in turn leads to an out of bound read, allowing to read before the base object. An attacker may use this flaw to leak memory addresses or cause a Denial of Service.\n",
-          "distribution" => "Git-Raw",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-2018-10887-libgit2",
-          "references" => [
-            "https://github.com/libgit2/libgit2/releases/tag/v0.27.3",
-            "https://github.com/libgit2/libgit2/commit/c1577110467b701dcbcf9439ac225ea851b47d22",
-            "https://github.com/libgit2/libgit2/commit/3f461902dc1072acb8b7607ee65d0a0458ffac2a",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1598021",
-            "https://lists.debian.org/debian-lts-announce/2018/08/msg00024.html",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-07-10",
-          "severity" => "high"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.83,<=0.84"
           ],
           "cves" => [
-            "X-libgit2-2015-0001"
+            "CVE-2014-9390"
           ],
-          "description" => "On the heels of CVE 2014-9390, we are announcing another round of security updates to libgit2. Similar to the prior vulnerability, an attacker can construct a git commit that, when checked out, may cause files to be written to your .git directory which may lead to arbitrary code execution.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-X-libgit2-2015-0001-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://www.edwardthomson.com/blog/another-libgit2-security-update.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2015-01-20",
+          "reported" => "2020-02-12",
           "severity" => "critical"
         },
         {
@@ -58215,16 +56504,24 @@ sub db {
             ">=0.85,<=0.87"
           ],
           "cves" => [
-            "X-libgit2-2015-0001"
+            "CVE-2014-9390"
           ],
-          "description" => "On the heels of CVE 2014-9390, we are announcing another round of security updates to libgit2. Similar to the prior vulnerability, an attacker can construct a git commit that, when checked out, may cause files to be written to your .git directory which may lead to arbitrary code execution.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-X-libgit2-2015-0001-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://www.edwardthomson.com/blog/another-libgit2-security-update.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2015-01-20",
+          "reported" => "2020-02-12",
           "severity" => "critical"
         },
         {
@@ -58232,16 +56529,24 @@ sub db {
             "==0.88"
           ],
           "cves" => [
-            "X-libgit2-2015-0001"
+            "CVE-2014-9390"
           ],
-          "description" => "On the heels of CVE 2014-9390, we are announcing another round of security updates to libgit2. Similar to the prior vulnerability, an attacker can construct a git commit that, when checked out, may cause files to be written to your .git directory which may lead to arbitrary code execution.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-X-libgit2-2015-0001-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://www.edwardthomson.com/blog/another-libgit2-security-update.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2015-01-20",
+          "reported" => "2020-02-12",
           "severity" => "critical"
         },
         {
@@ -58249,16 +56554,24 @@ sub db {
             "==0.89"
           ],
           "cves" => [
-            "X-libgit2-2015-0001"
+            "CVE-2014-9390"
           ],
-          "description" => "On the heels of CVE 2014-9390, we are announcing another round of security updates to libgit2. Similar to the prior vulnerability, an attacker can construct a git commit that, when checked out, may cause files to be written to your .git directory which may lead to arbitrary code execution.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-Raw",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-Raw-X-libgit2-2015-0001-libgit2",
+          "id" => "CPANSA-Git-Raw-2014-9390-libgit2",
           "references" => [
-            "https://www.edwardthomson.com/blog/another-libgit2-security-update.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2015-01-20",
+          "reported" => "2020-02-12",
           "severity" => "critical"
         },
         {
@@ -58873,39 +57186,25 @@ sub db {
             ">=0.01,<=0.02"
           ],
           "cves" => [
-            "CVE-2018-8098"
+            "CVE-2014-9390"
           ],
-          "description" => "Integer overflow in the index.c:read_entry() function while decompressing a compressed prefix length in libgit2 before v0.26.2 allows an attacker to cause a denial of service (out-of-bounds read) via a crafted repository index file.\n",
+          "description" => "Git before 1.8.5.6, 1.9.x before 1.9.5, 2.0.x before 2.0.5, 2.1.x before 2.1.4, and 2.2.x before 2.2.1 on Windows and OS X; Mercurial before 3.2.3 on Windows and OS X; Apple Xcode before 6.2 beta 3; mine all versions before 08-12-2014; libgit2 all versions up to 0.21.2; Egit all versions before 08-12-2014; and JGit all versions before 08-12-2014 allow remote Git servers to execute arbitrary commands via a tree containing a crafted .git/config file with (1) an ignorable Unicode codepoint, (2) a git~1/config representation, or (3) mixed case that is improperly handled on a case-insensitive filesystem.\n",
           "distribution" => "Git-XS",
           "fixed_versions" => [],
-          "id" => "CPANSA-Git-XS-2018-8098-libgit2",
+          "id" => "CPANSA-Git-XS-2014-9390-libgit2",
           "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/3db1af1f370295ad5355b8f64b865a2a357bcac0",
-            "https://github.com/libgit2/libgit2/commit/3207ddb0103543da8ad2139ec6539f590f9900c1",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
+            "https://news.ycombinator.com/item?id=8769667",
+            "http://git-blame.blogspot.com/2014/12/git-1856-195-205-214-and-221-and.html",
+            "https://github.com/blog/1938-git-client-vulnerability-announced",
+            "http://securitytracker.com/id?1031404",
+            "http://article.gmane.org/gmane.linux.kernel/1853266",
+            "http://mercurial.selenic.com/wiki/WhatsNew",
+            "http://support.apple.com/kb/HT204147",
+            "https://libgit2.org/security/",
+            "https://github.com/libgit2/libgit2/commit/928429c5c96a701bcbcafacb2421a82602b36915"
           ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.01,<=0.02"
-          ],
-          "cves" => [
-            "CVE-2018-8099"
-          ],
-          "description" => "Incorrect returning of an error code in the index.c:read_entry() function leads to a double free in libgit2 before v0.26.2, which allows an attacker to cause a denial of service via a crafted repository index file.\n",
-          "distribution" => "Git-XS",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Git-XS-2018-8099-libgit2",
-          "references" => [
-            "https://libgit2.github.com/security/",
-            "https://github.com/libgit2/libgit2/commit/58a6fe94cb851f71214dbefac3f9bffee437d6fe",
-            "https://lists.debian.org/debian-lts-announce/2022/03/msg00031.html"
-          ],
-          "reported" => "2018-03-14",
-          "severity" => "medium"
+          "reported" => "2020-02-12",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
@@ -62408,6 +60707,107 @@ sub db {
         }
       ]
     },
+    "HTTP-Message-Signature" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            ">=0.1.0,<0.1.1"
+          ],
+          "cves" => [
+            "CVE-2026-138259"
+          ],
+          "description" => "HTTP::Message::Signature versions from 0.1.0 before 0.1.1 for Perl decompress a downloaded signatures directory without a size limit.\n\nThe directory is fetched from the host named in the request's Signature-Agent header and decoded according to the response's Content-Encoding, with no limit on the decoded size.\n\nA remote client can name a server that returns a small compressed response which expands to exhaust the verifier's memory.",
+          "distribution" => "HTTP-Message-Signature",
+          "fixed_versions" => [
+            ">=0.1.1"
+          ],
+          "id" => "CPANSA-HTTP-Message-Signature-2026-138259",
+          "references" => [
+            "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/7f04a8b182dc3677b5e878dd1331e82151a8be77.patch",
+            "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/9218ac9fd60224301501eae4aebb4ffa3f9e7112.patch",
+            "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.1.1/changes"
+          ],
+          "reported" => "2026-11-29",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            "<0.1.1"
+          ],
+          "cves" => [
+            "CVE-2026-138258"
+          ],
+          "description" => "HTTP::Message::Signature versions before 0.1.1 for Perl download public keys from a client-named host without a response size limit.\n\nTo verify a request, the module fetches the signatures directory from the host named in the Signature-Agent header. The default user agent sets no maximum response size, so the whole response is read into memory.\n\nA remote client can send a signed request naming its own server, which then returns an arbitrarily large response and exhausts the verifier's memory.",
+          "distribution" => "HTTP-Message-Signature",
+          "fixed_versions" => [
+            ">=0.1.1"
+          ],
+          "id" => "CPANSA-HTTP-Message-Signature-2026-138258",
+          "references" => [
+            "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/c5f19544d6458e01e07d760c8481563a8b56b538.patch",
+            "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/e58ce6b710db6476c9dea4a69c06f945e906e791.patch",
+            "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.1.1/changes"
+          ],
+          "reported" => "2026-11-29",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            "<0.0.4"
+          ],
+          "cves" => [
+            "CVE-2026-138257"
+          ],
+          "description" => "HTTP::Message::Signature versions before 0.0.4 for Perl do not limit the number of public keys read from a signatures directory.\n\nThe directory is fetched from the host named in the request's Signature-Agent header. Every key in it is decoded and kept, and verify searches all of them for the signature's keyid.\n\nA remote client can point the verifier at a directory holding a very large number of keys, using memory and CPU for each request it verifies.",
+          "distribution" => "HTTP-Message-Signature",
+          "fixed_versions" => [
+            ">=0.0.4"
+          ],
+          "id" => "CPANSA-HTTP-Message-Signature-2026-138257",
+          "references" => [
+            "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/32d707433c8079198da95e547940e7c3e3ce63e4.patch",
+            "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.0.4/changes"
+          ],
+          "reported" => "2026-11-29",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "HTTP::Message::Signature",
+      "versions" => [
+        {
+          "date" => "2026-11-19T16:01:44",
+          "version" => "v0.0.1"
+        },
+        {
+          "date" => "2026-11-19T18:03:15",
+          "version" => "v0.0.2"
+        },
+        {
+          "date" => "2026-11-26T16:55:46",
+          "version" => "v0.0.3"
+        },
+        {
+          "date" => "2026-11-27T12:44:51",
+          "version" => "v0.0.4"
+        },
+        {
+          "date" => "2026-11-27T21:43:08",
+          "version" => "v0.1.0"
+        },
+        {
+          "date" => "2026-11-28T14:26:18",
+          "version" => "v0.1.1"
+        },
+        {
+          "date" => "2026-11-28T15:17:05",
+          "version" => "v0.1.2"
+        },
+        {
+          "date" => "2026-11-30T23:35:11",
+          "version" => "v0.2.0"
+        }
+      ]
+    },
     "HTTP-Parser-XS" => {
       "advisories" => [
         {
@@ -63145,19 +61545,29 @@ sub db {
             ">0.017.1,<0.018.1"
           ],
           "cves" => [
-            "CVE-2026-22693"
+            "CVE-2021-45931"
           ],
-          "description" => "HarfBuzz is a text shaping engine. Prior to version 12.3.0, a null pointer dereference vulnerability exists in the SubtableUnicodesCache::create function located in src/hb-ot-cmap-table.hh. The function fails to check if hb_malloc returns NULL before using placement new to construct an object at the returned pointer address. When hb_malloc fails to allocate memory (which can occur in low-memory conditions or when using custom allocators that simulate allocation failures), it returns NULL. The code then attempts to call the constructor on this null pointer using placement new syntax, resulting in undefined behavior and a Segmentation Fault. This issue has been patched in version 12.3.0.",
+          "description" => "HarfBuzz 2.9.0 has an out-of-bounds write in hb_bit_set_invertible_t::set (called from hb_sparseset_t<hb_bit_set_invertible_t>::set and hb_set_copy).",
           "distribution" => "HarfBuzz-Shaper",
           "fixed_versions" => [],
-          "id" => "CPANSA-HarfBuzz-Shaper-2026-22693-harfbuzz",
+          "id" => "CPANSA-HarfBuzz-Shaper-2021-45931-harfbuzz",
           "references" => [
-            "https://github.com/harfbuzz/harfbuzz/commit/1265ff8d990284f04d8768f35b0e20ae5f60daae",
-            "https://github.com/harfbuzz/harfbuzz/security/advisories/GHSA-xvjr-f2r9-c7ww",
-            "http://www.openwall.com/lists/oss-security/2026/01/11/1",
-            "http://www.openwall.com/lists/oss-security/2026/01/12/1"
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=37425",
+            "https://github.com/google/oss-fuzz-vulns/blob/main/vulns/harfbuzz/OSV-2021-1159.yaml",
+            "https://github.com/harfbuzz/harfbuzz/commit/d3e09bf4654fe5478b6dbf2b26ebab6271317d81",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4EAIZKL4O67FN2CWJYHYKZEMNYWNWO3D/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/5A7TCR2MY46YK3NHQZB3SLESUH354IEA/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DI6247WOAKB46CZZ6SCDSJVWWCW3GMZH/",
+            "https://security.gentoo.org/glsa/202209-11",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=37425",
+            "https://github.com/google/oss-fuzz-vulns/blob/main/vulns/harfbuzz/OSV-2021-1159.yaml",
+            "https://github.com/harfbuzz/harfbuzz/commit/d3e09bf4654fe5478b6dbf2b26ebab6271317d81",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4EAIZKL4O67FN2CWJYHYKZEMNYWNWO3D/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/5A7TCR2MY46YK3NHQZB3SLESUH354IEA/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DI6247WOAKB46CZZ6SCDSJVWWCW3GMZH/",
+            "https://security.gentoo.org/glsa/202209-11"
           ],
-          "reported" => "2026-01-10",
+          "reported" => "2022-01-01",
           "severity" => undef
         }
       ],
@@ -63865,74 +62275,60 @@ sub db {
             "==0.004001"
           ],
           "cves" => [
-            "CVE-2026-111497"
+            "CVE-2020-8927"
           ],
-          "description" => "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.\n",
+          "description" => "A buffer overflow exists in the Brotli library versions prior to 1.0.8 where an attacker controlling the input length of a \"one-shot\" decompression request to a script can trigger a crash, which happens when copying over chunks of data larger than 2 GiB. It is recommended to update your Brotli library to 1.0.8 or later. If one cannot update, we recommend to use the \"streaming\" API as opposed to the \"one-shot\" API, and impose chunk size limits.\n",
           "distribution" => "IO-Compress-Brotli",
           "fixed_versions" => [],
-          "id" => "CPANSA-IO-Compress-Brotli-2026-111497-brotli",
+          "id" => "CPANSA-IO-Compress-Brotli-2020-8927-brotli",
           "references" => [
-            "http://www.openwall.com/lists/oss-security/2026/10/23/25",
-            "http://www.openwall.com/lists/oss-security/2026/10/24/6",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/12",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/13",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/16",
-            "https://broccoli2shell.com",
-            "https://cert-portal.siemens.com/productcert/html/ssa-045512.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
-            "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds/",
-            "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
-            "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
-            "https://github.com/dotnet/announcements/issues/494",
-            "https://github.com/google/brotli/releases/tag/v1.0.10",
-            "https://github.com/google/brotli/releases/tag/v1.1.1",
-            "https://github.com/google/brotli/releases/tag/v1.2.1",
-            "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
-            "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
-            "https://patchtheplanet.org/brotli",
-            "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
-            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497"
+            "https://github.com/google/brotli/releases/tag/v1.0.9",
+            "http://lists.opensuse.org/opensuse-security-announce/2020-09/msg00108.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MMBKACMLSRX7JJSKBTR35UOEP2WFR6QP/",
+            "https://usn.ubuntu.com/4568-1/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/WW62OZEY2GHJL4JCOLJRBSRETXDHMWRK/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/M4VCDOJGL6BK3HB4XRD2WETBPYX2ITF6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/J4E265WKWKYMK2RYYSIXBEGZTDY5IQE6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/W23CUADGMVMQQNFKHPHXVP7RPZJZNN6I/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/356JOYTWW4BWSZ42SEFLV7NYHL3S3AEH/",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00003.html",
+            "https://www.debian.org/security/2020/dsa-4801",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZXEQ3GQVELA2T4HNZG7VPMS2HDVXMJRG/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MQLM7ABVCYJLF6JRPF3M3EBXW63GNC27/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/4TOGTZ2ZWDH662ZNFFSZVL3M5AJXV6JF/"
           ],
-          "reported" => "2026-10-22",
-          "severity" => "critical"
+          "reported" => "2020-09-15",
+          "severity" => "medium"
         },
         {
           "affected_versions" => [
             "==0.004_002"
           ],
           "cves" => [
-            "CVE-2026-111497"
+            "CVE-2020-8927"
           ],
-          "description" => "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.\n",
+          "description" => "A buffer overflow exists in the Brotli library versions prior to 1.0.8 where an attacker controlling the input length of a \"one-shot\" decompression request to a script can trigger a crash, which happens when copying over chunks of data larger than 2 GiB. It is recommended to update your Brotli library to 1.0.8 or later. If one cannot update, we recommend to use the \"streaming\" API as opposed to the \"one-shot\" API, and impose chunk size limits.\n",
           "distribution" => "IO-Compress-Brotli",
           "fixed_versions" => [],
-          "id" => "CPANSA-IO-Compress-Brotli-2026-111497-brotli",
+          "id" => "CPANSA-IO-Compress-Brotli-2020-8927-brotli",
           "references" => [
-            "http://www.openwall.com/lists/oss-security/2026/10/23/25",
-            "http://www.openwall.com/lists/oss-security/2026/10/24/6",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/12",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/13",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/16",
-            "https://broccoli2shell.com",
-            "https://cert-portal.siemens.com/productcert/html/ssa-045512.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
-            "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds/",
-            "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
-            "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
-            "https://github.com/dotnet/announcements/issues/494",
-            "https://github.com/google/brotli/releases/tag/v1.0.10",
-            "https://github.com/google/brotli/releases/tag/v1.1.1",
-            "https://github.com/google/brotli/releases/tag/v1.2.1",
-            "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
-            "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
-            "https://patchtheplanet.org/brotli",
-            "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
-            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497"
+            "https://github.com/google/brotli/releases/tag/v1.0.9",
+            "http://lists.opensuse.org/opensuse-security-announce/2020-09/msg00108.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MMBKACMLSRX7JJSKBTR35UOEP2WFR6QP/",
+            "https://usn.ubuntu.com/4568-1/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/WW62OZEY2GHJL4JCOLJRBSRETXDHMWRK/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/M4VCDOJGL6BK3HB4XRD2WETBPYX2ITF6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/J4E265WKWKYMK2RYYSIXBEGZTDY5IQE6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/W23CUADGMVMQQNFKHPHXVP7RPZJZNN6I/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/356JOYTWW4BWSZ42SEFLV7NYHL3S3AEH/",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00003.html",
+            "https://www.debian.org/security/2020/dsa-4801",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZXEQ3GQVELA2T4HNZG7VPMS2HDVXMJRG/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MQLM7ABVCYJLF6JRPF3M3EBXW63GNC27/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/4TOGTZ2ZWDH662ZNFFSZVL3M5AJXV6JF/"
           ],
-          "reported" => "2026-10-22",
-          "severity" => "critical"
+          "reported" => "2020-09-15",
+          "severity" => "medium"
         }
       ],
       "main_module" => "IO::Compress::Brotli",
@@ -67026,36 +65422,40 @@ sub db {
             ">=0.01,<=0.07"
           ],
           "cves" => [
-            "CVE-2015-7981"
+            "CVE-2013-6954"
           ],
-          "description" => "The png_convert_to_rfc1123 function in png.c in libpng 1.0.x before 1.0.64, 1.2.x before 1.2.54, and 1.4.x before 1.4.17 allows remote attackers to obtain sensitive process memory information via crafted tIME chunk data in an image file, which triggers an out-of-bounds read.\n",
+          "description" => "The png_do_expand_palette function in libpng before 1.6.8 allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) via (1) a PLTE chunk of zero bytes or (2) a NULL palette, related to pngrtran.c and pngset.c.'\n",
           "distribution" => "Image-PNG-Simple",
           "fixed_versions" => [],
-          "id" => "CPANSA-Image-PNG-Simple-2015-7981-libpng",
+          "id" => "CPANSA-Image-PNG-Simple-2013-6954-libpng",
           "references" => [
-            "http://sourceforge.net/projects/libpng/files/libpng14/1.4.17/",
-            "http://sourceforge.net/p/libpng/bugs/241/",
-            "http://sourceforge.net/projects/libpng/files/libpng10/1.0.64/",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/1",
-            "http://www.debian.org/security/2015/dsa-3399",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/3",
-            "http://www.ubuntu.com/usn/USN-2815-1",
-            "http://sourceforge.net/projects/libpng/files/libpng12/1.2.54/",
-            "http://rhn.redhat.com/errata/RHSA-2015-2595.html",
-            "http://rhn.redhat.com/errata/RHSA-2015-2594.html",
-            "http://www.oracle.com/technetwork/topics/security/bulletinjul2016-3090568.html",
-            "http://www.oracle.com/technetwork/topics/security/linuxbulletinoct2015-2719645.html",
-            "https://access.redhat.com/errata/RHSA-2016:1430",
-            "http://www.securityfocus.com/bid/77304",
-            "http://lists.opensuse.org/opensuse-security-announce/2015-11/msg00033.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172647.html",
-            "http://lists.opensuse.org/opensuse-updates/2015-11/msg00160.html",
-            "http://www.securitytracker.com/id/1034393",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172663.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172620.html",
-            "https://security.gentoo.org/glsa/201611-08"
+            "http://www.libpng.org/pub/png/libpng.html",
+            "http://sourceforge.net/p/libpng/code/ci/1faa6ff32c648acfe3cf30a58d31d7aebc24968c",
+            "http://www.kb.cert.org/vuls/id/650142",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=1045561",
+            "http://sourceforge.net/projects/libpng/files/libpng16/1.6.8/",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2014:035",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128098.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128099.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127947.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127952.html",
+            "http://advisories.mageia.org/MGASA-2014-0075.html",
+            "http://www.securityfocus.com/bid/64493",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128114.html",
+            "http://lists.opensuse.org/opensuse-updates/2014-01/msg00071.html",
+            "http://www.oracle.com/technetwork/topics/security/cpuapr2014-1972952.html",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21672080",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21676746",
+            "http://secunia.com/advisories/58974",
+            "http://secunia.com/advisories/59058",
+            "https://www.ibm.com/support/docview.wss?uid=swg21675973",
+            "http://security.gentoo.org/glsa/glsa-201406-32.xml",
+            "http://marc.info/?l=bugtraq&m=140852974709252&w=2",
+            "http://marc.info/?l=bugtraq&m=140852886808946&w=2",
+            "https://access.redhat.com/errata/RHSA-2014:0414",
+            "https://access.redhat.com/errata/RHSA-2014:0413"
           ],
-          "reported" => "2015-11-24",
+          "reported" => "2014-01-12",
           "severity" => undef
         }
       ],
@@ -74114,7 +72514,7 @@ sub db {
       "advisories" => [
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74134,7 +72534,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74155,7 +72555,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.94"
+            "==0.94"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74175,7 +72575,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.94"
+            "==0.94"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74196,7 +72596,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.95"
+            "==0.95"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74216,7 +72616,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.95"
+            "==0.95"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74237,7 +72637,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74257,7 +72657,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74278,7 +72678,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74298,7 +72698,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74319,7 +72719,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74339,7 +72739,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74360,7 +72760,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74380,7 +72780,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74401,7 +72801,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74421,7 +72821,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74442,7 +72842,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74462,7 +72862,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74483,7 +72883,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74503,7 +72903,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74524,7 +72924,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74544,7 +72944,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74565,7 +72965,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74585,7 +72985,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74606,7 +73006,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74626,7 +73026,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74647,7 +73047,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74667,7 +73067,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74688,7 +73088,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74708,7 +73108,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74729,7 +73129,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74749,7 +73149,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74770,7 +73170,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74790,7 +73190,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74811,7 +73211,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74831,7 +73231,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74852,7 +73252,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74872,7 +73272,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74893,7 +73293,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74913,7 +73313,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74934,7 +73334,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74954,7 +73354,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -74975,7 +73375,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -74995,7 +73395,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75016,7 +73416,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75036,7 +73436,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75057,7 +73457,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75077,7 +73477,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75098,7 +73498,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75118,7 +73518,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75139,7 +73539,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75159,7 +73559,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75180,7 +73580,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75200,7 +73600,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75221,7 +73621,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75241,7 +73641,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75262,7 +73662,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75282,7 +73682,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75303,7 +73703,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75323,7 +73723,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75344,7 +73744,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75364,7 +73764,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75385,7 +73785,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75405,7 +73805,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75426,7 +73826,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75446,7 +73846,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75467,7 +73867,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75487,7 +73887,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75508,7 +73908,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75528,7 +73928,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75549,7 +73949,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75569,7 +73969,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75590,7 +73990,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75610,7 +74010,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75631,7 +74031,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75651,7 +74051,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75672,7 +74072,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75692,7 +74092,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75713,7 +74113,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75733,7 +74133,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75754,7 +74154,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75774,7 +74174,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75795,7 +74195,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75815,7 +74215,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75836,7 +74236,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75856,7 +74256,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75877,7 +74277,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75897,7 +74297,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75918,7 +74318,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75938,7 +74338,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -75959,7 +74359,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -75979,7 +74379,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76000,7 +74400,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76020,7 +74420,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76041,7 +74441,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76061,7 +74461,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76082,7 +74482,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76102,7 +74502,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76123,7 +74523,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76143,7 +74543,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76164,7 +74564,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76184,7 +74584,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76205,7 +74605,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76225,7 +74625,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76246,7 +74646,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76266,7 +74666,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76287,7 +74687,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76307,7 +74707,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76328,7 +74728,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76348,7 +74748,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76369,7 +74769,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76389,7 +74789,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76410,7 +74810,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76430,7 +74830,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76451,7 +74851,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76471,7 +74871,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76492,7 +74892,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76512,7 +74912,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76533,7 +74933,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -76554,7 +74954,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -76573,7 +74973,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -76594,7 +74994,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -76613,7 +75013,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.12"
+            "==2.0.12"
           ],
           "cves" => [
             "CVE-2021-40874"
@@ -76631,7 +75031,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76651,7 +75051,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76672,7 +75072,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76692,7 +75092,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76713,7 +75113,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76733,7 +75133,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76754,7 +75154,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76774,7 +75174,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76795,7 +75195,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76815,7 +75215,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76836,7 +75236,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76856,7 +75256,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76877,7 +75277,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -76897,7 +75297,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -76918,7 +75318,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -76939,7 +75339,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -77410,7 +75810,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.63"
+            "==0.63"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77430,7 +75830,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.63"
+            "==0.63"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77451,7 +75851,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.76"
+            "==0.76"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77471,7 +75871,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.76"
+            "==0.76"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77492,7 +75892,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.81"
+            "==0.81"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77512,7 +75912,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.81"
+            "==0.81"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77533,7 +75933,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77553,7 +75953,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77574,7 +75974,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77594,7 +75994,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77615,7 +76015,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77635,7 +76035,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77656,7 +76056,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77676,7 +76076,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77697,7 +76097,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77717,7 +76117,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77738,7 +76138,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.86"
+            "==0.86"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77758,7 +76158,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.86"
+            "==0.86"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77779,7 +76179,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.88"
+            "==0.88"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77799,7 +76199,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.88"
+            "==0.88"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77820,7 +76220,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.9"
+            "==0.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77840,7 +76240,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.9"
+            "==0.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77861,7 +76261,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77881,7 +76281,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77902,7 +76302,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.92"
+            "==0.92"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77922,7 +76322,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.92"
+            "==0.92"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77943,7 +76343,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -77963,7 +76363,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -77984,7 +76384,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78004,7 +76404,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78025,7 +76425,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78045,7 +76445,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78066,7 +76466,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78086,7 +76486,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78107,7 +76507,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78127,7 +76527,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78148,7 +76548,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78168,7 +76568,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78189,7 +76589,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78209,7 +76609,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78230,7 +76630,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78250,7 +76650,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78271,7 +76671,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78291,7 +76691,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78312,7 +76712,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78332,7 +76732,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78353,7 +76753,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78373,7 +76773,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78394,7 +76794,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78414,7 +76814,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78435,7 +76835,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78455,7 +76855,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78476,7 +76876,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78496,7 +76896,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78517,7 +76917,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78537,7 +76937,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78558,7 +76958,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78578,7 +76978,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78599,7 +76999,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78619,7 +77019,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78640,7 +77040,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78660,7 +77060,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78681,7 +77081,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78701,7 +77101,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78722,7 +77122,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78742,7 +77142,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78763,7 +77163,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78783,7 +77183,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78804,7 +77204,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78824,7 +77224,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78845,7 +77245,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78865,7 +77265,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78886,7 +77286,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78906,7 +77306,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78927,7 +77327,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78947,7 +77347,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -78968,7 +77368,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -78988,7 +77388,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79009,7 +77409,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79029,7 +77429,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79050,7 +77450,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79070,7 +77470,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79091,7 +77491,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79111,7 +77511,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79132,7 +77532,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79152,7 +77552,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79173,7 +77573,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79193,7 +77593,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79214,7 +77614,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79234,7 +77634,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79255,7 +77655,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79275,7 +77675,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79296,7 +77696,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79316,7 +77716,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79337,7 +77737,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79357,7 +77757,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79378,7 +77778,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79398,7 +77798,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79419,7 +77819,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79439,7 +77839,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79460,7 +77860,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79480,7 +77880,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79501,7 +77901,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79521,7 +77921,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79542,7 +77942,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79562,7 +77962,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79583,7 +77983,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79603,7 +78003,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79624,7 +78024,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79644,7 +78044,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79665,7 +78065,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79685,7 +78085,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79706,7 +78106,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79726,7 +78126,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79747,7 +78147,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79767,7 +78167,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79788,7 +78188,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79808,7 +78208,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79829,7 +78229,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79849,7 +78249,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79870,7 +78270,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79890,7 +78290,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79911,7 +78311,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79931,7 +78331,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79952,7 +78352,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -79972,7 +78372,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -79993,7 +78393,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80013,7 +78413,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80034,7 +78434,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80054,7 +78454,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80075,7 +78475,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80095,7 +78495,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80116,7 +78516,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80136,7 +78536,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80157,7 +78557,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80177,7 +78577,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80198,7 +78598,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80218,7 +78618,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80239,7 +78639,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -80260,7 +78660,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -80279,7 +78679,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -80300,7 +78700,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -80319,7 +78719,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.13"
+            "==2.0.13"
           ],
           "cves" => [
             "CVE-2021-40874"
@@ -80337,7 +78737,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80357,7 +78757,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80378,7 +78778,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80398,7 +78798,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80419,7 +78819,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80439,7 +78839,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80460,7 +78860,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80480,7 +78880,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80501,7 +78901,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80521,7 +78921,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80542,7 +78942,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80562,7 +78962,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80583,7 +78983,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -80603,7 +79003,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -80624,7 +79024,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -80645,7 +79045,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -81215,7 +79615,7 @@ sub db {
       "advisories" => [
         {
           "affected_versions" => [
-            "0.03"
+            "==0.03"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81235,7 +79635,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.03"
+            "==0.03"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81256,7 +79656,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.511"
+            "==0.511"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81276,7 +79676,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.511"
+            "==0.511"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81297,7 +79697,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.63"
+            "==0.63"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81317,7 +79717,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.63"
+            "==0.63"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81338,7 +79738,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.72"
+            "==0.72"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81358,7 +79758,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.72"
+            "==0.72"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81379,7 +79779,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81399,7 +79799,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81420,7 +79820,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81440,7 +79840,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81461,7 +79861,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.83"
+            "==0.83"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81481,7 +79881,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.83"
+            "==0.83"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81502,7 +79902,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.83"
+            "==0.83"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81522,7 +79922,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.83"
+            "==0.83"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81543,7 +79943,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81563,7 +79963,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81584,7 +79984,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81604,7 +80004,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.85"
+            "==0.85"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81625,7 +80025,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.87"
+            "==0.87"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81645,7 +80045,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.87"
+            "==0.87"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81666,7 +80066,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.90"
+            "==0.90"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81686,7 +80086,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.90"
+            "==0.90"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81707,7 +80107,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81727,7 +80127,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.91"
+            "==0.91"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81748,7 +80148,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81768,7 +80168,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81789,7 +80189,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81809,7 +80209,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81830,7 +80230,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81850,7 +80250,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81871,7 +80271,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81891,7 +80291,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81912,7 +80312,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81932,7 +80332,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81953,7 +80353,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -81973,7 +80373,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -81994,7 +80394,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82014,7 +80414,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82035,7 +80435,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82055,7 +80455,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82076,7 +80476,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82096,7 +80496,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82117,7 +80517,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82137,7 +80537,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82158,7 +80558,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82178,7 +80578,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82199,7 +80599,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82219,7 +80619,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82240,7 +80640,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82260,7 +80660,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82281,7 +80681,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82301,7 +80701,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82322,7 +80722,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82342,7 +80742,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82363,7 +80763,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82383,7 +80783,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82404,7 +80804,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82424,7 +80824,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82445,7 +80845,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82465,7 +80865,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82486,7 +80886,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82506,7 +80906,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82527,7 +80927,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82547,7 +80947,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82568,7 +80968,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82588,7 +80988,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82609,7 +81009,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82629,7 +81029,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82650,7 +81050,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82670,7 +81070,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82691,7 +81091,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82711,7 +81111,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82732,7 +81132,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82752,7 +81152,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82773,7 +81173,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82793,7 +81193,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82814,7 +81214,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82834,7 +81234,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82855,7 +81255,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82875,7 +81275,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82896,7 +81296,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82916,7 +81316,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82937,7 +81337,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82957,7 +81357,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -82978,7 +81378,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -82998,7 +81398,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83019,7 +81419,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83039,7 +81439,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83060,7 +81460,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83080,7 +81480,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83101,7 +81501,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83121,7 +81521,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83142,7 +81542,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83162,7 +81562,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83183,7 +81583,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83203,7 +81603,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83224,7 +81624,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83244,7 +81644,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83265,7 +81665,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83285,7 +81685,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83306,7 +81706,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83326,7 +81726,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83347,7 +81747,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83367,7 +81767,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83388,7 +81788,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83408,7 +81808,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83429,7 +81829,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83449,7 +81849,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83470,7 +81870,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83490,7 +81890,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83511,7 +81911,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83531,7 +81931,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83552,7 +81952,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83572,7 +81972,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83593,7 +81993,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83613,7 +82013,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83634,7 +82034,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83654,7 +82054,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83675,7 +82075,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83695,7 +82095,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83716,7 +82116,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83736,7 +82136,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83757,7 +82157,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83777,7 +82177,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83798,7 +82198,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83818,7 +82218,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83839,7 +82239,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83859,7 +82259,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83880,7 +82280,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83900,7 +82300,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83921,7 +82321,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83941,7 +82341,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -83962,7 +82362,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -83982,7 +82382,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84003,7 +82403,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84023,7 +82423,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84044,7 +82444,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -84065,7 +82465,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -84084,7 +82484,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -84105,7 +82505,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -84124,7 +82524,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.13"
+            "==2.0.13"
           ],
           "cves" => [
             "CVE-2021-40874"
@@ -84142,7 +82542,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84162,7 +82562,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84183,7 +82583,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84203,7 +82603,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84224,7 +82624,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84244,7 +82644,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84265,7 +82665,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84285,7 +82685,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84306,7 +82706,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84326,7 +82726,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84347,7 +82747,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84367,7 +82767,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84388,7 +82788,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -84408,7 +82808,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -84429,7 +82829,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -84450,7 +82850,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -85082,7 +83482,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.42"
+            "==0.42"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85102,7 +83502,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.42"
+            "==0.42"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85123,7 +83523,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.64"
+            "==0.64"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85143,7 +83543,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.64"
+            "==0.64"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85164,7 +83564,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.73"
+            "==0.73"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85184,7 +83584,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.73"
+            "==0.73"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85205,7 +83605,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.74"
+            "==0.74"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85225,7 +83625,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.74"
+            "==0.74"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85246,7 +83646,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85266,7 +83666,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85287,7 +83687,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85307,7 +83707,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85328,7 +83728,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85348,7 +83748,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.77"
+            "==0.77"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85369,7 +83769,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.81"
+            "==0.81"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85389,7 +83789,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.81"
+            "==0.81"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85410,7 +83810,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85430,7 +83830,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.82"
+            "==0.82"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85451,7 +83851,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85471,7 +83871,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.84"
+            "==0.84"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85492,7 +83892,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.86"
+            "==0.86"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85512,7 +83912,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.86"
+            "==0.86"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85533,7 +83933,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.89"
+            "==0.89"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85553,7 +83953,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.89"
+            "==0.89"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85574,7 +83974,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.90"
+            "==0.90"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85594,7 +83994,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "0.90"
+            "==0.90"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85615,7 +84015,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85635,7 +84035,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.0"
+            "==1.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85656,7 +84056,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85676,7 +84076,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.1"
+            "==1.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85697,7 +84097,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85717,7 +84117,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.2"
+            "==1.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85738,7 +84138,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85758,7 +84158,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.3"
+            "==1.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85779,7 +84179,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85799,7 +84199,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.4"
+            "==1.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85820,7 +84220,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85840,7 +84240,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.5"
+            "==1.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85861,7 +84261,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85881,7 +84281,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.0.6"
+            "==1.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85902,7 +84302,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85922,7 +84322,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.0"
+            "==1.1.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85943,7 +84343,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -85963,7 +84363,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.1"
+            "==1.1.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -85984,7 +84384,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86004,7 +84404,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.1.2"
+            "==1.1.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86025,7 +84425,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86045,7 +84445,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.0"
+            "==1.2.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86066,7 +84466,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86086,7 +84486,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.1"
+            "==1.2.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86107,7 +84507,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86127,7 +84527,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.2"
+            "==1.2.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86148,7 +84548,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86168,7 +84568,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.3"
+            "==1.2.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86189,7 +84589,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86209,7 +84609,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.4"
+            "==1.2.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86230,7 +84630,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86250,7 +84650,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.2.5"
+            "==1.2.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86271,7 +84671,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86291,7 +84691,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.0"
+            "==1.3.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86312,7 +84712,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86332,7 +84732,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.1"
+            "==1.3.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86353,7 +84753,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86373,7 +84773,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.2"
+            "==1.3.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86394,7 +84794,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86414,7 +84814,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.3.3"
+            "==1.3.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86435,7 +84835,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86455,7 +84855,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.0"
+            "==1.4.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86476,7 +84876,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86496,7 +84896,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.1"
+            "==1.4.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86517,7 +84917,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86537,7 +84937,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.10"
+            "==1.4.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86558,7 +84958,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86578,7 +84978,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.11"
+            "==1.4.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86599,7 +84999,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86619,7 +85019,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.2"
+            "==1.4.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86640,7 +85040,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86660,7 +85060,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.3"
+            "==1.4.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86681,7 +85081,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86701,7 +85101,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.4"
+            "==1.4.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86722,7 +85122,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86742,7 +85142,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.5"
+            "==1.4.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86763,7 +85163,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86783,7 +85183,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.6"
+            "==1.4.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86804,7 +85204,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86824,7 +85224,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.7"
+            "==1.4.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86845,7 +85245,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86865,7 +85265,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.8"
+            "==1.4.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86886,7 +85286,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86906,7 +85306,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.4.9"
+            "==1.4.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86927,7 +85327,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86947,7 +85347,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.0"
+            "==1.9.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -86968,7 +85368,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -86988,7 +85388,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.1"
+            "==1.9.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87009,7 +85409,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87029,7 +85429,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.10"
+            "==1.9.10"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87050,7 +85450,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87070,7 +85470,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.11"
+            "==1.9.11"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87091,7 +85491,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87111,7 +85511,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.12"
+            "==1.9.12"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87132,7 +85532,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87152,7 +85552,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.13"
+            "==1.9.13"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87173,7 +85573,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87193,7 +85593,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.14"
+            "==1.9.14"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87214,7 +85614,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87234,7 +85634,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.15"
+            "==1.9.15"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87255,7 +85655,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87275,7 +85675,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.16"
+            "==1.9.16"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87296,7 +85696,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87316,7 +85716,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.17"
+            "==1.9.17"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87337,7 +85737,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87357,7 +85757,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.18"
+            "==1.9.18"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87378,7 +85778,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87398,7 +85798,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.19"
+            "==1.9.19"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87419,7 +85819,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87439,7 +85839,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.2"
+            "==1.9.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87460,7 +85860,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87480,7 +85880,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.20"
+            "==1.9.20"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87501,7 +85901,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87521,7 +85921,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.21"
+            "==1.9.21"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87542,7 +85942,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87562,7 +85962,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.3"
+            "==1.9.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87583,7 +85983,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87603,7 +86003,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.4"
+            "==1.9.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87624,7 +86024,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87644,7 +86044,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.5"
+            "==1.9.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87665,7 +86065,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87685,7 +86085,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.6"
+            "==1.9.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87706,7 +86106,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87726,7 +86126,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.7"
+            "==1.9.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87747,7 +86147,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87767,7 +86167,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.8"
+            "==1.9.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87788,7 +86188,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87808,7 +86208,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "1.9.9"
+            "==1.9.9"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87829,7 +86229,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87849,7 +86249,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.0"
+            "==2.0.0"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87870,7 +86270,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -87890,7 +86290,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.1"
+            "==2.0.1"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -87911,7 +86311,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -87932,7 +86332,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.10"
+            "==2.0.10"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -87951,7 +86351,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -87972,7 +86372,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.11"
+            "==2.0.11"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -87991,7 +86391,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.13"
+            "==2.0.13"
           ],
           "cves" => [
             "CVE-2021-40874"
@@ -88009,7 +86409,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88029,7 +86429,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.2"
+            "==2.0.2"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88050,7 +86450,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88070,7 +86470,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.3"
+            "==2.0.3"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88091,7 +86491,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88111,7 +86511,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.4"
+            "==2.0.4"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88132,7 +86532,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88152,7 +86552,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.5"
+            "==2.0.5"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88173,7 +86573,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88193,7 +86593,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.6"
+            "==2.0.6"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88214,7 +86614,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88234,7 +86634,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.7"
+            "==2.0.7"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88255,7 +86655,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-16093"
@@ -88275,7 +86675,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.8"
+            "==2.0.8"
           ],
           "cves" => [
             "CVE-2020-24660"
@@ -88296,7 +86696,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35472"
@@ -88317,7 +86717,7 @@ sub db {
         },
         {
           "affected_versions" => [
-            "2.0.9"
+            "==2.0.9"
           ],
           "cves" => [
             "CVE-2021-35473"
@@ -95425,6 +93825,14 @@ sub db {
         {
           "date" => "2026-11-12T19:05:33",
           "version" => "0.100"
+        },
+        {
+          "date" => "2026-12-01T00:35:01",
+          "version" => "0.101"
+        },
+        {
+          "date" => "2026-12-01T06:42:49",
+          "version" => "0.102"
         }
       ]
     },
@@ -103371,38 +101779,40 @@ sub db {
             ">=0.14"
           ],
           "cves" => [
-            "CVE-2016-6129"
+            "CVE-2019-17362"
           ],
-          "description" => "The rsa_verify_hash_ex function in rsa_verify_hash.c in LibTomCrypt, as used in OP-TEE before 2.2.0, does not validate that the message length is equal to the ASN.1 encoded data length, which makes it easier for remote attackers to forge RSA signatures or public certificates by leveraging a Bleichenbacher signature forgery attack.\n",
+          "description" => "In LibTomCrypt through 1.18.2, the der_decode_utf8_string function (in der_decode_utf8_string.c) does not properly detect certain invalid UTF-8 sequences. This allows context-dependent attackers to cause a denial of service (out-of-bounds read and crash) or read information from other memory locations via carefully crafted DER-encoded data.\n",
           "distribution" => "Net-Dropbear",
           "fixed_versions" => [],
-          "id" => "CPANSA-Net-Dropbear-2016-6129-libtomcrypt",
+          "id" => "CPANSA-Net-Dropbear-2019-17362-libtomcrypt",
           "references" => [
-            "https://www.op-tee.org/advisories/",
-            "https://github.com/libtom/libtomcrypt/commit/5eb9743410ce4657e9d54fef26a2ee31a1b5dd0",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1370955"
+            "https://github.com/libtom/libtomcrypt/pull/508",
+            "https://github.com/libtom/libtomcrypt/issues/507",
+            "https://vuldb.com/?id.142995",
+            "https://lists.debian.org/debian-lts-announce/2019/10/msg00010.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-11/msg00020.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-11/msg00041.html"
           ],
-          "reported" => "2017-02-13",
-          "severity" => "high"
+          "reported" => "2019-10-09",
+          "severity" => "critical"
         },
         {
           "affected_versions" => [
             ">=0.11,<=0.13"
           ],
           "cves" => [
-            "CVE-2016-6129"
+            "CVE-2018-12437"
           ],
-          "description" => "The rsa_verify_hash_ex function in rsa_verify_hash.c in LibTomCrypt, as used in OP-TEE before 2.2.0, does not validate that the message length is equal to the ASN.1 encoded data length, which makes it easier for remote attackers to forge RSA signatures or public certificates by leveraging a Bleichenbacher signature forgery attack.\n",
+          "description" => "LibTomCrypt through 1.18.1 allows a memory-cache side-channel attack on ECDSA signatures, aka the Return Of the Hidden Number Problem or ROHNP. To discover an ECDSA key, the attacker needs access to either the local machine or a different virtual machine on the same physical host.\n",
           "distribution" => "Net-Dropbear",
           "fixed_versions" => [],
-          "id" => "CPANSA-Net-Dropbear-2016-6129-libtomcrypt",
+          "id" => "CPANSA-Net-Dropbear-2018-12437-libtomcrypt",
           "references" => [
-            "https://www.op-tee.org/advisories/",
-            "https://github.com/libtom/libtomcrypt/commit/5eb9743410ce4657e9d54fef26a2ee31a1b5dd0",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=1370955"
+            "https://www.nccgroup.trust/us/our-research/technical-advisory-return-of-the-hidden-number-problem/",
+            "https://security.gentoo.org/glsa/202007-53"
           ],
-          "reported" => "2017-02-13",
-          "severity" => "high"
+          "reported" => "2018-06-15",
+          "severity" => "medium"
         },
         {
           "affected_versions" => [
@@ -105317,6 +103727,134 @@ sub db {
         {
           "date" => "2014-04-12T21:37:12",
           "version" => "0.15"
+        }
+      ]
+    },
+    "Net-PublicSuffixList" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            "<0.99_03"
+          ],
+          "cves" => [
+            "CVE-2026-129980"
+          ],
+          "description" => "Net::PublicSuffixList versions before 0.99_03 for Perl allow CPU and memory exhaustion via hosts with many labels in suffixes_in.\n\nNet::PublicSuffixList looks up host name suffixes from the Mozilla Public Suffix List.\n\nsuffixes_in builds one candidate suffix per label of the host, each a join of that label and every label to its right, and holds them all before any lookup. The work and the memory grow with the square of the label count, and nothing limits the host length. longest_suffix_in and split_host call suffixes_in.\n\nVersion 0.99_01 limited the candidates to the depth of the deepest loaded rule. Version 0.99_03 added an early return for an object with no rules loaded.\n\nAn attacker who supplies a host name with many labels can exhaust CPU and memory.",
+          "distribution" => "Net-PublicSuffixList",
+          "fixed_versions" => [
+            ">=0.99_03"
+          ],
+          "id" => "CPANSA-Net-PublicSuffixList-2026-129980",
+          "references" => [
+            "https://github.com/briandfoy/net-publicsuffixlist/commit/4f79889956a93d6dabe26ec4ab2d4556f978af40.patch",
+            "https://github.com/briandfoy/net-publicsuffixlist/commit/f00bbe3274ecdf1f5d2f5d55132287d936a64366.patch",
+            "https://metacpan.org/release/BRIANDFOY/Net-PublicSuffixList-1.001/changes"
+          ],
+          "reported" => "2026-12-01",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            "<0.99_01"
+          ],
+          "cves" => [
+            "CVE-2026-129979"
+          ],
+          "description" => "Net::PublicSuffixList versions before 0.99_01 for Perl miss internationalized public suffixes in hosts given in punycode form.\n\nNet::PublicSuffixList looks up host name suffixes from the Mozilla Public Suffix List.\n\nThe Public Suffix List gives internationalized rules in Unicode form, and the module does no IDNA conversion before its exact-match lookup. For the listed suffix that is \"xn--55qx5d.cn\" in punycode, suffix_exists is false for that spelling and split_host reports the suffix of \"a.xn--55qx5d.cn\" as \"cn\".\n\nAn attacker can have an internationalized public suffix in punycode form, the form used in DNS and HTTP, pass a check that rejects public suffixes, for example as a cookie domain.",
+          "distribution" => "Net-PublicSuffixList",
+          "fixed_versions" => [
+            ">=0.99_01"
+          ],
+          "id" => "CPANSA-Net-PublicSuffixList-2026-129979",
+          "references" => [
+            "https://github.com/briandfoy/net-publicsuffixlist/commit/7b92f6aa0de2fecccdb7c9161c3bdc6cbdc80349.patch",
+            "https://metacpan.org/release/BRIANDFOY/Net-PublicSuffixList-1.001/changes"
+          ],
+          "reported" => "2026-12-01",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            "<0.99_01"
+          ],
+          "cves" => [
+            "CVE-2026-129978"
+          ],
+          "description" => "Net::PublicSuffixList versions before 0.99_01 for Perl miss public suffixes in hosts that contain uppercase letters.\n\nNet::PublicSuffixList looks up host name suffixes from the Mozilla Public Suffix List.\n\nsuffix_exists is an exact hash lookup, and neither the host nor the stored rules are folded to lowercase. With the rules \"uk\" and \"co.uk\" loaded, \"example.CO.UK\" has no public suffix and the public suffix of \"sub.example.CO.uk\" is \"uk\".\n\nAn attacker who controls the case of a host name, such as a cookie domain, can have a public suffix like \"CO.UK\" pass a check that rejects \"co.uk\".",
+          "distribution" => "Net-PublicSuffixList",
+          "fixed_versions" => [
+            ">=0.99_01"
+          ],
+          "id" => "CPANSA-Net-PublicSuffixList-2026-129978",
+          "references" => [
+            "https://github.com/briandfoy/net-publicsuffixlist/commit/b64b0034ce1459aae743a15d4edffe5eefd29cd8.patch",
+            "https://metacpan.org/release/BRIANDFOY/Net-PublicSuffixList-1.001/changes"
+          ],
+          "reported" => "2026-12-01",
+          "severity" => ""
+        },
+        {
+          "affected_versions" => [
+            "<0.99_01"
+          ],
+          "cves" => [
+            "CVE-2026-129977"
+          ],
+          "description" => "Net::PublicSuffixList versions before 0.99_01 for Perl return a public suffix one label too short for hosts under a wildcard rule.\n\nNet::PublicSuffixList looks up host name suffixes from the Mozilla Public Suffix List.\n\nparse_list and add_suffix strip the leading \"*.\" from a wildcard rule and store only the rest, so the rule \"*.ck\" makes \"ck\" the public suffix. In the Public Suffix List format the wildcard matches exactly one label, which makes \"test.ck\" the public suffix of \"b.test.ck\".\n\nAn application that derives registrable domains from the result treats hosts of different registrants, such as \"b.test.ck\" and \"c.test.ck\", as one domain, for example when scoping cookies.",
+          "distribution" => "Net-PublicSuffixList",
+          "fixed_versions" => [
+            ">=0.99_01"
+          ],
+          "id" => "CPANSA-Net-PublicSuffixList-2026-129977",
+          "references" => [
+            "https://github.com/briandfoy/net-publicsuffixlist/commit/7b92f6aa0de2fecccdb7c9161c3bdc6cbdc80349.patch",
+            "https://metacpan.org/release/BRIANDFOY/Net-PublicSuffixList-1.001/changes"
+          ],
+          "reported" => "2026-12-01",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "Net::PublicSuffixList",
+      "versions" => [
+        {
+          "date" => "2020-01-08T03:56:52",
+          "version" => "0.001_01"
+        },
+        {
+          "date" => "2020-01-08T04:33:40",
+          "version" => "0.500"
+        },
+        {
+          "date" => "2021-01-29T01:44:36",
+          "version" => "0.501"
+        },
+        {
+          "date" => "2022-03-19T15:57:44",
+          "version" => "0.502"
+        },
+        {
+          "date" => "2024-02-11T22:15:32",
+          "version" => "0.503"
+        },
+        {
+          "date" => "2026-11-16T04:43:55",
+          "version" => "0.504"
+        },
+        {
+          "date" => "2026-11-26T09:37:07",
+          "version" => "0.99_01"
+        },
+        {
+          "date" => "2026-11-26T10:24:37",
+          "version" => "0.99_02"
+        },
+        {
+          "date" => "2026-11-30T07:10:26",
+          "version" => "0.99_03"
+        },
+        {
+          "date" => "2026-11-30T20:00:20",
+          "version" => "1.001"
         }
       ]
     },
@@ -107735,6 +106273,90 @@ sub db {
         }
       ]
     },
+    "Net-WoRMS" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            "<1.901"
+          ],
+          "cves" => [
+            "CVE-2026-137097"
+          ],
+          "description" => "Net::WoRMS versions before 1.901 for Perl allow SQL injection via SOAP response fields in the SQL output of printRecord.\n\nNet::WoRMS is a tool for querying the World Register of Marine Species (WoRMS).\n\nThe SQL output format writes each record from the WoRMS SOAP service as an INSERT statement. String values escape ' as \\', which standard SQL does not treat as an escape, and backslashes are left as they are. The AphiaID and valid_AphiaID values are written unquoted with no numeric check. The default endpoint uses plain HTTP.\n\nAn attacker who controls the SOAP response, including anyone on the network path to the default endpoint, can run arbitrary SQL when the generated script is loaded into a database.",
+          "distribution" => "Net-WoRMS",
+          "fixed_versions" => [
+            ">=1.901"
+          ],
+          "id" => "CPANSA-Net-WoRMS-2026-137097",
+          "references" => [
+            "https://metacpan.org/release/HUCKFINN/Net-WoRMS-1.901/diff/HUCKFINN/Net-WoRMS-1.9",
+            "https://metacpan.org/release/HUCKFINN/Net-WoRMS-1.901/source/CHANGELOG",
+            "http://www.openwall.com/lists/oss-security/2026/11/30/23"
+          ],
+          "reported" => "2026-11-30",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "Net::WoRMS",
+      "versions" => [
+        {
+          "date" => "2026-07-28T04:49:02",
+          "version" => "1.1"
+        },
+        {
+          "date" => "2026-07-28T04:49:14",
+          "version" => "1.1"
+        },
+        {
+          "date" => "2026-07-28T05:13:36",
+          "version" => "1.2"
+        },
+        {
+          "date" => "2026-07-28T05:44:02",
+          "version" => "1.3"
+        },
+        {
+          "date" => "2026-07-28T11:25:29",
+          "version" => "1.4"
+        },
+        {
+          "date" => "2026-08-07T18:17:05",
+          "version" => "1.5"
+        },
+        {
+          "date" => "2026-11-24T05:07:08",
+          "version" => "1.6"
+        },
+        {
+          "date" => "2026-11-24T05:18:42",
+          "version" => "1.6.1"
+        },
+        {
+          "date" => "2026-11-24T05:24:38",
+          "version" => "1.6"
+        },
+        {
+          "date" => "2026-11-24T10:42:16",
+          "version" => "1.7"
+        },
+        {
+          "date" => "2026-11-25T11:42:55",
+          "version" => "1.8"
+        },
+        {
+          "date" => "2026-11-26T00:57:59",
+          "version" => "1.9"
+        },
+        {
+          "date" => "2026-11-27T00:28:31",
+          "version" => "1.10"
+        },
+        {
+          "date" => "2026-11-27T09:44:20",
+          "version" => "1.901"
+        }
+      ]
+    },
     "Net-Xero" => {
       "advisories" => [
         {
@@ -108582,6 +107204,141 @@ sub db {
         {
           "date" => "2025-09-29T08:35:44",
           "version" => "0.24"
+        }
+      ]
+    },
+    "PAGI-FastAPI" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            ">=1.0.0,<1.4.0"
+          ],
+          "cves" => [
+            "CVE-2026-130488"
+          ],
+          "description" => "PAGI::FastAPI versions from 1.0.0 before 1.4.0 for Perl serve requests without registered authentication or CSRF middleware in applications built with to_app.\n\nadd_middleware keeps middleware objects in a separate stack. These include PAGI::Middleware classes such as Auth::Basic, and the CSRF middleware that enable_csrf installs. to_app, the entry point the documentation deploys with, never applies that stack, and nothing warns that the middleware does not run. Middleware registered as a code reference is unaffected.\n\nA remote attacker can call protected routes without credentials and forge cross-site state-changing requests.",
+          "distribution" => "PAGI-FastAPI",
+          "fixed_versions" => [
+            ">=1.4.0"
+          ],
+          "id" => "CPANSA-PAGI-FastAPI-2026-130488",
+          "references" => [
+            "https://metacpan.org/release/MANWAR/PAGI-FastAPI-v1.4.0/changes",
+            "http://www.openwall.com/lists/oss-security/2026/11/29/5"
+          ],
+          "reported" => "2026-11-29",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "PAGI::FastAPI",
+      "versions" => [
+        {
+          "date" => "2026-08-03T19:41:31",
+          "version" => "v0.0.1"
+        },
+        {
+          "date" => "2026-08-04T15:42:01",
+          "version" => "v0.0.2"
+        },
+        {
+          "date" => "2026-08-04T20:42:27",
+          "version" => "v0.0.3"
+        },
+        {
+          "date" => "2026-08-05T14:04:09",
+          "version" => "v0.0.4"
+        },
+        {
+          "date" => "2026-08-06T10:59:20",
+          "version" => "v0.0.5"
+        },
+        {
+          "date" => "2026-08-08T01:24:06",
+          "version" => "v0.0.6"
+        },
+        {
+          "date" => "2026-08-08T11:41:04",
+          "version" => "v0.0.7"
+        },
+        {
+          "date" => "2026-08-08T15:18:24",
+          "version" => "v0.0.8"
+        },
+        {
+          "date" => "2026-08-08T21:08:06",
+          "version" => "v0.0.9"
+        },
+        {
+          "date" => "2026-08-10T14:42:49",
+          "version" => "v0.1.0"
+        },
+        {
+          "date" => "2026-08-12T18:11:34",
+          "version" => "v1.0.0"
+        },
+        {
+          "date" => "2026-08-18T22:52:00",
+          "version" => "v1.1.0"
+        },
+        {
+          "date" => "2026-08-20T10:00:06",
+          "version" => "v1.2.0"
+        },
+        {
+          "date" => "2026-08-20T13:14:53",
+          "version" => "v1.2.1"
+        },
+        {
+          "date" => "2026-08-20T13:39:30",
+          "version" => "v1.2.2"
+        },
+        {
+          "date" => "2026-08-20T16:09:41",
+          "version" => "v1.2.3"
+        },
+        {
+          "date" => "2026-08-20T20:34:22",
+          "version" => "v1.2.4"
+        },
+        {
+          "date" => "2026-08-21T22:15:37",
+          "version" => "v1.2.5"
+        },
+        {
+          "date" => "2026-08-23T05:17:19",
+          "version" => "v1.2.6"
+        },
+        {
+          "date" => "2026-08-23T19:35:58",
+          "version" => "v1.3.0"
+        },
+        {
+          "date" => "2026-08-24T00:51:06",
+          "version" => "v1.4.0"
+        },
+        {
+          "date" => "2026-08-25T15:22:20",
+          "version" => "v1.5.0"
+        },
+        {
+          "date" => "2026-08-25T20:08:08",
+          "version" => "v1.6.0"
+        },
+        {
+          "date" => "2026-08-29T22:19:32",
+          "version" => "v1.7.0"
+        },
+        {
+          "date" => "2026-08-30T20:46:57",
+          "version" => "v1.7.1"
+        },
+        {
+          "date" => "2026-09-03T08:46:26",
+          "version" => "v1.7.2"
+        },
+        {
+          "date" => "2026-09-05T03:25:50",
+          "version" => "v1.7.3"
         }
       ]
     },
@@ -112473,7 +111230,7 @@ sub db {
         {
           "date" => "1994-10-17T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.000",
+          "perl_release" => 5,
           "version" => undef
         },
         {
@@ -112557,7 +111314,7 @@ sub db {
         {
           "date" => "2011-02-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.013010",
+          "perl_release" => "5.01301",
           "version" => "3.37"
         },
         {
@@ -112635,7 +111392,7 @@ sub db {
         {
           "date" => "2015-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.02101",
+          "perl_release" => "5.021010",
           "version" => "3.55"
         },
         {
@@ -112767,7 +111524,7 @@ sub db {
         {
           "date" => "2022-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.03501",
+          "perl_release" => "5.035010",
           "version" => "3.84"
         },
         {
@@ -112791,7 +111548,7 @@ sub db {
         {
           "date" => "2023-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.037010",
+          "perl_release" => "5.03701",
           "version" => "3.89"
         },
         {
@@ -113307,60 +112064,64 @@ sub db {
             ">=6.0.12,<=6.2.9"
           ],
           "cves" => [
-            "CVE-2008-2371"
+            "CVE-2015-2325"
           ],
-          "description" => "Heap-based buffer overflow in pcre_compile.c in the Perl-Compatible Regular Expression (PCRE) library 7.7 allows context-dependent attackers to cause a denial of service (crash) or possibly execute arbitrary code via a regular expression that begins with an option and contains multiple branches.\n",
+          "description" => "The compile_branch function in PCRE before 8.37 allows context-dependent attackers to compile incorrect code, cause a denial of service (out-of-bounds heap read and crash), or possibly have other unspecified impact via a regular expression with a group containing a forward reference repeated a large number of times within a repeated outer group that has a zero minimum quantifier.\n",
           "distribution" => "Perl6-Pugs",
           "fixed_versions" => [],
-          "id" => "CPANSA-Perl6-Pugs-2008-2371-libpcre",
+          "id" => "CPANSA-Perl6-Pugs-2015-2325-libpcre",
           "references" => [
-            "http://bugs.gentoo.org/show_bug.cgi?id=228091",
-            "http://www.debian.org/security/2008/dsa-1602",
-            "http://lists.opensuse.org/opensuse-security-announce/2008-07/msg00001.html",
-            "http://secunia.com/advisories/30916",
-            "http://secunia.com/advisories/30944",
-            "http://secunia.com/advisories/30958",
-            "http://secunia.com/advisories/30961",
-            "http://www.ubuntu.com/usn/usn-624-1",
-            "http://secunia.com/advisories/30967",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:147",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-July/msg00123.html",
-            "http://www.gentoo.org/security/en/glsa/glsa-200807-03.xml",
-            "http://ftp.gnome.org/pub/GNOME/sources/glib/2.16/glib-2.16.4.changes",
-            "http://secunia.com/advisories/31200",
-            "http://www.ubuntu.com/usn/usn-628-1",
-            "http://secunia.com/advisories/30972",
-            "http://www.securityfocus.com/bid/30087",
-            "http://secunia.com/advisories/30990",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-July/msg00105.html",
-            "http://secunia.com/advisories/30945",
-            "http://lists.apple.com/archives/security-announce/2008/Oct/msg00001.html",
-            "http://www.securityfocus.com/bid/31681",
-            "http://secunia.com/advisories/32222",
-            "http://support.apple.com/kb/HT3216",
-            "http://secunia.com/advisories/32454",
-            "http://wiki.rpath.com/wiki/Advisories:rPSA-2008-0305",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:023",
-            "http://www.vupen.com/english/advisories/2008/2336",
-            "http://support.apple.com/kb/HT3549",
-            "http://www.vupen.com/english/advisories/2009/1297",
-            "http://www.us-cert.gov/cas/techalerts/TA09-133A.html",
-            "http://lists.apple.com/archives/security-announce/2009/May/msg00002.html",
-            "http://secunia.com/advisories/35074",
-            "http://secunia.com/advisories/35650",
-            "http://marc.info/?l=bugtraq&m=124654546101607&w=2",
-            "http://marc.info/?l=bugtraq&m=125631037611762&w=2",
-            "http://ubuntu.com/usn/usn-624-2",
-            "http://www.vupen.com/english/advisories/2010/0833",
-            "http://secunia.com/advisories/39300",
-            "http://www.vupen.com/english/advisories/2008/2005",
-            "http://www.vupen.com/english/advisories/2008/2006",
-            "http://www.vupen.com/english/advisories/2008/2780",
-            "http://secunia.com/advisories/32746",
-            "http://security.gentoo.org/glsa/glsa-200811-05.xml",
-            "http://www.securityfocus.com/archive/1/497828/100/0/threaded"
+            "https://bugs.exim.org/show_bug.cgi?id=1591",
+            "https://fortiguard.com/zeroday/FG-VD-15-015",
+            "http://lists.opensuse.org/opensuse-updates/2015-05/msg00014.html",
+            "https://www.pcre.org/original/changelog.txt"
           ],
-          "reported" => "2008-07-07",
+          "reported" => "2020-01-14",
+          "severity" => "high"
+        },
+        {
+          "affected_versions" => [
+            ">=6.0.12,<=6.2.9"
+          ],
+          "cves" => [
+            "CVE-2015-2326"
+          ],
+          "description" => "The pcre_compile2 function in PCRE before 8.37 allows context-dependent attackers to compile incorrect code and cause a denial of service (out-of-bounds read) via regular expression with a group containing both a forward referencing subroutine call and a recursive back reference, as demonstrated by \"((?+1)(\\1))/\".\n",
+          "distribution" => "Perl6-Pugs",
+          "fixed_versions" => [],
+          "id" => "CPANSA-Perl6-Pugs-2015-2326-libpcre",
+          "references" => [
+            "https://bugs.exim.org/show_bug.cgi?id=1592",
+            "https://fortiguard.com/zeroday/FG-VD-15-016",
+            "http://lists.opensuse.org/opensuse-updates/2015-05/msg00014.html",
+            "https://www.pcre.org/original/changelog.txt"
+          ],
+          "reported" => "2020-01-14",
+          "severity" => "medium"
+        },
+        {
+          "affected_versions" => [
+            ">=6.0.12,<=6.2.9"
+          ],
+          "cves" => [
+            "CVE-2015-8382"
+          ],
+          "description" => "The match function in pcre_exec.c in PCRE before 8.37 mishandles the /(?:((abcd))|(((?:(?:(?:(?:abc|(?:abcdef))))b)abcdefghi)abc)|((*ACCEPT)))/ pattern and related patterns involving (*ACCEPT), which allows remote attackers to obtain sensitive information from process memory or cause a denial of service (partially initialized memory and application crash) via a crafted regular expression, as demonstrated by a JavaScript RegExp object encountered by Konqueror, aka ZDI-CAN-2547.\n",
+          "distribution" => "Perl6-Pugs",
+          "fixed_versions" => [],
+          "id" => "CPANSA-Perl6-Pugs-2015-8382-libpcre",
+          "references" => [
+            "https://bugs.exim.org/show_bug.cgi?id=1537",
+            "http://vcs.pcre.org/pcre/code/trunk/ChangeLog?view=markup",
+            "http://vcs.pcre.org/pcre/code/trunk/pcre_exec.c?r1=1502&r2=1510",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=1187225",
+            "http://www.openwall.com/lists/oss-security/2015/08/04/3",
+            "http://www.openwall.com/lists/oss-security/2015/11/29/1",
+            "http://git.php.net/?p=php-src.git;a=commit;h=c351b47ce85a3a147cfa801fa9f0149ab4160834",
+            "http://www.securityfocus.com/bid/76157",
+            "https://bto.bluecoat.com/security-advisory/sa128"
+          ],
+          "reported" => "2015-12-02",
           "severity" => undef
         }
       ],
@@ -117024,7 +115785,7 @@ sub db {
         {
           "date" => "2011-06-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.015",
+          "perl_release" => "5.015000",
           "version" => "3.15_05"
         },
         {
@@ -117060,40 +115821,97 @@ sub db {
             ">=1.00,<=1.01"
           ],
           "cves" => [
-            "CVE-2011-3045"
+            "CVE-2009-0040"
           ],
-          "description" => "Integer signedness error in the png_inflate function in pngrutil.c in libpng before 1.4.10beta01, as used in Google Chrome before 17.0.963.83 and other products, allows remote attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file, a different vulnerability than CVE-2011-3026.\n",
+          "description" => "The PNG reference library (aka libpng) before 1.0.43, and 1.2.x before 1.2.35, as used in pngcrush and other applications, allows context-dependent attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file that triggers a free of an uninitialized pointer in (1) the png_read_png function, (2) pCAL chunk handling, or (3) setup of 16-bit gamma tables.\n",
           "distribution" => "Prima-codecs-win32",
           "fixed_versions" => [],
-          "id" => "CPANSA-Prima-codecs-win32-2011-3045-libpng",
+          "id" => "CPANSA-Prima-codecs-win32-2009-0040-libpng",
           "references" => [
-            "http://googlechromereleases.blogspot.com/2012/03/stable-channel-update_21.html",
-            "http://code.google.com/p/chromium/issues/detail?id=116162",
-            "http://src.chromium.org/viewvc/chrome?view=rev&revision=125311",
-            "http://libpng.git.sourceforge.net/git/gitweb.cgi?p=libpng/libpng;a=commit;h=a8c319a2b281af68f7ca0e2f9a28ca57b44ceb2b",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=799000",
-            "http://secunia.com/advisories/48485",
-            "http://secunia.com/advisories/48512",
-            "http://secunia.com/advisories/48554",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076731.html",
-            "http://secunia.com/advisories/48320",
-            "http://lists.opensuse.org/opensuse-updates/2012-03/msg00051.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076461.html",
-            "http://secunia.com/advisories/49660",
-            "http://security.gentoo.org/glsa/glsa-201206-15.xml",
-            "http://www.securitytracker.com/id?1026823",
-            "http://rhn.redhat.com/errata/RHSA-2012-0488.html",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A14763",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2012:033",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075987.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075981.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075619.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075424.html",
-            "http://www.debian.org/security/2012/dsa-2439",
-            "http://rhn.redhat.com/errata/RHSA-2012-0407.html",
-            "http://lists.opensuse.org/opensuse-security-announce/2012-04/msg00000.html"
+            "ftp://ftp.simplesystems.org/pub/png/src/libpng-1.2.34-ADVISORY.txt",
+            "http://downloads.sourceforge.net/libpng/libpng-1.2.34-ADVISORY.txt",
+            "http://secunia.com/advisories/33976",
+            "http://sourceforge.net/project/shownotes.php?group_id=1689&release_id=662441",
+            "http://sourceforge.net/mailarchive/message.php?msg_name=e56ccc8f0902181726i200f4bf0n20d919473ec409b7%40mail.gmail.com",
+            "http://secunia.com/advisories/33970",
+            "http://www.securityfocus.com/bid/33827",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00000.html",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:051",
+            "http://secunia.com/advisories/34145",
+            "http://support.avaya.com/japple/css/japple?temp.documentID=366362&temp.productID=154235&temp.releaseID=361845&temp.bucketID=126655&PAGE=Document",
+            "http://www.securityfocus.com/bid/33990",
+            "http://secunia.com/advisories/34272",
+            "http://secunia.com/advisories/34210",
+            "http://secunia.com/advisories/34265",
+            "http://wiki.rpath.com/Advisories:rPSA-2009-0046",
+            "http://security.gentoo.org/glsa/glsa-200903-28.xml",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:075",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00002.html",
+            "http://www.vupen.com/english/advisories/2009/0632",
+            "http://secunia.com/advisories/34320",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00272.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-069.htm",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00412.html",
+            "http://www.debian.org/security/2009/dsa-1750",
+            "http://secunia.com/advisories/34388",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00771.html",
+            "http://secunia.com/advisories/34324",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00769.html",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.405420",
+            "http://secunia.com/advisories/34462",
+            "http://secunia.com/advisories/34464",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.433952",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:083",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-04/msg00009.html",
+            "http://lists.apple.com/archives/security-announce/2009/May/msg00002.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-133A.html",
+            "http://secunia.com/advisories/35074",
+            "http://support.apple.com/kb/HT3549",
+            "http://www.vupen.com/english/advisories/2009/1297",
+            "http://www.vmware.com/security/advisories/VMSA-2009-0007.html",
+            "http://secunia.com/advisories/35258",
+            "http://www.vupen.com/english/advisories/2009/1462",
+            "http://www.vupen.com/english/advisories/2009/1451",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-259989-1",
+            "http://www.kb.cert.org/vuls/id/649212",
+            "http://secunia.com/advisories/35302",
+            "http://secunia.com/advisories/35379",
+            "http://support.apple.com/kb/HT3613",
+            "http://www.vupen.com/english/advisories/2009/1522",
+            "http://lists.apple.com/archives/security-announce/2009/jun/msg00002.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-208.htm",
+            "http://secunia.com/advisories/35386",
+            "http://www.vupen.com/english/advisories/2009/1560",
+            "http://www.vupen.com/english/advisories/2009/1621",
+            "http://lists.apple.com/archives/security-announce/2009/Jun/msg00005.html",
+            "http://support.apple.com/kb/HT3639",
+            "http://www.vupen.com/english/advisories/2009/2172",
+            "http://support.apple.com/kb/HT3757",
+            "http://secunia.com/advisories/36096",
+            "http://lists.apple.com/archives/security-announce/2009/Aug/msg00001.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-218A.html",
+            "http://www.debian.org/security/2009/dsa-1830",
+            "http://lists.vmware.com/pipermail/security-announce/2009/000062.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0333.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0315.html",
+            "http://secunia.com/advisories/34143",
+            "http://www.redhat.com/support/errata/RHSA-2009-0325.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0340.html",
+            "http://secunia.com/advisories/34137",
+            "http://secunia.com/advisories/34140",
+            "http://secunia.com/advisories/34152",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-77-1020521.1-1",
+            "http://www.vupen.com/english/advisories/2009/0473",
+            "http://www.vupen.com/english/advisories/2009/0469",
+            "http://security.gentoo.org/glsa/glsa-201209-25.xml",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/48819",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6458",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10316",
+            "http://www.securityfocus.com/archive/1/505990/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/503912/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/501767/100/0/threaded"
           ],
-          "reported" => "2012-03-22",
+          "reported" => "2009-02-22",
           "severity" => undef
         }
       ],
@@ -117116,40 +115934,97 @@ sub db {
             ">=1.01,<=1.02"
           ],
           "cves" => [
-            "CVE-2011-3045"
+            "CVE-2009-0040"
           ],
-          "description" => "Integer signedness error in the png_inflate function in pngrutil.c in libpng before 1.4.10beta01, as used in Google Chrome before 17.0.963.83 and other products, allows remote attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file, a different vulnerability than CVE-2011-3026.\n",
+          "description" => "The PNG reference library (aka libpng) before 1.0.43, and 1.2.x before 1.2.35, as used in pngcrush and other applications, allows context-dependent attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file that triggers a free of an uninitialized pointer in (1) the png_read_png function, (2) pCAL chunk handling, or (3) setup of 16-bit gamma tables.\n",
           "distribution" => "Prima-codecs-win64",
           "fixed_versions" => [],
-          "id" => "CPANSA-Prima-codecs-win64-2011-3045-libpng",
+          "id" => "CPANSA-Prima-codecs-win64-2009-0040-libpng",
           "references" => [
-            "http://googlechromereleases.blogspot.com/2012/03/stable-channel-update_21.html",
-            "http://code.google.com/p/chromium/issues/detail?id=116162",
-            "http://src.chromium.org/viewvc/chrome?view=rev&revision=125311",
-            "http://libpng.git.sourceforge.net/git/gitweb.cgi?p=libpng/libpng;a=commit;h=a8c319a2b281af68f7ca0e2f9a28ca57b44ceb2b",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=799000",
-            "http://secunia.com/advisories/48485",
-            "http://secunia.com/advisories/48512",
-            "http://secunia.com/advisories/48554",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076731.html",
-            "http://secunia.com/advisories/48320",
-            "http://lists.opensuse.org/opensuse-updates/2012-03/msg00051.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076461.html",
-            "http://secunia.com/advisories/49660",
-            "http://security.gentoo.org/glsa/glsa-201206-15.xml",
-            "http://www.securitytracker.com/id?1026823",
-            "http://rhn.redhat.com/errata/RHSA-2012-0488.html",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A14763",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2012:033",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075987.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075981.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075619.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075424.html",
-            "http://www.debian.org/security/2012/dsa-2439",
-            "http://rhn.redhat.com/errata/RHSA-2012-0407.html",
-            "http://lists.opensuse.org/opensuse-security-announce/2012-04/msg00000.html"
+            "ftp://ftp.simplesystems.org/pub/png/src/libpng-1.2.34-ADVISORY.txt",
+            "http://downloads.sourceforge.net/libpng/libpng-1.2.34-ADVISORY.txt",
+            "http://secunia.com/advisories/33976",
+            "http://sourceforge.net/project/shownotes.php?group_id=1689&release_id=662441",
+            "http://sourceforge.net/mailarchive/message.php?msg_name=e56ccc8f0902181726i200f4bf0n20d919473ec409b7%40mail.gmail.com",
+            "http://secunia.com/advisories/33970",
+            "http://www.securityfocus.com/bid/33827",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00000.html",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:051",
+            "http://secunia.com/advisories/34145",
+            "http://support.avaya.com/japple/css/japple?temp.documentID=366362&temp.productID=154235&temp.releaseID=361845&temp.bucketID=126655&PAGE=Document",
+            "http://www.securityfocus.com/bid/33990",
+            "http://secunia.com/advisories/34272",
+            "http://secunia.com/advisories/34210",
+            "http://secunia.com/advisories/34265",
+            "http://wiki.rpath.com/Advisories:rPSA-2009-0046",
+            "http://security.gentoo.org/glsa/glsa-200903-28.xml",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:075",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00002.html",
+            "http://www.vupen.com/english/advisories/2009/0632",
+            "http://secunia.com/advisories/34320",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00272.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-069.htm",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00412.html",
+            "http://www.debian.org/security/2009/dsa-1750",
+            "http://secunia.com/advisories/34388",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00771.html",
+            "http://secunia.com/advisories/34324",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00769.html",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.405420",
+            "http://secunia.com/advisories/34462",
+            "http://secunia.com/advisories/34464",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.433952",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:083",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-04/msg00009.html",
+            "http://lists.apple.com/archives/security-announce/2009/May/msg00002.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-133A.html",
+            "http://secunia.com/advisories/35074",
+            "http://support.apple.com/kb/HT3549",
+            "http://www.vupen.com/english/advisories/2009/1297",
+            "http://www.vmware.com/security/advisories/VMSA-2009-0007.html",
+            "http://secunia.com/advisories/35258",
+            "http://www.vupen.com/english/advisories/2009/1462",
+            "http://www.vupen.com/english/advisories/2009/1451",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-259989-1",
+            "http://www.kb.cert.org/vuls/id/649212",
+            "http://secunia.com/advisories/35302",
+            "http://secunia.com/advisories/35379",
+            "http://support.apple.com/kb/HT3613",
+            "http://www.vupen.com/english/advisories/2009/1522",
+            "http://lists.apple.com/archives/security-announce/2009/jun/msg00002.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-208.htm",
+            "http://secunia.com/advisories/35386",
+            "http://www.vupen.com/english/advisories/2009/1560",
+            "http://www.vupen.com/english/advisories/2009/1621",
+            "http://lists.apple.com/archives/security-announce/2009/Jun/msg00005.html",
+            "http://support.apple.com/kb/HT3639",
+            "http://www.vupen.com/english/advisories/2009/2172",
+            "http://support.apple.com/kb/HT3757",
+            "http://secunia.com/advisories/36096",
+            "http://lists.apple.com/archives/security-announce/2009/Aug/msg00001.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-218A.html",
+            "http://www.debian.org/security/2009/dsa-1830",
+            "http://lists.vmware.com/pipermail/security-announce/2009/000062.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0333.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0315.html",
+            "http://secunia.com/advisories/34143",
+            "http://www.redhat.com/support/errata/RHSA-2009-0325.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0340.html",
+            "http://secunia.com/advisories/34137",
+            "http://secunia.com/advisories/34140",
+            "http://secunia.com/advisories/34152",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-77-1020521.1-1",
+            "http://www.vupen.com/english/advisories/2009/0473",
+            "http://www.vupen.com/english/advisories/2009/0469",
+            "http://security.gentoo.org/glsa/glsa-201209-25.xml",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/48819",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6458",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10316",
+            "http://www.securityfocus.com/archive/1/505990/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/503912/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/501767/100/0/threaded"
           ],
-          "reported" => "2012-03-22",
+          "reported" => "2009-02-22",
           "severity" => undef
         }
       ],
@@ -118852,20 +117727,19 @@ sub db {
             ">=0.01,<=0.14"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-Fast",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-Fast-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-Fast-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -118873,20 +117747,19 @@ sub db {
             ">=0.15,<=0.16"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-Fast",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-Fast-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-Fast-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -118894,20 +117767,19 @@ sub db {
             ">=0.17,<=0.26"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-Fast",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-Fast-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-Fast-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -119107,20 +117979,19 @@ sub db {
             "==0.9.2,>=0.9.2.1,<0.9.2.8"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-hiredis",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-hiredis-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-hiredis-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -119128,20 +117999,19 @@ sub db {
             "==0.10.1"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-hiredis",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-hiredis-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-hiredis-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -119149,20 +118019,19 @@ sub db {
             "==0.10.2"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-hiredis",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-hiredis-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-hiredis-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         },
         {
@@ -119170,20 +118039,19 @@ sub db {
             "==0.11.0"
           ],
           "cves" => [
-            "CVE-2021-32765"
+            "CVE-2020-7105"
           ],
-          "description" => "Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.\n",
+          "description" => "async.c and dict.c in libhiredis.a in hiredis through 0.14.0 allow a NULL pointer dereference because malloc return values are unchecked.\n",
           "distribution" => "Redis-hiredis",
           "fixed_versions" => [],
-          "id" => "CPANSA-Redis-hiredis-2021-32765-hiredis",
+          "id" => "CPANSA-Redis-hiredis-2020-7105-hiredis",
           "references" => [
-            "https://wiki.sei.cmu.edu/confluence/display/c/MEM07-C.+Ensure+that+the+arguments+to+calloc%28%29%2C+when+multiplied%2C+do+not+wrap",
-            "https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2",
-            "https://github.com/redis/hiredis/commit/76a7b10005c70babee357a7d0f2becf28ec7ed1e",
-            "https://lists.debian.org/debian-lts-announce/2021/10/msg00007.html",
-            "https://security.netapp.com/advisory/ntap-20211104-0003/"
+            "https://github.com/redis/hiredis/issues/747",
+            "https://lists.debian.org/debian-lts-announce/2020/01/msg00028.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/76ZDGWBV3YEEQ2YC65ZJEQLKQFVFBZHX/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZKOTCIYFEWJJILUGL4JQ3CJAM3TWYZ2A/"
           ],
-          "reported" => "2021-10-04",
+          "reported" => "2020-01-16",
           "severity" => "high"
         }
       ],
@@ -122689,19 +121557,23 @@ sub db {
             ">=4.001_001,<4.009_002"
           ],
           "cves" => [
-            "CVE-2021-24031"
+            "CVE-2019-11922"
           ],
-          "description" => "In the Zstandard command-line utility prior to v1.4.1, output files were created with default permissions. Correct file permissions (matching the input) would only be set at completion time. Output files could therefore be readable or writable to unintended parties.\n",
+          "description" => "A race condition in the one-pass compression functions of Zstandard prior to version 1.3.8 could allow an attacker to write bytes out of bounds if an output buffer smaller than the recommended size was used.\n",
           "distribution" => "Sereal-Decoder",
           "fixed_versions" => [],
-          "id" => "CPANSA-Sereal-Decoder-2021-24031-zstd",
+          "id" => "CPANSA-Sereal-Decoder-2019-11922-zstd",
           "references" => [
-            "https://www.facebook.com/security/advisories/cve-2021-24031",
-            "https://github.com/facebook/zstd/issues/1630",
-            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=981404"
+            "https://www.facebook.com/security/advisories/cve-2019-11922",
+            "https://github.com/facebook/zstd/pull/1404/commits/3e5cdf1b6a85843e991d7d10f6a2567c15580da0",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00008.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00062.html",
+            "https://usn.ubuntu.com/4108-1/",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00078.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html"
           ],
-          "reported" => "2021-03-04",
-          "severity" => "medium"
+          "reported" => "2019-07-25",
+          "severity" => undef
         },
         {
           "affected_versions" => [
@@ -123551,19 +122423,23 @@ sub db {
             ">=4.001_001,<4.009_002"
           ],
           "cves" => [
-            "CVE-2021-24031"
+            "CVE-2019-11922"
           ],
-          "description" => "In the Zstandard command-line utility prior to v1.4.1, output files were created with default permissions. Correct file permissions (matching the input) would only be set at completion time. Output files could therefore be readable or writable to unintended parties.\n",
+          "description" => "A race condition in the one-pass compression functions of Zstandard prior to version 1.3.8 could allow an attacker to write bytes out of bounds if an output buffer smaller than the recommended size was used.\n",
           "distribution" => "Sereal-Encoder",
           "fixed_versions" => [],
-          "id" => "CPANSA-Sereal-Encoder-2021-24031-zstd",
+          "id" => "CPANSA-Sereal-Encoder-2019-11922-zstd",
           "references" => [
-            "https://www.facebook.com/security/advisories/cve-2021-24031",
-            "https://github.com/facebook/zstd/issues/1630",
-            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=981404"
+            "https://www.facebook.com/security/advisories/cve-2019-11922",
+            "https://github.com/facebook/zstd/pull/1404/commits/3e5cdf1b6a85843e991d7d10f6a2567c15580da0",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00008.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00062.html",
+            "https://usn.ubuntu.com/4108-1/",
+            "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00078.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html"
           ],
-          "reported" => "2021-03-04",
-          "severity" => "medium"
+          "reported" => "2019-07-25",
+          "severity" => undef
         },
         {
           "affected_versions" => [
@@ -125949,7 +124825,7 @@ sub db {
         {
           "date" => "1994-10-17T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.000",
+          "perl_release" => 5,
           "version" => undef
         },
         {
@@ -126087,7 +124963,7 @@ sub db {
         {
           "date" => "2011-02-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.013010",
+          "perl_release" => "5.01301",
           "version" => "1.94"
         },
         {
@@ -128996,7 +127872,7 @@ sub db {
         {
           "date" => "2011-06-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.015",
+          "perl_release" => "5.015000",
           "version" => "2.28"
         },
         {
@@ -129050,7 +127926,7 @@ sub db {
         {
           "date" => "2013-05-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.019",
+          "perl_release" => "5.019000",
           "version" => "2.42"
         },
         {
@@ -129242,7 +128118,7 @@ sub db {
         {
           "date" => "2020-06-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.032000",
+          "perl_release" => "5.032",
           "version" => "3.21"
         },
         {
@@ -129290,13 +128166,13 @@ sub db {
         {
           "date" => "2023-03-20T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.037010",
+          "perl_release" => "5.03701",
           "version" => "3.31"
         },
         {
           "date" => "2023-07-02T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.038",
+          "perl_release" => "5.038000",
           "version" => "3.32"
         },
         {
@@ -129985,7 +128861,7 @@ sub db {
         {
           "date" => "1994-10-17T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.000",
+          "perl_release" => 5,
           "version" => undef
         },
         {
@@ -130135,35 +129011,124 @@ sub db {
             ">=0.89,<=1.27"
           ],
           "cves" => [
-            "CVE-2007-5137"
+            "CVE-2007-4772"
           ],
-          "description" => "Buffer overflow in the ReadImage function in generic/tkImgGIF.c in Tcl (Tcl/Tk) 8.4.13 through 8.4.15 allows remote attackers to execute arbitrary code via multi-frame interlaced GIF files in which later frames are smaller than the first. NOTE: this issue is due to an incorrect patch for CVE-2007-5378.\n",
+          "description" => "The regular expression parser in TCL before 8.4.17, as used in PostgreSQL 8.2 before 8.2.6, 8.1 before 8.1.11, 8.0 before 8.0.15, and 7.4 before 7.4.19, allows context-dependent attackers to cause a denial of service (infinite loop) via a crafted regular expression.\n",
           "distribution" => "Tcl",
           "fixed_versions" => [],
-          "id" => "CPANSA-Tcl-2007-5137-tcl",
+          "id" => "CPANSA-Tcl-2007-4772-tcl",
           "references" => [
-            "http://sourceforge.net/project/shownotes.php?release_id=541207",
-            "http://secunia.com/advisories/26942",
-            "http://bugs.gentoo.org/show_bug.cgi?id=192539",
-            "https://www.redhat.com/archives/fedora-package-announce/2007-October/msg00261.html",
-            "http://security.gentoo.org/glsa/glsa-200710-07.xml",
-            "http://www.mandriva.com/security/advisories?name=MDKSA-2007:200",
-            "http://www.novell.com/linux/security/advisories/2007_20_sr.html",
-            "http://www.ubuntu.com/usn/usn-529-1",
-            "http://www.attrition.org/pipermail/vim/2007-October/001826.html",
-            "http://www.securityfocus.com/bid/25826",
-            "http://secunia.com/advisories/27086",
-            "http://secunia.com/advisories/27207",
-            "http://secunia.com/advisories/27182",
-            "http://secunia.com/advisories/27295",
-            "http://secunia.com/advisories/27229",
-            "http://www.redhat.com/support/errata/RHSA-2008-0136.html",
-            "http://secunia.com/advisories/29069",
-            "http://www.debian.org/security/2009/dsa-1743",
-            "http://secunia.com/advisories/34297",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A9540"
+            "http://sourceforge.net/tracker/index.php?func=detail&aid=1810264&group_id=10894&atid=110894",
+            "http://www.postgresql.org/about/news.905",
+            "http://www.securityfocus.com/bid/27163",
+            "http://securitytracker.com/id?1019157",
+            "http://secunia.com/advisories/28359",
+            "http://sourceforge.net/project/shownotes.php?release_id=565440&group_id=10894",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:004",
+            "https://issues.rpath.com/browse/RPL-1768",
+            "http://www.debian.org/security/2008/dsa-1460",
+            "http://www.debian.org/security/2008/dsa-1463",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00397.html",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00469.html",
+            "http://www.redhat.com/support/errata/RHSA-2008-0038.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-26-103197-1",
+            "http://secunia.com/advisories/28376",
+            "http://secunia.com/advisories/28438",
+            "http://secunia.com/advisories/28437",
+            "http://secunia.com/advisories/28454",
+            "http://secunia.com/advisories/28464",
+            "http://secunia.com/advisories/28477",
+            "http://secunia.com/advisories/28479",
+            "http://secunia.com/advisories/28455",
+            "http://security.gentoo.org/glsa/glsa-200801-15.xml",
+            "http://secunia.com/advisories/28679",
+            "http://lists.opensuse.org/opensuse-security-announce/2008-02/msg00000.html",
+            "http://secunia.com/advisories/28698",
+            "http://www.redhat.com/support/errata/RHSA-2008-0040.html",
+            "http://www.redhat.com/support/errata/RHSA-2008-0134.html",
+            "http://secunia.com/advisories/29070",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:059",
+            "http://secunia.com/advisories/29248",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-200559-1",
+            "http://secunia.com/advisories/29638",
+            "http://www.vmware.com/security/advisories/VMSA-2008-0009.html",
+            "http://secunia.com/advisories/30535",
+            "http://www.vupen.com/english/advisories/2008/1071/references",
+            "http://www.vupen.com/english/advisories/2008/0109",
+            "http://www.vupen.com/english/advisories/2008/1744",
+            "http://www.vupen.com/english/advisories/2008/0061",
+            "http://rhn.redhat.com/errata/RHSA-2013-0122.html",
+            "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?objectID=c01420154",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00056.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-03/msg00016.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00052.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00049.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00054.html",
+            "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10705",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/39497",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11569",
+            "https://usn.ubuntu.com/568-1/",
+            "http://www.securityfocus.com/archive/1/493080/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/486407/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/485864/100/0/threaded"
           ],
-          "reported" => "2007-09-28",
+          "reported" => "2008-01-09",
+          "severity" => undef
+        },
+        {
+          "affected_versions" => [
+            ">=0.89,<=1.27"
+          ],
+          "cves" => [
+            "CVE-2007-6067"
+          ],
+          "description" => "Algorithmic complexity vulnerability in the regular expression parser in TCL before 8.4.17, as used in PostgreSQL 8.2 before 8.2.6, 8.1 before 8.1.11, 8.0 before 8.0.15, and 7.4 before 7.4.19, allows remote authenticated users to cause a denial of service (memory consumption) via a crafted \"complex\" regular expression with doubly-nested states.\n",
+          "distribution" => "Tcl",
+          "fixed_versions" => [],
+          "id" => "CPANSA-Tcl-2007-6067-tcl",
+          "references" => [
+            "http://sourceforge.net/tracker/index.php?func=detail&aid=1810264&group_id=10894&atid=110894",
+            "http://www.postgresql.org/about/news.905",
+            "http://www.securityfocus.com/bid/27163",
+            "http://securitytracker.com/id?1019157",
+            "http://secunia.com/advisories/28359",
+            "http://sourceforge.net/project/shownotes.php?release_id=565440&group_id=10894",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:004",
+            "https://issues.rpath.com/browse/RPL-1768",
+            "http://www.debian.org/security/2008/dsa-1460",
+            "http://www.debian.org/security/2008/dsa-1463",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00397.html",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00469.html",
+            "http://www.redhat.com/support/errata/RHSA-2008-0038.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-26-103197-1",
+            "http://secunia.com/advisories/28376",
+            "http://secunia.com/advisories/28438",
+            "http://secunia.com/advisories/28437",
+            "http://secunia.com/advisories/28454",
+            "http://secunia.com/advisories/28464",
+            "http://secunia.com/advisories/28477",
+            "http://secunia.com/advisories/28479",
+            "http://secunia.com/advisories/28455",
+            "http://security.gentoo.org/glsa/glsa-200801-15.xml",
+            "http://secunia.com/advisories/28679",
+            "http://lists.opensuse.org/opensuse-security-announce/2008-02/msg00000.html",
+            "http://secunia.com/advisories/28698",
+            "http://www.redhat.com/support/errata/RHSA-2008-0040.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-200559-1",
+            "http://secunia.com/advisories/29638",
+            "http://www.vupen.com/english/advisories/2008/1071/references",
+            "http://www.vupen.com/english/advisories/2008/0109",
+            "http://www.vupen.com/english/advisories/2008/0061",
+            "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?objectID=c01420154",
+            "http://rhn.redhat.com/errata/RHSA-2013-0122.html",
+            "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10705",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/39498",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10235",
+            "https://usn.ubuntu.com/568-1/",
+            "http://www.securityfocus.com/archive/1/486407/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/485864/100/0/threaded"
+          ],
+          "reported" => "2008-01-09",
           "severity" => undef
         }
       ],
@@ -132127,40 +131092,97 @@ sub db {
             ">804.024,<=804.027"
           ],
           "cves" => [
-            "CVE-2011-3045"
+            "CVE-2009-0040"
           ],
-          "description" => "Integer signedness error in the png_inflate function in pngrutil.c in libpng before 1.4.10beta01, as used in Google Chrome before 17.0.963.83 and other products, allows remote attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file, a different vulnerability than CVE-2011-3026.\n",
+          "description" => "The PNG reference library (aka libpng) before 1.0.43, and 1.2.x before 1.2.35, as used in pngcrush and other applications, allows context-dependent attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file that triggers a free of an uninitialized pointer in (1) the png_read_png function, (2) pCAL chunk handling, or (3) setup of 16-bit gamma tables.\n",
           "distribution" => "Tk",
           "fixed_versions" => [],
-          "id" => "CPANSA-Tk-2011-3045-libpng",
+          "id" => "CPANSA-Tk-2009-0040-libpng",
           "references" => [
-            "http://googlechromereleases.blogspot.com/2012/03/stable-channel-update_21.html",
-            "http://code.google.com/p/chromium/issues/detail?id=116162",
-            "http://src.chromium.org/viewvc/chrome?view=rev&revision=125311",
-            "http://libpng.git.sourceforge.net/git/gitweb.cgi?p=libpng/libpng;a=commit;h=a8c319a2b281af68f7ca0e2f9a28ca57b44ceb2b",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=799000",
-            "http://secunia.com/advisories/48485",
-            "http://secunia.com/advisories/48512",
-            "http://secunia.com/advisories/48554",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076731.html",
-            "http://secunia.com/advisories/48320",
-            "http://lists.opensuse.org/opensuse-updates/2012-03/msg00051.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076461.html",
-            "http://secunia.com/advisories/49660",
-            "http://security.gentoo.org/glsa/glsa-201206-15.xml",
-            "http://www.securitytracker.com/id?1026823",
-            "http://rhn.redhat.com/errata/RHSA-2012-0488.html",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A14763",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2012:033",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075987.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075981.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075619.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075424.html",
-            "http://www.debian.org/security/2012/dsa-2439",
-            "http://rhn.redhat.com/errata/RHSA-2012-0407.html",
-            "http://lists.opensuse.org/opensuse-security-announce/2012-04/msg00000.html"
+            "ftp://ftp.simplesystems.org/pub/png/src/libpng-1.2.34-ADVISORY.txt",
+            "http://downloads.sourceforge.net/libpng/libpng-1.2.34-ADVISORY.txt",
+            "http://secunia.com/advisories/33976",
+            "http://sourceforge.net/project/shownotes.php?group_id=1689&release_id=662441",
+            "http://sourceforge.net/mailarchive/message.php?msg_name=e56ccc8f0902181726i200f4bf0n20d919473ec409b7%40mail.gmail.com",
+            "http://secunia.com/advisories/33970",
+            "http://www.securityfocus.com/bid/33827",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00000.html",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:051",
+            "http://secunia.com/advisories/34145",
+            "http://support.avaya.com/japple/css/japple?temp.documentID=366362&temp.productID=154235&temp.releaseID=361845&temp.bucketID=126655&PAGE=Document",
+            "http://www.securityfocus.com/bid/33990",
+            "http://secunia.com/advisories/34272",
+            "http://secunia.com/advisories/34210",
+            "http://secunia.com/advisories/34265",
+            "http://wiki.rpath.com/Advisories:rPSA-2009-0046",
+            "http://security.gentoo.org/glsa/glsa-200903-28.xml",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:075",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00002.html",
+            "http://www.vupen.com/english/advisories/2009/0632",
+            "http://secunia.com/advisories/34320",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00272.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-069.htm",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00412.html",
+            "http://www.debian.org/security/2009/dsa-1750",
+            "http://secunia.com/advisories/34388",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00771.html",
+            "http://secunia.com/advisories/34324",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00769.html",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.405420",
+            "http://secunia.com/advisories/34462",
+            "http://secunia.com/advisories/34464",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.433952",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:083",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-04/msg00009.html",
+            "http://lists.apple.com/archives/security-announce/2009/May/msg00002.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-133A.html",
+            "http://secunia.com/advisories/35074",
+            "http://support.apple.com/kb/HT3549",
+            "http://www.vupen.com/english/advisories/2009/1297",
+            "http://www.vmware.com/security/advisories/VMSA-2009-0007.html",
+            "http://secunia.com/advisories/35258",
+            "http://www.vupen.com/english/advisories/2009/1462",
+            "http://www.vupen.com/english/advisories/2009/1451",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-259989-1",
+            "http://www.kb.cert.org/vuls/id/649212",
+            "http://secunia.com/advisories/35302",
+            "http://secunia.com/advisories/35379",
+            "http://support.apple.com/kb/HT3613",
+            "http://www.vupen.com/english/advisories/2009/1522",
+            "http://lists.apple.com/archives/security-announce/2009/jun/msg00002.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-208.htm",
+            "http://secunia.com/advisories/35386",
+            "http://www.vupen.com/english/advisories/2009/1560",
+            "http://www.vupen.com/english/advisories/2009/1621",
+            "http://lists.apple.com/archives/security-announce/2009/Jun/msg00005.html",
+            "http://support.apple.com/kb/HT3639",
+            "http://www.vupen.com/english/advisories/2009/2172",
+            "http://support.apple.com/kb/HT3757",
+            "http://secunia.com/advisories/36096",
+            "http://lists.apple.com/archives/security-announce/2009/Aug/msg00001.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-218A.html",
+            "http://www.debian.org/security/2009/dsa-1830",
+            "http://lists.vmware.com/pipermail/security-announce/2009/000062.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0333.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0315.html",
+            "http://secunia.com/advisories/34143",
+            "http://www.redhat.com/support/errata/RHSA-2009-0325.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0340.html",
+            "http://secunia.com/advisories/34137",
+            "http://secunia.com/advisories/34140",
+            "http://secunia.com/advisories/34152",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-77-1020521.1-1",
+            "http://www.vupen.com/english/advisories/2009/0473",
+            "http://www.vupen.com/english/advisories/2009/0469",
+            "http://security.gentoo.org/glsa/glsa-201209-25.xml",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/48819",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6458",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10316",
+            "http://www.securityfocus.com/archive/1/505990/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/503912/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/501767/100/0/threaded"
           ],
-          "reported" => "2012-03-22",
+          "reported" => "2009-02-22",
           "severity" => undef
         },
         {
@@ -132168,40 +131190,97 @@ sub db {
             ">804.027_500,<=804.036"
           ],
           "cves" => [
-            "CVE-2011-3045"
+            "CVE-2009-0040"
           ],
-          "description" => "Integer signedness error in the png_inflate function in pngrutil.c in libpng before 1.4.10beta01, as used in Google Chrome before 17.0.963.83 and other products, allows remote attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file, a different vulnerability than CVE-2011-3026.\n",
+          "description" => "The PNG reference library (aka libpng) before 1.0.43, and 1.2.x before 1.2.35, as used in pngcrush and other applications, allows context-dependent attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted PNG file that triggers a free of an uninitialized pointer in (1) the png_read_png function, (2) pCAL chunk handling, or (3) setup of 16-bit gamma tables.\n",
           "distribution" => "Tk",
           "fixed_versions" => [],
-          "id" => "CPANSA-Tk-2011-3045-libpng",
+          "id" => "CPANSA-Tk-2009-0040-libpng",
           "references" => [
-            "http://googlechromereleases.blogspot.com/2012/03/stable-channel-update_21.html",
-            "http://code.google.com/p/chromium/issues/detail?id=116162",
-            "http://src.chromium.org/viewvc/chrome?view=rev&revision=125311",
-            "http://libpng.git.sourceforge.net/git/gitweb.cgi?p=libpng/libpng;a=commit;h=a8c319a2b281af68f7ca0e2f9a28ca57b44ceb2b",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=799000",
-            "http://secunia.com/advisories/48485",
-            "http://secunia.com/advisories/48512",
-            "http://secunia.com/advisories/48554",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076731.html",
-            "http://secunia.com/advisories/48320",
-            "http://lists.opensuse.org/opensuse-updates/2012-03/msg00051.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/076461.html",
-            "http://secunia.com/advisories/49660",
-            "http://security.gentoo.org/glsa/glsa-201206-15.xml",
-            "http://www.securitytracker.com/id?1026823",
-            "http://rhn.redhat.com/errata/RHSA-2012-0488.html",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A14763",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2012:033",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075987.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075981.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075619.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2012-March/075424.html",
-            "http://www.debian.org/security/2012/dsa-2439",
-            "http://rhn.redhat.com/errata/RHSA-2012-0407.html",
-            "http://lists.opensuse.org/opensuse-security-announce/2012-04/msg00000.html"
+            "ftp://ftp.simplesystems.org/pub/png/src/libpng-1.2.34-ADVISORY.txt",
+            "http://downloads.sourceforge.net/libpng/libpng-1.2.34-ADVISORY.txt",
+            "http://secunia.com/advisories/33976",
+            "http://sourceforge.net/project/shownotes.php?group_id=1689&release_id=662441",
+            "http://sourceforge.net/mailarchive/message.php?msg_name=e56ccc8f0902181726i200f4bf0n20d919473ec409b7%40mail.gmail.com",
+            "http://secunia.com/advisories/33970",
+            "http://www.securityfocus.com/bid/33827",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00000.html",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:051",
+            "http://secunia.com/advisories/34145",
+            "http://support.avaya.com/japple/css/japple?temp.documentID=366362&temp.productID=154235&temp.releaseID=361845&temp.bucketID=126655&PAGE=Document",
+            "http://www.securityfocus.com/bid/33990",
+            "http://secunia.com/advisories/34272",
+            "http://secunia.com/advisories/34210",
+            "http://secunia.com/advisories/34265",
+            "http://wiki.rpath.com/Advisories:rPSA-2009-0046",
+            "http://security.gentoo.org/glsa/glsa-200903-28.xml",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:075",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-03/msg00002.html",
+            "http://www.vupen.com/english/advisories/2009/0632",
+            "http://secunia.com/advisories/34320",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00272.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-069.htm",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00412.html",
+            "http://www.debian.org/security/2009/dsa-1750",
+            "http://secunia.com/advisories/34388",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00771.html",
+            "http://secunia.com/advisories/34324",
+            "https://www.redhat.com/archives/fedora-package-announce/2009-March/msg00769.html",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.405420",
+            "http://secunia.com/advisories/34462",
+            "http://secunia.com/advisories/34464",
+            "http://slackware.com/security/viewer.php?l=slackware-security&y=2009&m=slackware-security.433952",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2009:083",
+            "http://lists.opensuse.org/opensuse-security-announce/2009-04/msg00009.html",
+            "http://lists.apple.com/archives/security-announce/2009/May/msg00002.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-133A.html",
+            "http://secunia.com/advisories/35074",
+            "http://support.apple.com/kb/HT3549",
+            "http://www.vupen.com/english/advisories/2009/1297",
+            "http://www.vmware.com/security/advisories/VMSA-2009-0007.html",
+            "http://secunia.com/advisories/35258",
+            "http://www.vupen.com/english/advisories/2009/1462",
+            "http://www.vupen.com/english/advisories/2009/1451",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-259989-1",
+            "http://www.kb.cert.org/vuls/id/649212",
+            "http://secunia.com/advisories/35302",
+            "http://secunia.com/advisories/35379",
+            "http://support.apple.com/kb/HT3613",
+            "http://www.vupen.com/english/advisories/2009/1522",
+            "http://lists.apple.com/archives/security-announce/2009/jun/msg00002.html",
+            "http://support.avaya.com/elmodocs2/security/ASA-2009-208.htm",
+            "http://secunia.com/advisories/35386",
+            "http://www.vupen.com/english/advisories/2009/1560",
+            "http://www.vupen.com/english/advisories/2009/1621",
+            "http://lists.apple.com/archives/security-announce/2009/Jun/msg00005.html",
+            "http://support.apple.com/kb/HT3639",
+            "http://www.vupen.com/english/advisories/2009/2172",
+            "http://support.apple.com/kb/HT3757",
+            "http://secunia.com/advisories/36096",
+            "http://lists.apple.com/archives/security-announce/2009/Aug/msg00001.html",
+            "http://www.us-cert.gov/cas/techalerts/TA09-218A.html",
+            "http://www.debian.org/security/2009/dsa-1830",
+            "http://lists.vmware.com/pipermail/security-announce/2009/000062.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0333.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0315.html",
+            "http://secunia.com/advisories/34143",
+            "http://www.redhat.com/support/errata/RHSA-2009-0325.html",
+            "http://www.redhat.com/support/errata/RHSA-2009-0340.html",
+            "http://secunia.com/advisories/34137",
+            "http://secunia.com/advisories/34140",
+            "http://secunia.com/advisories/34152",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-77-1020521.1-1",
+            "http://www.vupen.com/english/advisories/2009/0473",
+            "http://www.vupen.com/english/advisories/2009/0469",
+            "http://security.gentoo.org/glsa/glsa-201209-25.xml",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/48819",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6458",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10316",
+            "http://www.securityfocus.com/archive/1/505990/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/503912/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/501767/100/0/threaded"
           ],
-          "reported" => "2012-03-22",
+          "reported" => "2009-02-22",
           "severity" => undef
         },
         {
@@ -132209,59 +131288,124 @@ sub db {
             ">0"
           ],
           "cves" => [
-            "CVE-2008-0553"
+            "CVE-2007-4772"
           ],
-          "description" => "Stack-based buffer overflow in the ReadImage function in tkImgGIF.c in Tk (Tcl/Tk) before 8.5.1 allows remote attackers to execute arbitrary code via a crafted GIF image, a similar issue to CVE-2006-4484.\n",
+          "description" => "The regular expression parser in TCL before 8.4.17, as used in PostgreSQL 8.2 before 8.2.6, 8.1 before 8.1.11, 8.0 before 8.0.15, and 7.4 before 7.4.19, allows context-dependent attackers to cause a denial of service (infinite loop) via a crafted regular expression.\n",
           "distribution" => "Tk",
           "fixed_versions" => [],
-          "id" => "CPANSA-Tk-2008-0553-tcl",
+          "id" => "CPANSA-Tk-2007-4772-tcl",
           "references" => [
-            "http://sourceforge.net/project/shownotes.php?release_id=573933&group_id=10894",
-            "http://www.securityfocus.com/bid/27655",
-            "http://securitytracker.com/id?1019309",
-            "http://secunia.com/advisories/28784",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=431518",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-February/msg00193.html",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-February/msg00132.html",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-February/msg00115.html",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-February/msg00205.html",
-            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:041",
-            "http://secunia.com/advisories/28807",
-            "http://secunia.com/advisories/28848",
-            "http://www.debian.org/security/2008/dsa-1490",
-            "http://www.debian.org/security/2008/dsa-1491",
-            "http://secunia.com/advisories/28857",
-            "http://secunia.com/advisories/28867",
-            "http://wiki.rpath.com/Advisories:rPSA-2008-0054",
-            "https://issues.rpath.com/browse/RPL-2215",
-            "http://secunia.com/advisories/28954",
-            "http://www.redhat.com/support/errata/RHSA-2008-0135.html",
+            "http://sourceforge.net/tracker/index.php?func=detail&aid=1810264&group_id=10894&atid=110894",
+            "http://www.postgresql.org/about/news.905",
+            "http://www.securityfocus.com/bid/27163",
+            "http://securitytracker.com/id?1019157",
+            "http://secunia.com/advisories/28359",
+            "http://sourceforge.net/project/shownotes.php?release_id=565440&group_id=10894",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:004",
+            "https://issues.rpath.com/browse/RPL-1768",
+            "http://www.debian.org/security/2008/dsa-1460",
+            "http://www.debian.org/security/2008/dsa-1463",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00397.html",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00469.html",
+            "http://www.redhat.com/support/errata/RHSA-2008-0038.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-26-103197-1",
+            "http://secunia.com/advisories/28376",
+            "http://secunia.com/advisories/28438",
+            "http://secunia.com/advisories/28437",
+            "http://secunia.com/advisories/28454",
+            "http://secunia.com/advisories/28464",
+            "http://secunia.com/advisories/28477",
+            "http://secunia.com/advisories/28479",
+            "http://secunia.com/advisories/28455",
+            "http://security.gentoo.org/glsa/glsa-200801-15.xml",
+            "http://secunia.com/advisories/28679",
+            "http://lists.opensuse.org/opensuse-security-announce/2008-02/msg00000.html",
+            "http://secunia.com/advisories/28698",
+            "http://www.redhat.com/support/errata/RHSA-2008-0040.html",
             "http://www.redhat.com/support/errata/RHSA-2008-0134.html",
-            "http://www.redhat.com/support/errata/RHSA-2008-0136.html",
-            "http://secunia.com/advisories/29069",
             "http://secunia.com/advisories/29070",
-            "http://lists.opensuse.org/opensuse-security-announce/2008-04/msg00005.html",
-            "http://secunia.com/advisories/29622",
-            "http://sunsolve.sun.com/search/document.do?assetkey=1-26-237465-1",
-            "http://secunia.com/advisories/30129",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:059",
+            "http://secunia.com/advisories/29248",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-200559-1",
+            "http://secunia.com/advisories/29638",
             "http://www.vmware.com/security/advisories/VMSA-2008-0009.html",
             "http://secunia.com/advisories/30535",
-            "http://secunia.com/advisories/30717",
-            "http://secunia.com/advisories/30783",
-            "http://www.novell.com/linux/security/advisories/2008_13_sr.html",
-            "http://www.debian.org/security/2008/dsa-1598",
-            "https://www.redhat.com/archives/fedora-package-announce/2008-May/msg00116.html",
-            "http://secunia.com/advisories/30188",
-            "http://www.vupen.com/english/advisories/2008/0430",
+            "http://www.vupen.com/english/advisories/2008/1071/references",
+            "http://www.vupen.com/english/advisories/2008/0109",
             "http://www.vupen.com/english/advisories/2008/1744",
-            "http://www.vupen.com/english/advisories/2008/1456/references",
-            "http://ubuntu.com/usn/usn-664-1",
-            "http://secunia.com/advisories/32608",
-            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10098",
+            "http://www.vupen.com/english/advisories/2008/0061",
+            "http://rhn.redhat.com/errata/RHSA-2013-0122.html",
+            "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?objectID=c01420154",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00056.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-03/msg00016.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00052.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00049.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2016-02/msg00054.html",
+            "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10705",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/39497",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11569",
+            "https://usn.ubuntu.com/568-1/",
             "http://www.securityfocus.com/archive/1/493080/100/0/threaded",
-            "http://www.securityfocus.com/archive/1/488069/100/0/threaded"
+            "http://www.securityfocus.com/archive/1/486407/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/485864/100/0/threaded"
           ],
-          "reported" => "2008-02-07",
+          "reported" => "2008-01-09",
+          "severity" => undef
+        },
+        {
+          "affected_versions" => [
+            ">0"
+          ],
+          "cves" => [
+            "CVE-2007-6067"
+          ],
+          "description" => "Algorithmic complexity vulnerability in the regular expression parser in TCL before 8.4.17, as used in PostgreSQL 8.2 before 8.2.6, 8.1 before 8.1.11, 8.0 before 8.0.15, and 7.4 before 7.4.19, allows remote authenticated users to cause a denial of service (memory consumption) via a crafted \"complex\" regular expression with doubly-nested states.\n",
+          "distribution" => "Tk",
+          "fixed_versions" => [],
+          "id" => "CPANSA-Tk-2007-6067-tcl",
+          "references" => [
+            "http://sourceforge.net/tracker/index.php?func=detail&aid=1810264&group_id=10894&atid=110894",
+            "http://www.postgresql.org/about/news.905",
+            "http://www.securityfocus.com/bid/27163",
+            "http://securitytracker.com/id?1019157",
+            "http://secunia.com/advisories/28359",
+            "http://sourceforge.net/project/shownotes.php?release_id=565440&group_id=10894",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2008:004",
+            "https://issues.rpath.com/browse/RPL-1768",
+            "http://www.debian.org/security/2008/dsa-1460",
+            "http://www.debian.org/security/2008/dsa-1463",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00397.html",
+            "https://www.redhat.com/archives/fedora-package-announce/2008-January/msg00469.html",
+            "http://www.redhat.com/support/errata/RHSA-2008-0038.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-26-103197-1",
+            "http://secunia.com/advisories/28376",
+            "http://secunia.com/advisories/28438",
+            "http://secunia.com/advisories/28437",
+            "http://secunia.com/advisories/28454",
+            "http://secunia.com/advisories/28464",
+            "http://secunia.com/advisories/28477",
+            "http://secunia.com/advisories/28479",
+            "http://secunia.com/advisories/28455",
+            "http://security.gentoo.org/glsa/glsa-200801-15.xml",
+            "http://secunia.com/advisories/28679",
+            "http://lists.opensuse.org/opensuse-security-announce/2008-02/msg00000.html",
+            "http://secunia.com/advisories/28698",
+            "http://www.redhat.com/support/errata/RHSA-2008-0040.html",
+            "http://sunsolve.sun.com/search/document.do?assetkey=1-66-200559-1",
+            "http://secunia.com/advisories/29638",
+            "http://www.vupen.com/english/advisories/2008/1071/references",
+            "http://www.vupen.com/english/advisories/2008/0109",
+            "http://www.vupen.com/english/advisories/2008/0061",
+            "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?objectID=c01420154",
+            "http://rhn.redhat.com/errata/RHSA-2013-0122.html",
+            "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10705",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/39498",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A10235",
+            "https://usn.ubuntu.com/568-1/",
+            "http://www.securityfocus.com/archive/1/486407/100/0/threaded",
+            "http://www.securityfocus.com/archive/1/485864/100/0/threaded"
+          ],
+          "reported" => "2008-01-09",
           "severity" => undef
         }
       ],
@@ -138112,72 +137256,112 @@ sub db {
             ">=0.7.0,<=0.7.1"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Win32-Printer",
           "fixed_versions" => [],
-          "id" => "CPANSA-Win32-Printer-2025-65803-freeimage",
+          "id" => "CPANSA-Win32-Printer-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             ">=0.8.0,<=0.8.3"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Win32-Printer",
           "fixed_versions" => [],
-          "id" => "CPANSA-Win32-Printer-2025-65803-freeimage",
+          "id" => "CPANSA-Win32-Printer-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             "==0.8.4"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Win32-Printer",
           "fixed_versions" => [],
-          "id" => "CPANSA-Win32-Printer-2025-65803-freeimage",
+          "id" => "CPANSA-Win32-Printer-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         },
         {
           "affected_versions" => [
             ">=0.9.0,<=0.9.1"
           ],
           "cves" => [
-            "CVE-2025-65803"
+            "CVE-2015-0852"
           ],
-          "description" => "An integer overflow in the psdParser::ReadImageData function of FreeImage v3.18.0 and before allows attackers to cause a Denial of Service (DoS) via supplying a crafted PSD file.\n",
+          "description" => "Multiple integer underflows in PluginPCX.cpp in FreeImage 3.17.0 and earlier allow remote attackers to cause a denial of service (heap memory corruption) via vectors related to the height and width of a window.\n",
           "distribution" => "Win32-Printer",
           "fixed_versions" => [],
-          "id" => "CPANSA-Win32-Printer-2025-65803-freeimage",
+          "id" => "CPANSA-Win32-Printer-2015-0852-freeimage",
           "references" => [
-            "https://freeimage.sourceforge.io/download.html",
-            "https://gist.github.com/1mxml/cabd6d972557d9d992fe5f4f6ca1dd87"
+            "https://github.com/kmx/alien-freeimage/issues/5",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-September/167766.html",
+            "http://www.openwall.com/lists/oss-security/2015/08/28/1",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=797165",
+            "http://www.debian.org/security/2015/dsa-3392",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172491.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172583.html",
+            "http://www.securitytracker.com/id/1034077",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168000.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2015-October/168023.html",
+            "https://security.gentoo.org/glsa/201701-68",
+            "https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html"
           ],
-          "reported" => "2025-12-10",
-          "severity" => "medium"
+          "reported" => "2015-09-29",
+          "severity" => undef
         },
         {
           "affected_versions" => [
@@ -140070,6 +139254,10 @@ sub db {
         {
           "date" => "2026-05-20T07:09:26",
           "version" => "2.59"
+        },
+        {
+          "date" => "2026-11-29T21:07:42",
+          "version" => "2.61"
         }
       ]
     },
@@ -141102,37 +140290,30 @@ sub db {
             ">=1.0.7.7,<=1.0.7.9"
           ],
           "cves" => [
-            "CVE-2026-111497"
+            "CVE-2020-8927"
           ],
-          "description" => "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.\n",
+          "description" => "A buffer overflow exists in the Brotli library versions prior to 1.0.8 where an attacker controlling the input length of a \"one-shot\" decompression request to a script can trigger a crash, which happens when copying over chunks of data larger than 2 GiB. It is recommended to update your Brotli library to 1.0.8 or later. If one cannot update, we recommend to use the \"streaming\" API as opposed to the \"one-shot\" API, and impose chunk size limits.\n",
           "distribution" => "XS-libbrotli",
           "fixed_versions" => [],
-          "id" => "CPANSA-XS-libbrotli-2026-111497-brotli",
+          "id" => "CPANSA-XS-libbrotli-2020-8927-brotli",
           "references" => [
-            "http://www.openwall.com/lists/oss-security/2026/10/23/25",
-            "http://www.openwall.com/lists/oss-security/2026/10/24/6",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/12",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/13",
-            "http://www.openwall.com/lists/oss-security/2026/10/26/16",
-            "https://broccoli2shell.com",
-            "https://cert-portal.siemens.com/productcert/html/ssa-045512.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
-            "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
-            "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds/",
-            "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
-            "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
-            "https://github.com/dotnet/announcements/issues/494",
-            "https://github.com/google/brotli/releases/tag/v1.0.10",
-            "https://github.com/google/brotli/releases/tag/v1.1.1",
-            "https://github.com/google/brotli/releases/tag/v1.2.1",
-            "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
-            "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
-            "https://patchtheplanet.org/brotli",
-            "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
-            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497"
+            "https://github.com/google/brotli/releases/tag/v1.0.9",
+            "http://lists.opensuse.org/opensuse-security-announce/2020-09/msg00108.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MMBKACMLSRX7JJSKBTR35UOEP2WFR6QP/",
+            "https://usn.ubuntu.com/4568-1/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/WW62OZEY2GHJL4JCOLJRBSRETXDHMWRK/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/M4VCDOJGL6BK3HB4XRD2WETBPYX2ITF6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/J4E265WKWKYMK2RYYSIXBEGZTDY5IQE6/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/W23CUADGMVMQQNFKHPHXVP7RPZJZNN6I/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/356JOYTWW4BWSZ42SEFLV7NYHL3S3AEH/",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00003.html",
+            "https://www.debian.org/security/2020/dsa-4801",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/ZXEQ3GQVELA2T4HNZG7VPMS2HDVXMJRG/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/MQLM7ABVCYJLF6JRPF3M3EBXW63GNC27/",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/4TOGTZ2ZWDH662ZNFFSZVL3M5AJXV6JF/"
           ],
-          "reported" => "2026-10-22",
-          "severity" => "critical"
+          "reported" => "2020-09-15",
+          "severity" => "medium"
         },
         {
           "affected_versions" => [
@@ -148347,83 +147528,41 @@ sub db {
             ">=0.110830,<=0.112770"
           ],
           "cves" => [
-            "CVE-2021-41182"
+            "CVE-2016-7103"
           ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of the `altField` option of the Datepicker widget from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. Any string value passed to the `altField` option is now treated as a CSS selector. A workaround is to not accept the value of the `altField` option from untrusted sources.\n",
+          "description" => "Cross-site scripting (XSS) vulnerability in jQuery UI before 1.12.0 might allow remote attackers to inject arbitrary web script or HTML via the closeText parameter of the dialog function.\n",
           "distribution" => "Yukki",
           "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41182-jqueryui",
+          "id" => "CPANSA-Yukki-2016-7103-jqueryui",
           "references" => [
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-9gj3-hwp5-pmwc",
-            "https://github.com/jquery/jquery-ui/pull/1954/commits/6809ce843e5ac4128108ea4c15cbc100653c2b63",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-contrib-2022-004",
+            "https://nodesecurity.io/advisories/127",
+            "https://jqueryui.com/changelog/1.12.0/",
+            "https://github.com/jquery/jquery-ui/commit/9644e7bae9116edaf8d37c5b38cb32b892f10ff6",
+            "https://github.com/jquery/api.jqueryui.com/issues/281",
+            "http://rhn.redhat.com/errata/RHSA-2017-0161.html",
+            "https://www.tenable.com/security/tns-2016-19",
+            "http://rhn.redhat.com/errata/RHSA-2016-2933.html",
+            "http://rhn.redhat.com/errata/RHSA-2016-2932.html",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "http://www.securityfocus.com/bid/104823",
+            "https://security.netapp.com/advisory/ntap-20190416-0007/",
+            "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8\@%3Ccommits.pulsar.apache.org%3E",
+            "https://www.oracle.com/technetwork/security-advisory/cpuapr2019-5072813.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/E2I4UHPIW26FIALH7GGZ3IYUUA53VOOJ/",
+            "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
+            "https://lists.apache.org/thread.html/ba79cf1658741e9f146e4c59b50aee56656ea95d841d358d006c18b6\@%3Ccommits.roller.apache.org%3E",
+            "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
+            "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442\@%3Cdev.drill.apache.org%3E",
+            "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc\@%3Cissues.drill.apache.org%3E",
+            "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f\@%3Cdev.drill.apache.org%3E",
+            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
             "https://www.drupal.org/sa-core-2022-002",
             "https://lists.debian.org/debian-lts-announce/2022/01/msg00014.html",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
+            "https://www.oracle.com/security-alerts/cpujan2022.html"
           ],
-          "reported" => "2021-10-26",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.110830,<=0.112770"
-          ],
-          "cves" => [
-            "CVE-2021-41183"
-          ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of various `*Text` options of the Datepicker widget from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. The values passed to various `*Text` options are now always treated as pure text, not HTML. A workaround is to not accept the value of the `*Text` options from untrusted sources.\n",
-          "distribution" => "Yukki",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41183-jqueryui",
-          "references" => [
-            "https://bugs.jqueryui.com/ticket/15284",
-            "https://github.com/jquery/jquery-ui/pull/1953",
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-j7qv-pgf6-hvh4",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-contrib-2022-004",
-            "https://www.drupal.org/sa-core-2022-001",
-            "https://www.drupal.org/sa-core-2022-002",
-            "https://lists.debian.org/debian-lts-announce/2022/01/msg00014.html",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
-          ],
-          "reported" => "2021-10-26",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.110830,<=0.112770"
-          ],
-          "cves" => [
-            "CVE-2021-41184"
-          ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of the `of` option of the `.position()` util from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. Any string value passed to the `of` option is now treated as a CSS selector. A workaround is to not accept the value of the `of` option from untrusted sources.\n",
-          "distribution" => "Yukki",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41184-jqueryui",
-          "references" => [
-            "https://github.com/jquery/jquery-ui/commit/effa323f1505f2ce7a324e4f429fa9032c72f280",
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-gpqq-952q-5327",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-core-2022-001",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
-          ],
-          "reported" => "2021-10-26",
+          "reported" => "2017-03-15",
           "severity" => "medium"
         },
         {
@@ -148431,83 +147570,41 @@ sub db {
             ">=0.0.121700,<=0.140290"
           ],
           "cves" => [
-            "CVE-2021-41182"
+            "CVE-2016-7103"
           ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of the `altField` option of the Datepicker widget from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. Any string value passed to the `altField` option is now treated as a CSS selector. A workaround is to not accept the value of the `altField` option from untrusted sources.\n",
+          "description" => "Cross-site scripting (XSS) vulnerability in jQuery UI before 1.12.0 might allow remote attackers to inject arbitrary web script or HTML via the closeText parameter of the dialog function.\n",
           "distribution" => "Yukki",
           "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41182-jqueryui",
+          "id" => "CPANSA-Yukki-2016-7103-jqueryui",
           "references" => [
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-9gj3-hwp5-pmwc",
-            "https://github.com/jquery/jquery-ui/pull/1954/commits/6809ce843e5ac4128108ea4c15cbc100653c2b63",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-contrib-2022-004",
+            "https://nodesecurity.io/advisories/127",
+            "https://jqueryui.com/changelog/1.12.0/",
+            "https://github.com/jquery/jquery-ui/commit/9644e7bae9116edaf8d37c5b38cb32b892f10ff6",
+            "https://github.com/jquery/api.jqueryui.com/issues/281",
+            "http://rhn.redhat.com/errata/RHSA-2017-0161.html",
+            "https://www.tenable.com/security/tns-2016-19",
+            "http://rhn.redhat.com/errata/RHSA-2016-2933.html",
+            "http://rhn.redhat.com/errata/RHSA-2016-2932.html",
+            "http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html",
+            "http://www.securityfocus.com/bid/104823",
+            "https://security.netapp.com/advisory/ntap-20190416-0007/",
+            "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8\@%3Ccommits.pulsar.apache.org%3E",
+            "https://www.oracle.com/technetwork/security-advisory/cpuapr2019-5072813.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/E2I4UHPIW26FIALH7GGZ3IYUUA53VOOJ/",
+            "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
+            "https://lists.apache.org/thread.html/ba79cf1658741e9f146e4c59b50aee56656ea95d841d358d006c18b6\@%3Ccommits.roller.apache.org%3E",
+            "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
+            "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442\@%3Cdev.drill.apache.org%3E",
+            "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc\@%3Cissues.drill.apache.org%3E",
+            "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f\@%3Cdev.drill.apache.org%3E",
+            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
             "https://www.drupal.org/sa-core-2022-002",
             "https://lists.debian.org/debian-lts-announce/2022/01/msg00014.html",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
+            "https://www.oracle.com/security-alerts/cpujan2022.html"
           ],
-          "reported" => "2021-10-26",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.0.121700,<=0.140290"
-          ],
-          "cves" => [
-            "CVE-2021-41183"
-          ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of various `*Text` options of the Datepicker widget from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. The values passed to various `*Text` options are now always treated as pure text, not HTML. A workaround is to not accept the value of the `*Text` options from untrusted sources.\n",
-          "distribution" => "Yukki",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41183-jqueryui",
-          "references" => [
-            "https://bugs.jqueryui.com/ticket/15284",
-            "https://github.com/jquery/jquery-ui/pull/1953",
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-j7qv-pgf6-hvh4",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-contrib-2022-004",
-            "https://www.drupal.org/sa-core-2022-001",
-            "https://www.drupal.org/sa-core-2022-002",
-            "https://lists.debian.org/debian-lts-announce/2022/01/msg00014.html",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
-          ],
-          "reported" => "2021-10-26",
-          "severity" => "medium"
-        },
-        {
-          "affected_versions" => [
-            ">=0.0.121700,<=0.140290"
-          ],
-          "cves" => [
-            "CVE-2021-41184"
-          ],
-          "description" => "jQuery-UI is the official jQuery user interface library. Prior to version 1.13.0, accepting the value of the `of` option of the `.position()` util from untrusted sources may execute untrusted code. The issue is fixed in jQuery UI 1.13.0. Any string value passed to the `of` option is now treated as a CSS selector. A workaround is to not accept the value of the `of` option from untrusted sources.\n",
-          "distribution" => "Yukki",
-          "fixed_versions" => [],
-          "id" => "CPANSA-Yukki-2021-41184-jqueryui",
-          "references" => [
-            "https://github.com/jquery/jquery-ui/commit/effa323f1505f2ce7a324e4f429fa9032c72f280",
-            "https://github.com/jquery/jquery-ui/security/advisories/GHSA-gpqq-952q-5327",
-            "https://blog.jqueryui.com/2021/10/jquery-ui-1-13-0-released/",
-            "https://security.netapp.com/advisory/ntap-20211118-0004/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/O74SXYY7RGXREQDQUDQD4BPJ4QQTD2XQ/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES/",
-            "https://lists.fedoraproject.org/archives/list/package-announce\@lists.fedoraproject.org/message/NXIUUBRVLA4E7G7MMIKCEN75YN7UFERW/",
-            "https://www.drupal.org/sa-core-2022-001",
-            "https://www.oracle.com/security-alerts/cpuapr2022.html",
-            "https://www.tenable.com/security/tns-2022-09"
-          ],
-          "reported" => "2021-10-26",
+          "reported" => "2017-03-15",
           "severity" => "medium"
         },
         {
@@ -149426,27 +148523,17 @@ sub db {
             ">=1.0.7,<=1.0.11"
           ],
           "cves" => [
-            "CVE-2020-7676"
+            "CVE-2019-14863"
           ],
-          "description" => "angular.js prior to 1.8.0 allows cross site scripting. The regex-based input HTML replacement may turn sanitized code into unsanitized one. Wrapping \"<option>\" elements in \"<select>\" ones changes parsing behavior, leading to possibly unsanitizing code.\n",
+          "description" => "There is a vulnerability in all angular versions before 1.5.0-beta.0, where after escaping the context of the web application, the web application delivers data to its users along with other trusted dynamic content, without validating it.\n",
           "distribution" => "Zonemaster-GUI",
           "fixed_versions" => [],
-          "id" => "CPANSA-Zonemaster-GUI-2020-7676-angular",
+          "id" => "CPANSA-Zonemaster-GUI-2019-14863-angular",
           "references" => [
-            "https://github.com/angular/angular.js/pull/17028",
-            "https://snyk.io/vuln/SNYK-JS-ANGULAR-570058",
-            "https://lists.apache.org/thread.html/rda99599896c3667f2cc9e9d34c7b6ef5d2bbed1f4801e1d75a2b0679\@%3Ccommits.nifi.apache.org%3E",
-            "https://lists.apache.org/thread.html/r3f05cfd587c774ea83c18e59eda9fa37fa9bbf3421484d4ee1017a20\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r57383582dcad2305430321589dfaca6793f5174c55da6ce8d06fbf9b\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r198985c02829ba8285ed4f9b1de54a33b5f31b08bb38ac51fc86961b\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r79e3feaaf87b81e80da0e17a579015f6dcb94c95551ced398d50c8d7\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r455ebd83a1c69ae8fd897560534a079c70a483dbe1e75504f1ca499b\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/rb6423268b25db0f800359986867648e11dbd38e133b9383e85067f02\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r446c297cd6cda2bd7e345c9b0741d7f611df89902e5d515848c6f4b1\@%3Cozone-issues.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/r80f210a5f4833d59c5d3de17dd7312f9daba0765ec7d4052469f13f1\@%3Cozone-commits.hadoop.apache.org%3E",
-            "https://lists.apache.org/thread.html/rfa2b19d01d10a8637dc319a7d5994c3dbdb88c0a8f9a21533403577a\@%3Cozone-issues.hadoop.apache.org%3E"
+            "https://snyk.io/vuln/npm:angular:20150807",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14863"
           ],
-          "reported" => "2020-06-08",
+          "reported" => "2020-01-02",
           "severity" => "medium"
         },
         {
@@ -150571,36 +149658,40 @@ sub db {
             "==0.01"
           ],
           "cves" => [
-            "CVE-2015-7981"
+            "CVE-2013-6954"
           ],
-          "description" => "The png_convert_to_rfc1123 function in png.c in libpng 1.0.x before 1.0.64, 1.2.x before 1.2.54, and 1.4.x before 1.4.17 allows remote attackers to obtain sensitive process memory information via crafted tIME chunk data in an image file, which triggers an out-of-bounds read.\n",
+          "description" => "The png_do_expand_palette function in libpng before 1.6.8 allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) via (1) a PLTE chunk of zero bytes or (2) a NULL palette, related to pngrtran.c and pngset.c.'\n",
           "distribution" => "cppAdaptive1",
           "fixed_versions" => [],
-          "id" => "CPANSA-cppAdaptive1-2015-7981-libpng",
+          "id" => "CPANSA-cppAdaptive1-2013-6954-libpng",
           "references" => [
-            "http://sourceforge.net/projects/libpng/files/libpng14/1.4.17/",
-            "http://sourceforge.net/p/libpng/bugs/241/",
-            "http://sourceforge.net/projects/libpng/files/libpng10/1.0.64/",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/1",
-            "http://www.debian.org/security/2015/dsa-3399",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/3",
-            "http://www.ubuntu.com/usn/USN-2815-1",
-            "http://sourceforge.net/projects/libpng/files/libpng12/1.2.54/",
-            "http://rhn.redhat.com/errata/RHSA-2015-2595.html",
-            "http://rhn.redhat.com/errata/RHSA-2015-2594.html",
-            "http://www.oracle.com/technetwork/topics/security/bulletinjul2016-3090568.html",
-            "http://www.oracle.com/technetwork/topics/security/linuxbulletinoct2015-2719645.html",
-            "https://access.redhat.com/errata/RHSA-2016:1430",
-            "http://www.securityfocus.com/bid/77304",
-            "http://lists.opensuse.org/opensuse-security-announce/2015-11/msg00033.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172647.html",
-            "http://lists.opensuse.org/opensuse-updates/2015-11/msg00160.html",
-            "http://www.securitytracker.com/id/1034393",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172663.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172620.html",
-            "https://security.gentoo.org/glsa/201611-08"
+            "http://www.libpng.org/pub/png/libpng.html",
+            "http://sourceforge.net/p/libpng/code/ci/1faa6ff32c648acfe3cf30a58d31d7aebc24968c",
+            "http://www.kb.cert.org/vuls/id/650142",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=1045561",
+            "http://sourceforge.net/projects/libpng/files/libpng16/1.6.8/",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2014:035",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128098.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128099.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127947.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127952.html",
+            "http://advisories.mageia.org/MGASA-2014-0075.html",
+            "http://www.securityfocus.com/bid/64493",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128114.html",
+            "http://lists.opensuse.org/opensuse-updates/2014-01/msg00071.html",
+            "http://www.oracle.com/technetwork/topics/security/cpuapr2014-1972952.html",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21672080",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21676746",
+            "http://secunia.com/advisories/58974",
+            "http://secunia.com/advisories/59058",
+            "https://www.ibm.com/support/docview.wss?uid=swg21675973",
+            "http://security.gentoo.org/glsa/glsa-201406-32.xml",
+            "http://marc.info/?l=bugtraq&m=140852974709252&w=2",
+            "http://marc.info/?l=bugtraq&m=140852886808946&w=2",
+            "https://access.redhat.com/errata/RHSA-2014:0414",
+            "https://access.redhat.com/errata/RHSA-2014:0413"
           ],
-          "reported" => "2015-11-24",
+          "reported" => "2014-01-12",
           "severity" => undef
         },
         {
@@ -150658,36 +149749,40 @@ sub db {
             ">=0.01,<=3.0.3"
           ],
           "cves" => [
-            "CVE-2015-7981"
+            "CVE-2013-6954"
           ],
-          "description" => "The png_convert_to_rfc1123 function in png.c in libpng 1.0.x before 1.0.64, 1.2.x before 1.2.54, and 1.4.x before 1.4.17 allows remote attackers to obtain sensitive process memory information via crafted tIME chunk data in an image file, which triggers an out-of-bounds read.\n",
+          "description" => "The png_do_expand_palette function in libpng before 1.6.8 allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) via (1) a PLTE chunk of zero bytes or (2) a NULL palette, related to pngrtran.c and pngset.c.'\n",
           "distribution" => "cppAdaptive2",
           "fixed_versions" => [],
-          "id" => "CPANSA-cppAdaptive2-2015-7981-libpng",
+          "id" => "CPANSA-cppAdaptive2-2013-6954-libpng",
           "references" => [
-            "http://sourceforge.net/projects/libpng/files/libpng14/1.4.17/",
-            "http://sourceforge.net/p/libpng/bugs/241/",
-            "http://sourceforge.net/projects/libpng/files/libpng10/1.0.64/",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/1",
-            "http://www.debian.org/security/2015/dsa-3399",
-            "http://www.openwall.com/lists/oss-security/2015/10/26/3",
-            "http://www.ubuntu.com/usn/USN-2815-1",
-            "http://sourceforge.net/projects/libpng/files/libpng12/1.2.54/",
-            "http://rhn.redhat.com/errata/RHSA-2015-2595.html",
-            "http://rhn.redhat.com/errata/RHSA-2015-2594.html",
-            "http://www.oracle.com/technetwork/topics/security/bulletinjul2016-3090568.html",
-            "http://www.oracle.com/technetwork/topics/security/linuxbulletinoct2015-2719645.html",
-            "https://access.redhat.com/errata/RHSA-2016:1430",
-            "http://www.securityfocus.com/bid/77304",
-            "http://lists.opensuse.org/opensuse-security-announce/2015-11/msg00033.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172647.html",
-            "http://lists.opensuse.org/opensuse-updates/2015-11/msg00160.html",
-            "http://www.securitytracker.com/id/1034393",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172663.html",
-            "http://lists.fedoraproject.org/pipermail/package-announce/2015-November/172620.html",
-            "https://security.gentoo.org/glsa/201611-08"
+            "http://www.libpng.org/pub/png/libpng.html",
+            "http://sourceforge.net/p/libpng/code/ci/1faa6ff32c648acfe3cf30a58d31d7aebc24968c",
+            "http://www.kb.cert.org/vuls/id/650142",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=1045561",
+            "http://sourceforge.net/projects/libpng/files/libpng16/1.6.8/",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2014:035",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128098.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128099.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127947.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/127952.html",
+            "http://advisories.mageia.org/MGASA-2014-0075.html",
+            "http://www.securityfocus.com/bid/64493",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2014-February/128114.html",
+            "http://lists.opensuse.org/opensuse-updates/2014-01/msg00071.html",
+            "http://www.oracle.com/technetwork/topics/security/cpuapr2014-1972952.html",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21672080",
+            "http://www-01.ibm.com/support/docview.wss?uid=swg21676746",
+            "http://secunia.com/advisories/58974",
+            "http://secunia.com/advisories/59058",
+            "https://www.ibm.com/support/docview.wss?uid=swg21675973",
+            "http://security.gentoo.org/glsa/glsa-201406-32.xml",
+            "http://marc.info/?l=bugtraq&m=140852974709252&w=2",
+            "http://marc.info/?l=bugtraq&m=140852886808946&w=2",
+            "https://access.redhat.com/errata/RHSA-2014:0414",
+            "https://access.redhat.com/errata/RHSA-2014:0413"
           ],
-          "reported" => "2015-11-24",
+          "reported" => "2014-01-12",
           "severity" => undef
         },
         {
@@ -151049,6 +150144,370 @@ sub db {
         {
           "date" => "2021-03-22T17:59:11",
           "version" => "2.16"
+        }
+      ]
+    },
+    "libnet" => {
+      "advisories" => [
+        {
+          "affected_versions" => [
+            "<3.17"
+          ],
+          "cves" => [
+            "CVE-2026-40558"
+          ],
+          "description" => "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client.",
+          "distribution" => "libnet",
+          "fixed_versions" => [
+            ">=3.17"
+          ],
+          "id" => "CPANSA-libnet-2026-40558",
+          "references" => [
+            "https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12.patch",
+            "https://metacpan.org/release/SHAY/libnet-3.17/changes",
+            "http://www.openwall.com/lists/oss-security/2026/11/29/7"
+          ],
+          "reported" => "2026-11-29",
+          "severity" => ""
+        }
+      ],
+      "main_module" => "Net::FTP",
+      "versions" => [
+        {
+          "date" => "1996-06-24T07:06:38",
+          "version" => "1.00"
+        },
+        {
+          "date" => "1996-09-05T07:03:36",
+          "version" => "1.01"
+        },
+        {
+          "date" => "1996-12-23T13:18:07",
+          "version" => "1.02"
+        },
+        {
+          "date" => "1997-01-02T09:16:16",
+          "version" => "1.03"
+        },
+        {
+          "date" => "1997-01-07T09:36:07",
+          "version" => "1.04"
+        },
+        {
+          "date" => "1997-03-12T07:55:43",
+          "version" => "1.05"
+        },
+        {
+          "date" => "1997-03-19T14:57:49",
+          "version" => "1.05_01"
+        },
+        {
+          "date" => "1997-04-03T16:08:14",
+          "version" => "1.0502"
+        },
+        {
+          "date" => "1997-05-21T06:55:08",
+          "version" => "1.0503"
+        },
+        {
+          "date" => "1997-05-27T06:28:22",
+          "version" => "1.0504"
+        },
+        {
+          "date" => "1997-05-28T06:53:27",
+          "version" => "1.0505"
+        },
+        {
+          "date" => "1997-10-13T13:53:26",
+          "version" => "1.0506"
+        },
+        {
+          "date" => "1997-11-01T03:08:08",
+          "version" => "1.06"
+        },
+        {
+          "date" => "1997-11-05T04:31:16",
+          "version" => "1.0601"
+        },
+        {
+          "date" => "1997-11-18T02:21:08",
+          "version" => "1.0602"
+        },
+        {
+          "date" => "1997-11-26T03:41:14",
+          "version" => "1.0603"
+        },
+        {
+          "date" => "1997-12-12T00:54:32",
+          "version" => "1.0604"
+        },
+        {
+          "date" => "1997-12-21T23:54:09",
+          "version" => "1.0605"
+        },
+        {
+          "date" => "1998-12-11T00:24:30",
+          "version" => "1.0606"
+        },
+        {
+          "date" => "1999-09-18T15:37:20",
+          "version" => "1.0607"
+        },
+        {
+          "date" => "2000-03-06T09:51:10",
+          "version" => "1.07"
+        },
+        {
+          "date" => "2000-03-07T16:57:59",
+          "version" => "1.0701"
+        },
+        {
+          "date" => "2000-03-13T17:41:31",
+          "version" => "1.0702"
+        },
+        {
+          "date" => "2000-03-23T12:10:24",
+          "version" => "1.0703"
+        },
+        {
+          "date" => "2001-08-17T14:08:14",
+          "version" => "1.0704"
+        },
+        {
+          "date" => "2001-10-29T17:33:27",
+          "version" => "1.08"
+        },
+        {
+          "date" => "2001-11-02T19:18:39",
+          "version" => "1.09"
+        },
+        {
+          "date" => "2001-12-10T20:20:15",
+          "version" => "1.0901"
+        },
+        {
+          "date" => "2002-02-28T14:09:55",
+          "version" => "1.10"
+        },
+        {
+          "date" => "2002-04-02T15:31:36",
+          "version" => "1.11"
+        },
+        {
+          "date" => "2002-05-28T14:48:20",
+          "version" => "1.12"
+        },
+        {
+          "date" => "2003-03-03T11:14:08",
+          "version" => "1.13"
+        },
+        {
+          "date" => "2003-06-02T13:17:53",
+          "version" => "1.14"
+        },
+        {
+          "date" => "2003-06-13T08:16:14",
+          "version" => "1.15"
+        },
+        {
+          "date" => "2003-06-18T17:57:03",
+          "version" => "1.16"
+        },
+        {
+          "date" => "2003-09-25T08:49:21",
+          "version" => "1.17"
+        },
+        {
+          "date" => "2004-03-22T16:36:52",
+          "version" => "1.18"
+        },
+        {
+          "date" => "2004-06-30T14:04:58",
+          "version" => "1.19"
+        },
+        {
+          "date" => "2007-02-03T01:48:06",
+          "version" => "1.20"
+        },
+        {
+          "date" => "2007-05-19T14:01:05",
+          "version" => "1.21"
+        },
+        {
+          "date" => "2007-08-26T12:19:20",
+          "version" => "1.22"
+        },
+        {
+          "date" => "2010-05-31T15:17:46",
+          "version" => "1.22_01"
+        },
+        {
+          "date" => "2013-08-08T08:54:11",
+          "version" => "1.22_02"
+        },
+        {
+          "date" => "2013-08-12T21:12:26",
+          "version" => "1.23"
+        },
+        {
+          "date" => "2014-01-06T08:23:01",
+          "version" => "1.24"
+        },
+        {
+          "date" => "2014-02-04T09:04:17",
+          "version" => "1.25"
+        },
+        {
+          "date" => "2014-05-30T08:20:55",
+          "version" => "1.26"
+        },
+        {
+          "date" => "2014-05-30T22:12:13",
+          "version" => "1.27"
+        },
+        {
+          "date" => "2014-10-08T07:43:00",
+          "version" => "1.28"
+        },
+        {
+          "date" => "2014-10-08T08:01:28",
+          "version" => "1.29"
+        },
+        {
+          "date" => "2014-10-08T08:15:06",
+          "version" => "1.30"
+        },
+        {
+          "date" => "2014-10-09T20:04:36",
+          "version" => "3.00"
+        },
+        {
+          "date" => "2014-10-09T20:40:45",
+          "version" => "3.01"
+        },
+        {
+          "date" => "2014-10-10T23:02:49",
+          "version" => "3.02"
+        },
+        {
+          "date" => "2014-11-28T21:39:11",
+          "version" => "3.03"
+        },
+        {
+          "date" => "2014-11-29T17:15:19",
+          "version" => "3.04"
+        },
+        {
+          "date" => "2015-01-13T00:00:25",
+          "version" => "3.05"
+        },
+        {
+          "date" => "2015-04-01T08:09:27",
+          "version" => "3.06"
+        },
+        {
+          "date" => "2015-07-17T17:49:23",
+          "version" => "3.07"
+        },
+        {
+          "date" => "2016-01-05T13:36:32",
+          "version" => "3.08"
+        },
+        {
+          "date" => "2016-07-19T07:40:19",
+          "version" => "3.09"
+        },
+        {
+          "date" => "2016-08-01T07:26:36",
+          "version" => "3.10"
+        },
+        {
+          "date" => "2017-11-14T14:00:09",
+          "version" => "3.11"
+        },
+        {
+          "date" => "2020-12-09T09:08:05",
+          "version" => "3.12"
+        },
+        {
+          "date" => "2020-12-23T11:23:33",
+          "version" => "3.13"
+        },
+        {
+          "date" => "2022-05-22T10:12:19",
+          "version" => "3.14"
+        },
+        {
+          "date" => "2023-03-20T19:15:53",
+          "version" => "3.15"
+        },
+        {
+          "date" => "2026-10-24T16:00:52",
+          "version" => "3.16"
+        },
+        {
+          "date" => "2026-11-21T13:39:55",
+          "version" => "3.17"
+        },
+        {
+          "date" => "2002-03-05T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.007003",
+          "version" => "2.64"
+        },
+        {
+          "date" => "2002-07-19T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.008",
+          "version" => "2.65"
+        },
+        {
+          "date" => "2003-09-25T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.008001",
+          "version" => "2.71"
+        },
+        {
+          "date" => "2003-11-05T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.008002",
+          "version" => "2.72"
+        },
+        {
+          "date" => "2004-07-19T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.008005",
+          "version" => "2.75"
+        },
+        {
+          "date" => "2008-12-14T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.008009",
+          "version" => "2.77"
+        },
+        {
+          "date" => "2013-08-20T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.019003",
+          "version" => "2.78"
+        },
+        {
+          "date" => "2014-02-20T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.019009",
+          "version" => "2.79"
+        },
+        {
+          "date" => "2017-01-14T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.022003",
+          "version" => "3.05_01"
+        },
+        {
+          "date" => "2017-01-14T00:00:00",
+          "dual_lived" => 1,
+          "perl_release" => "5.024001",
+          "version" => "3.08_01"
         }
       ]
     },
@@ -157164,13 +156623,13 @@ sub db {
         {
           "date" => "2024-04-27T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.03901",
+          "perl_release" => "5.039010",
           "version" => "5.01_01"
         },
         {
           "date" => "2024-06-09T00:00:00",
           "dual_lived" => 1,
-          "perl_release" => "5.04",
+          "perl_release" => "5.040000",
           "version" => "5.01_02"
         }
       ]
@@ -157203,9 +156662,9 @@ sub db {
     }
   },
   "meta" => {
-    "commit" => "9ad98b09d628c8efc21bb8a19434820b3620b554",
-    "date" => "Sun Nov 29 19:30:42 2026",
-    "epoch" => 1795980642,
+    "commit" => "fc065d1d087d566d7e426a20a27fa6277666d291",
+    "date" => "Tue Dec  1 07:03:55 2026",
+    "epoch" => 1796108635,
     "generator" => "util/generate",
     "repo" => "https://github.com/briandfoy/cpan-security-advisory.git"
   },
@@ -159235,6 +158694,7 @@ sub db {
     "DBIx::QuickORM::Cache" => "DBIx-QuickORM",
     "DBIx::QuickORM::Cache::Naive" => "DBIx-QuickORM",
     "DBIx::QuickORM::Cache::None" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Command::GenerateSQL" => "DBIx-QuickORM",
     "DBIx::QuickORM::Conflator" => "DBIx-QuickORM",
     "DBIx::QuickORM::Conflator::DateTime" => "DBIx-QuickORM",
     "DBIx::QuickORM::Conflator::JSON" => "DBIx-QuickORM",
@@ -159243,6 +158703,8 @@ sub db {
     "DBIx::QuickORM::Conflator::UUID::Binary" => "DBIx-QuickORM",
     "DBIx::QuickORM::Conflator::UUID::Stringy" => "DBIx-QuickORM",
     "DBIx::QuickORM::Connection" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Connection::Offline" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Connection::Offline::DBH" => "DBIx-QuickORM",
     "DBIx::QuickORM::Connection::RowData" => "DBIx-QuickORM",
     "DBIx::QuickORM::Connection::Transaction" => "DBIx-QuickORM",
     "DBIx::QuickORM::DB" => "DBIx-QuickORM",
@@ -159252,6 +158714,7 @@ sub db {
     "DBIx::QuickORM::DB::PostgreSQL" => "DBIx-QuickORM",
     "DBIx::QuickORM::DB::SQLite" => "DBIx-QuickORM",
     "DBIx::QuickORM::DSL" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Debug" => "DBIx-QuickORM",
     "DBIx::QuickORM::Dialect" => "DBIx-QuickORM",
     "DBIx::QuickORM::Dialect::DuckDB" => "DBIx-QuickORM",
     "DBIx::QuickORM::Dialect::MariaDB" => "DBIx-QuickORM",
@@ -159272,6 +158735,9 @@ sub db {
     "DBIx::QuickORM::Link" => "DBIx-QuickORM",
     "DBIx::QuickORM::LiteralSource" => "DBIx-QuickORM",
     "DBIx::QuickORM::LookupTable" => "DBIx-QuickORM",
+    "DBIx::QuickORM::LookupTable::Identity" => "DBIx-QuickORM",
+    "DBIx::QuickORM::LookupTable::Scoped" => "DBIx-QuickORM",
+    "DBIx::QuickORM::LookupTable::Unchecked" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Aggregates" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Aliasing" => "DBIx-QuickORM",
@@ -159290,6 +158756,7 @@ sub db {
     "DBIx::QuickORM::Manual::ForeignKeys" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Joins" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Keys" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Manual::Optimizations" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Querying" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Quickstart" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Recipes" => "DBIx-QuickORM",
@@ -159297,6 +158764,8 @@ sub db {
     "DBIx::QuickORM::Manual::RowClasses" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::SQLBuilder" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Schema" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Manual::SchemaBuilding" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Manual::TempTables" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Transactions" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Types" => "DBIx-QuickORM",
     "DBIx::QuickORM::Manual::Values" => "DBIx-QuickORM",
@@ -159304,6 +158773,7 @@ sub db {
     "DBIx::QuickORM::MetaTable" => "DBIx-QuickORM",
     "DBIx::QuickORM::ORM" => "DBIx-QuickORM",
     "DBIx::QuickORM::Plugin" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Process::BuildSchema" => "DBIx-QuickORM",
     "DBIx::QuickORM::Raw" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::Async" => "DBIx-QuickORM",
@@ -159313,6 +158783,7 @@ sub db {
     "DBIx::QuickORM::Role::HasSQLSpec" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::HasTransactions" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::Linked" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Role::LookupTable" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::Plugin" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::Row" => "DBIx-QuickORM",
     "DBIx::QuickORM::Role::SQLBuilder" => "DBIx-QuickORM",
@@ -159326,6 +158797,7 @@ sub db {
     "DBIx::QuickORM::Row::AutoAccessors" => "DBIx-QuickORM",
     "DBIx::QuickORM::RowManager" => "DBIx-QuickORM",
     "DBIx::QuickORM::RowManager::Cached" => "DBIx-QuickORM",
+    "DBIx::QuickORM::RowState" => "DBIx-QuickORM",
     "DBIx::QuickORM::SQLAbstract" => "DBIx-QuickORM",
     "DBIx::QuickORM::SQLBuilder::SQLAbstract" => "DBIx-QuickORM",
     "DBIx::QuickORM::SQLSpec" => "DBIx-QuickORM",
@@ -159339,6 +158811,10 @@ sub db {
     "DBIx::QuickORM::Schema::Table" => "DBIx-QuickORM",
     "DBIx::QuickORM::Schema::Table::Column" => "DBIx-QuickORM",
     "DBIx::QuickORM::Schema::View" => "DBIx-QuickORM",
+    "DBIx::QuickORM::SchemaBuilder::ORM" => "DBIx-QuickORM",
+    "DBIx::QuickORM::SchemaBuilder::Table" => "DBIx-QuickORM",
+    "DBIx::QuickORM::SchemaBuilder::Table::Temp" => "DBIx-QuickORM",
+    "DBIx::QuickORM::SchemaBuilder::View" => "DBIx-QuickORM",
     "DBIx::QuickORM::Select" => "DBIx-QuickORM",
     "DBIx::QuickORM::Select::Aside" => "DBIx-QuickORM",
     "DBIx::QuickORM::Select::Async" => "DBIx-QuickORM",
@@ -159348,6 +158824,7 @@ sub db {
     "DBIx::QuickORM::Source::Join" => "DBIx-QuickORM",
     "DBIx::QuickORM::Source::Query" => "DBIx-QuickORM",
     "DBIx::QuickORM::Source::Table" => "DBIx-QuickORM",
+    "DBIx::QuickORM::Source::Table::Temp" => "DBIx-QuickORM",
     "DBIx::QuickORM::Table" => "DBIx-QuickORM",
     "DBIx::QuickORM::Table::Column" => "DBIx-QuickORM",
     "DBIx::QuickORM::Table::Relation" => "DBIx-QuickORM",
@@ -160593,6 +160070,7 @@ sub db {
     "Elive::Util::Type" => "Elive",
     "Elive::View::Session" => "Elive",
     "Email::Address" => "Email-Address",
+    "Email::Address::XS" => "Email-Address-XS",
     "Email::MIME" => "Email-MIME",
     "Email::MIME::Creator" => "Email-MIME",
     "Email::MIME::Encode" => "Email-MIME",
@@ -160831,6 +160309,11 @@ sub db {
     "FileHandle" => "perl",
     "FileSlurp_12" => "File-Slurp",
     "Filesys::SmbClientParser" => "Filesys-SmbClientParser",
+    "FindBin::Bin" => "FindBin-libs",
+    "FindBin::Files" => "FindBin-libs",
+    "FindBin::Parents" => "FindBin-libs",
+    "FindBin::Testy" => "FindBin-libs",
+    "FindBin::libs" => "FindBin-libs",
     "FindExt" => "perl",
     "Form::KLS" => "Data-MuForm",
     "Form::Processor" => "Form-Processor",
@@ -161420,6 +160903,7 @@ sub db {
     "HTTP::Headers::ActionPack::Util" => "HTTP-Headers-ActionPack",
     "HTTP::Headers::ActionPack::WWWAuthenticate" => "HTTP-Headers-ActionPack",
     "HTTP::Message::PSGI" => "Plack",
+    "HTTP::Message::Signature" => "HTTP-Message-Signature",
     "HTTP::Parser::XS" => "HTTP-Parser-XS",
     "HTTP::Parser::XS::PP" => "HTTP-Parser-XS",
     "HTTP::Server::PSGI" => "Plack",
@@ -163374,6 +162858,8 @@ sub db {
     "Net::CIDR::Set" => "Net-CIDR-Set",
     "Net::CIDR::Set::IPv4" => "Net-CIDR-Set",
     "Net::CIDR::Set::IPv6" => "Net-CIDR-Set",
+    "Net::Cmd" => "libnet",
+    "Net::Config" => "libnet",
     "Net::DNS" => "Net-DNS",
     "Net::DNS::Domain" => "Net-DNS",
     "Net::DNS::DomainName" => "Net-DNS",
@@ -163487,6 +162973,7 @@ sub db {
     "Net::DNS::ZoneFile" => "Net-DNS",
     "Net::DNS::ZoneFile::Generator" => "Net-DNS",
     "Net::DNS::ZoneFile::Text" => "Net-DNS",
+    "Net::Domain" => "libnet",
     "Net::Dropbear" => "Net-Dropbear",
     "Net::Dropbear::SSH" => "Net-Dropbear",
     "Net::Dropbear::SSHd" => "Net-Dropbear",
@@ -163495,6 +162982,12 @@ sub db {
     "Net::Dropbear::XS::SessionAccept" => "Net-Dropbear",
     "Net::Dropbox::API" => "Net-Dropbox-API",
     "Net::EasyTCP" => "EasyTCP",
+    "Net::FTP" => "libnet",
+    "Net::FTP::A" => "libnet",
+    "Net::FTP::E" => "libnet",
+    "Net::FTP::I" => "libnet",
+    "Net::FTP::L" => "libnet",
+    "Net::FTP::dataconn" => "libnet",
     "Net::IDN::Encode" => "Net-IDN-Encode",
     "Net::IDN::Punycode" => "Net-IDN-Encode",
     "Net::IDN::Punycode::PP" => "Net-IDN-Encode",
@@ -163563,6 +163056,8 @@ sub db {
     "Net::LibSSH" => "Net-LibSSH",
     "Net::LibSSH::Channel" => "Net-LibSSH",
     "Net::LibSSH::SFTP" => "Net-LibSSH",
+    "Net::NNTP" => "libnet",
+    "Net::NNTP::_SSL" => "libnet",
     "Net::NSCA::Client" => "Net-NSCA-Client",
     "Net::NSCA::Client::Connection" => "Net-NSCA-Client",
     "Net::NSCA::Client::Connection::TLS" => "Net-NSCA-Client",
@@ -163572,6 +163067,7 @@ sub db {
     "Net::NSCA::Client::ServerConfig" => "Net-NSCA-Client",
     "Net::NSCA::Client::Utils" => "Net-NSCA-Client",
     "Net::Netmask" => "Net-Netmask",
+    "Net::Netrc" => "libnet",
     "Net::OAuth" => "Net-OAuth",
     "Net::OAuth::AccessToken" => "Net-OAuth",
     "Net::OAuth::AccessTokenRequest" => "Net-OAuth",
@@ -163601,7 +163097,10 @@ sub db {
     "Net::OpenID::ClaimedIdentity" => "Net-OpenID-Consumer",
     "Net::OpenID::Consumer" => "Net-OpenID-Consumer",
     "Net::OpenID::VerifiedIdentity" => "Net-OpenID-Consumer",
+    "Net::POP3" => "libnet",
+    "Net::POP3::_SSL" => "libnet",
     "Net::Ping::External" => "Net-Ping-External",
+    "Net::PublicSuffixList" => "Net-PublicSuffixList",
     "Net::SAML2" => "Net-SAML2",
     "Net::SAML2::AttributeConsumingService" => "Net-SAML2",
     "Net::SAML2::Binding::POST" => "Net-SAML2",
@@ -163625,6 +163124,8 @@ sub db {
     "Net::SAML2::Util" => "Net-SAML2",
     "Net::SAML2::XML::Sig" => "Net-SAML2",
     "Net::SAML2::XML::Util" => "Net-SAML2",
+    "Net::SMTP" => "libnet",
+    "Net::SMTP::_SSL" => "libnet",
     "Net::SNMP" => "Net-SNMP",
     "Net::SNMP::Dispatcher" => "Net-SNMP",
     "Net::SNMP::Message" => "Net-SNMP",
@@ -163679,9 +163180,11 @@ sub db {
     "Net::Statsd::Lite" => "Net-Statsd-Lite",
     "Net::Statsd::Tiny" => "Net-Statsd-Tiny",
     "Net::Statsite::Client" => "Net-Statsite-Client",
+    "Net::Time" => "libnet",
     "Net::Whois::Raw" => "Net-Whois-Raw",
     "Net::Whois::Raw::Common" => "Net-Whois-Raw",
     "Net::Whois::Raw::Data" => "Net-Whois-Raw",
+    "Net::WoRMS" => "Net-WoRMS",
     "Net::Xero" => "Net-Xero",
     "Net::hostent" => "perl",
     "Net::netent" => "perl",
@@ -163741,6 +163244,28 @@ sub db {
     "Otogiri" => "Otogiri",
     "OverloadedClass" => "CGI-Session",
     "OverloadedObjectClass" => "CGI-Session",
+    "PAGI::FastAPI" => "PAGI-FastAPI",
+    "PAGI::FastAPI::BotProtection" => "PAGI-FastAPI",
+    "PAGI::FastAPI::BotProtection::ProofOfWork" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Context" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Cookies" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Depends" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Middleware::BotProtection" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Middleware::ExceptionHandler" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Middleware::RateLimit" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Queue" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Queue::Driver" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Queue::Driver::Memory" => "PAGI-FastAPI",
+    "PAGI::FastAPI::RateLimit::Driver" => "PAGI-FastAPI",
+    "PAGI::FastAPI::RateLimit::Driver::Memory" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Response" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Response::File" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Response::HTML" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Response::Redirect" => "PAGI-FastAPI",
+    "PAGI::FastAPI::Response::SSE" => "PAGI-FastAPI",
+    "PAGI::FastAPI::ResponseModel" => "PAGI-FastAPI",
+    "PAGI::FastAPI::TypedPath" => "PAGI-FastAPI",
+    "PAGI::FastAPI::WebSocket" => "PAGI-FastAPI",
     "PAGI::Middleware::Session::Store::Cookie" => "PAGI-Middleware-Session-Store-Cookie",
     "PAR" => "PAR",
     "PAR::Filter" => "PAR-Packer",
