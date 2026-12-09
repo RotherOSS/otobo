@@ -90,6 +90,20 @@ sub Run {
 
     # get the ticket information on link actions
     if ( $Self->{LinkTicketID} ) {
+
+        my $Access = $TicketObject->TicketPermission(
+            Type     => 'ro',
+            TicketID => $Self->{LinkTicketID},
+            UserID   => $Self->{UserID},
+        );
+
+        if ( !$Access ) {
+            return $LayoutObject->NoPermission(
+                Message    => $LayoutObject->{LanguageObject}->Translate( 'You need %s permissions!', 'ro' ),
+                WithHeader => 'yes',
+            );
+        }
+
         my %TicketData = $TicketObject->TicketGet(
             TicketID => $Self->{LinkTicketID},
             UserID   => $Self->{UserID},
