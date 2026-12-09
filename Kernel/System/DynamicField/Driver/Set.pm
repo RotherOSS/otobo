@@ -1164,6 +1164,63 @@ sub GetFieldState {
     return %Return;
 }
 
+sub FormCacheInitialize {
+    my ( $Self, %Param ) = @_;
+
+    for my $Needed (qw(DynamicFieldConfig FormID Object Value)) {
+        if ( !$Param{$Needed} ) {
+            $Kernel::OM->Get('Kernel::System::Log')->Log(
+                Priority => 'error',
+                Message  => "Need $Needed!",
+            );
+
+            return;
+        }
+    }
+    if ( !$Param{UserID} && !$Param{CustomerUserID} ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'error',
+            Message  => "Need UserID or CustomerUserID!",
+        );
+
+        return;
+    }
+
+    my $DynamicFieldBackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
+
+    my $Include              = $Param{DynamicFieldConfig}{Config}{Include};
+    my $IncludedFieldConfigs = $Self->_GetIncludedDynamicFields(
+        InputFieldDefinition => $Include,
+        DynamicFieldObject   => $Kernel::OM->Get('Kernel::System::DynamicField'),
+    );
+
+    for my $ValueIndex ( 0 .. $#{ $Param{Value} } ) {
+
+        my %DFParam;
+        for my $Name ( sort keys $IncludedFieldConfigs->%* ) {
+            $DFParam{"DynamicField_$Name"} = $Param{Value}[$ValueIndex]{$Name};
+        }
+
+        INCLUDEDFIELDCONFIG:
+        for my $IncludedFieldConfig ( values $IncludedFieldConfigs->%* ) {
+            next INCLUDEDFIELDCONFIG unless $Param{Value}[$ValueIndex]{ $IncludedFieldConfig->{Name} };
+
+            $Param{Value}[$ValueIndex]{ $IncludedFieldConfig->{Name} } = $DynamicFieldBackendObject->FormCacheInitialize(
+                %Param,
+                Object => {
+                    $Param{Object}->%*,
+                    %DFParam,
+                },
+                Value              => $Param{Value}[$ValueIndex]{ $IncludedFieldConfig->{Name} },
+                DynamicFieldConfig => $IncludedFieldConfig,
+                SetIndex           => $ValueIndex,
+            );
+        }
+    }
+
+    return $Param{Value};
+}
+
 =head1 PRIVATE FUNCTIONS
 
 =head2 _GetIncludedDynamicFields($Include, $DynamicFieldObject)

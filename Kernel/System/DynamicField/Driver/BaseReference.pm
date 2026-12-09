@@ -26,7 +26,7 @@ use utf8;
 use parent qw(Kernel::System::DynamicField::Driver::BaseEntity);
 
 # core modules
-use List::Util qw(none);
+use List::Util qw(any none);
 
 # CPAN modules
 
@@ -44,6 +44,7 @@ our @ObjectDependencies = (
     'Kernel::System::Log',
     'Kernel::System::LinkObject',
     'Kernel::System::Web::FormCache',
+    'Kernel::System::Web::Request',
 );
 
 =head1 NAME
@@ -275,18 +276,6 @@ sub EditFieldRender {
         $Value = $DFDetails->{DefaultValue} // '';
     }
     $Value = $Param{Value} // $Value;
-
-    # Extract the dynamic field value from the web request and set it if present. Do this after
-    #   stored value is retrieved and processed, so it can be overridden if form has refreshed for
-    #   some reasons (i.e. attachment has been uploaded). See bug#12453 for more information.
-    my $FieldValue = $Self->EditFieldValueGet(
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( defined $FieldValue && $FieldValue && $FieldValue->@* ) {
-        $Value = $FieldValue;
-    }
 
     if ( !ref $Value ) {
         $Value = [$Value];
@@ -1387,6 +1376,82 @@ sub GetFieldState {
     }
 
     return %Return;
+}
+
+sub FormCacheInitialize {
+    my ( $Self, %Param ) = @_;
+
+    for my $Needed (qw(DynamicFieldConfig FormID Object Value)) {
+        if ( !$Param{$Needed} ) {
+            $Kernel::OM->Get('Kernel::System::Log')->Log(
+                Priority => 'error',
+                Message  => "Need $Needed!",
+            );
+
+            return;
+        }
+    }
+    if ( !$Param{UserID} && !$Param{CustomerUserID} ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'error',
+            Message  => "Need UserID or CustomerUserID!",
+        );
+
+        return;
+    }
+    my %UserIdentifier;
+    if ( $Param{UserID} ) {
+        %UserIdentifier = ( UserID => $Param{UserID} );
+    }
+    else {
+        %UserIdentifier = ( CustomerUserID => $Param{CustomerUserID} );
+    }
+
+    # normalize value into array ref
+    my @Value;
+    if ( ref $Param{Value} eq 'ARRAY' ) {
+        @Value = $Param{Value}->@*;
+    }
+    else {
+        @Value = ( $Param{Value} );
+    }
+
+    # validate values
+    my @ValidValues;
+    VALUEITEM:
+    for my $ValueItem (@Value) {
+
+        if ( !$ValueItem ) {
+            push @ValidValues, undef;
+
+            next VALUEITEM;
+        }
+
+        my @SearchResults = $Self->SearchObjects(
+            DynamicFieldConfig => $Param{DynamicFieldConfig},
+            ParamObject        => $Param{ParamObject}  // $Kernel::OM->Get('Kernel::System::Web::Request'),
+            LayoutObject       => $Param{LayoutObject} // $Kernel::OM->Get('Kernel::Output::HTML::Layout'),
+            ObjectID           => $ValueItem,
+            Object             => $Param{Object},
+            %UserIdentifier,
+        );
+        if ( any { $_ eq $ValueItem } @SearchResults ) {
+            push @ValidValues, $ValueItem;
+        }
+        else {
+            push @ValidValues, undef;
+        }
+    }
+
+    # pre-filling cache for reference field - necessary for ACL calculation of lens fields
+    $Kernel::OM->Get('Kernel::System::Web::FormCache')->SetFormData(
+        LayoutObject => $Param{LayoutObject} // $Kernel::OM->Get('Kernel::Output::HTML::Layout'),
+        FormID       => $Param{FormID},
+        Key          => 'PossibleValues_DynamicField_' . $Param{DynamicFieldConfig}{Name} . ( defined $Param{SetIndex} ? "_$Param{SetIndex}" : '' ),
+        Value        => \@ValidValues,
+    );
+
+    return \@ValidValues;
 }
 
 sub _CreateAutoLinkObjectLink {

@@ -833,6 +833,18 @@ sub Run {
             next DYNAMICFIELD if !IsHashRefWithData( $DynamicFieldConfig->{Config} );
             next DYNAMICFIELD if !$DynamicFieldConfig->{Name};
 
+            # historically, EditFieldRender performed a call to EditFieldValueGet
+            # this has been removed, therefore do not override a potential frontend value
+            if ( defined $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } && !$DynamicFieldConfig->{Readonly} ) {
+                my $IsFilled = $DynamicFieldBackendObject->ValueIsDifferent(
+                    DynamicFieldConfig => $DynamicFieldConfig,
+                    Value1             => $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} },
+                    Value2             => undef,
+                );
+
+                next DYNAMICFIELD if $IsFilled;
+            }
+
             # to store dynamic field value from database (or undefined)
             my $Value;
 
@@ -866,20 +878,26 @@ sub Run {
             }
 
             $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } = $Value;
+        }
 
-            # pre-filling cache for reference field - necessary for ACL calculation of lens fields
-            my $IsReferenceField = $DynamicFieldBackendObject->HasBehavior(
-                Behavior           => 'IsReferenceField',
+        # validate values and set form cache for reference fields
+        DYNAMICFIELD:
+        for my $DynamicFieldConfig ( values $Self->{DynamicField}->%* ) {
+            next DYNAMICFIELD unless IsHashRefWithData($DynamicFieldConfig);
+            next DYNAMICFIELD unless $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"};
+
+            $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"} = $DynamicFieldBackendObject->FormCacheInitialize(
                 DynamicFieldConfig => $DynamicFieldConfig,
-            );
-
-            next DYNAMICFIELD unless $IsReferenceField;
-
-            $Kernel::OM->Get('Kernel::System::Web::FormCache')->SetFormData(
-                LayoutObject => $LayoutObject,
-                FormID       => $Self->{FormID},
-                Key          => 'PossibleValues_DynamicField_' . $DynamicFieldConfig->{Name},
-                Value        => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
+                FormID             => $Self->{FormID},
+                ParamObject        => $ParamObject,
+                LayoutObject       => $LayoutObject,
+                Value              => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
+                Object             => {
+                    %GetParam,
+                    $GetParam{DynamicField}->%*,
+                    CustomerUserID => $CustomerData{UserID} || '',
+                },
+                UserID => $Self->{UserID},
             );
         }
 

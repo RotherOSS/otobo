@@ -307,23 +307,6 @@ sub EditFieldRender {
     }
     $Value = $Param{Value} // $Value;
 
-    # extract the dynamic field value from the web request
-    # TransformDates is always needed from EditFieldRender Bug#8452
-    my $FieldValue = $Self->EditFieldValueGet(
-        TransformDates => 1,
-        %Param,
-    );
-
-    # set values from ParamObject if present
-    if ( $FieldConfig->{MultiValue} ) {
-        if ( defined $FieldValue ) {
-            $Value = $FieldValue->@*;
-        }
-    }
-    elsif ( defined $FieldValue ) {
-        $Value = $FieldValue;
-    }
-
     if ( !ref $Value ) {
         $Value = [$Value];
     }
@@ -547,7 +530,7 @@ sub EditFieldValueGet {
 
             # NOTE used data in multivalue case come as value index (e.g. 1, 3, 5, ...)
             #   this is for the purpose to identify unchecked values (e.g. 2, 4, ...)
-            #   so, every index arriving here means that the corresponding value was checked and is therefor set to Used => 1
+            #   so, every index arriving here means that the corresponding value was checked and is therefore set to Used => 1
             #   note that the index in the following loop is shifted by one
             my @Used;
             INDEX:
