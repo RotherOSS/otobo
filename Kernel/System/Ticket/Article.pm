@@ -26,7 +26,7 @@ use parent qw(Kernel::System::EventHandler);
 # CPAN modules
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(IsArrayRefWithData);
+use Kernel::System::VariableCheck qw(IsArrayRefWithData IsPositiveInteger);
 
 our @ObjectDependencies = (
     'Kernel::Config',
