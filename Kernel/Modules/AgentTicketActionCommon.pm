@@ -2104,9 +2104,18 @@ sub Run {
         for my $DynamicFieldConfig ( values $Self->{DynamicField}->%* ) {
             next DYNAMICFIELD unless IsHashRefWithData($DynamicFieldConfig);
 
-            # This overwrites the values that might have been taken from the web request.
-            # Note that there shouldn't be any values from the web request,
-            # because submits, successful and unsuccessful have been handled already above.
+            # historically, EditFieldRender performed a call to EditFieldValueGet
+            # this has been removed, therefore do not override a potential frontend value
+            if ( defined $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } && !$DynamicFieldConfig->{Readonly} ) {
+                my $IsFilled = $DynamicFieldBackendObject->ValueIsDifferent(
+                    DynamicFieldConfig => $DynamicFieldConfig,
+                    Value1             => $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} },
+                    Value2             => undef,
+                );
+
+                next DYNAMICFIELD if $IsFilled;
+            }
+
             if ( $DynamicFieldConfig->{ObjectType} eq 'Ticket' ) {
 
                 # Value is stored in the database from Ticket.

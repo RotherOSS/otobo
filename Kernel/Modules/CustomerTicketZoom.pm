@@ -1334,6 +1334,19 @@ sub Run {
     DYNAMICFIELD:
     for my $DynamicFieldConfig ( values $Self->{FollowUpDynamicField}->%* ) {
         next DYNAMICFIELD if !IsHashRefWithData($DynamicFieldConfig);
+
+        # historically, EditFieldRender performed a call to EditFieldValueGet
+        # this has been removed, therefore do not override a potential frontend value
+        if ( defined $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } && !$DynamicFieldConfig->{Readonly} ) {
+            my $IsFilled = $DynamicFieldBackendObject->ValueIsDifferent(
+                DynamicFieldConfig => $DynamicFieldConfig,
+                Value1             => $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} },
+                Value2             => undef,
+            );
+
+            next DYNAMICFIELD if $IsFilled;
+        }
+
         if ( $DynamicFieldConfig->{ObjectType} eq 'Ticket' ) {
 
             # Value is stored in the database from Ticket.
