@@ -47,7 +47,7 @@ $Self->Is(
 );
 
 $Self->False(
-    $ResponseObject->Header('Content-Security-Policy'),
+    scalar $ResponseObject->Header('Content-Security-Policy'),
     'Attachment() omits the sandbox Content-Security-Policy without Sandbox',
 );
 
