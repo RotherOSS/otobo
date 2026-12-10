@@ -104,6 +104,7 @@ sub Post {
         $Kernel::OM->Get('Kernel::Output::HTML::Layout')->FatalDie();
     }
 
+    my %HTMLLink;
     if ( $Self->{LinkHash} ) {
         for my $Key ( sort keys %{ $Self->{LinkHash} } ) {
             my $LinkSmall = $Self->{LinkHash}->{$Key};
@@ -118,9 +119,13 @@ sub Post {
                 }
             }
             $Link =~ s/ //g;
-            ${ $Param{Data} }
-                =~ s/\Q$Key\E/<a href=\"$Link\" target=\"_blank\" title=\"$Link\">$LinkSmall<\/a>/g;
+
+            $HTMLLink{$Key} = "<a href=\"$Link\" target=\"_blank\" title=\"$Link\">$LinkSmall<\/a>";
         }
+    }
+
+    if ( %HTMLLink ) {
+        ${ $Param{Data} } =~ s/(\[#+\d+\])/exists $HTMLLink{$1} ? $HTMLLink{$1} : $1/ge;
     }
 
     return $Param{Data};
