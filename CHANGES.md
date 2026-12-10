@@ -35,6 +35,7 @@
 - 2026-11-20 09:43:22 +0100 StatsRun.t fails because of uncleaned-up stats from Import.t (https://github.com/RotherOSS/otobo/issues/6464)
 - 2026-11-20 08:32:42 +0100 replace DB->Quote with Bind in K/S/Auth/DB.pm (https://github.com/RotherOSS/otobo/issues/6463)
 - 2026-11-19 12:23:24 +0100 [Security] Validate the ContentSearch parameter which could be used for an SQL injection by a malicious OTOBO administrator. Thanks to EZO Labs Security for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6456)
+- 2026-11-19 12:23:24 +0100 [Security] Allow only standard parameters in customer account creation. Thanks to EZO Labs Security for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6479)
 - 2026-11-18 16:38:41 +0100 Upgrade MIME-Tools to 5.422 (https://github.com/RotherOSS/otobo/issues/6445)
 - 2026-11-11 08:28:58 +0100 Backport Operator Fix to 10.1 (https://github.com/RotherOSS/otobo/issues/6410)
 - 2026-11-08 10:59:47 +0100 Update CPAN::Audit to 20261105.001 (https://github.com/RotherOSS/otobo/issues/6401)
