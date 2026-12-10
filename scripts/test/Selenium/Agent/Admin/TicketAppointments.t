@@ -66,12 +66,14 @@ $Selenium->RunTest(
                 note "Sleeping for $Seconds seconds...";
                 sleep 1;
 
-                my @TaskList = $SchedulerDBObject->TaskList();
+                # Ignore the concurrent user task, every login queues it to run 20 seconds later.
+                my @TaskList = grep { ( $_->{Name} // '' ) ne 'PluginAsynchronous::ConcurrentUser' } $SchedulerDBObject->TaskList();
 
                 last ACTIVESLEEP unless @TaskList;
             }
 
-            my @TaskList = $SchedulerDBObject->TaskList();
+            my @TaskList = grep { ( $_->{Name} // '' ) ne 'PluginAsynchronous::ConcurrentUser' } $SchedulerDBObject->TaskList();
+
             if (@TaskList) {
                 my $Tasks = $Kernel::OM->Get('Kernel::System::Main')->Dump(
                     \@TaskList,

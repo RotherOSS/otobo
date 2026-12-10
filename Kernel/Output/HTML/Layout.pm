@@ -2119,7 +2119,7 @@ sub Ascii2Html {
     ${$Text} =~ s/>/&gt;/g;
     ${$Text} =~ s/"/&quot;/g;
 
-    # text -> html format quoting
+    # text -> HTML format quoting
     if ( $Param{LinkFeature} ) {
         for my $Filter (@Filters) {
             $Text = $Filter->{Object}->Post(
@@ -2134,9 +2134,9 @@ sub Ascii2Html {
             NoObject     => 1,
             NoEmbed      => 1,
             NoSVG        => 1,
-            NoImg        => 1,
-            NoIntSrcLoad => 1,
-            NoExtSrcLoad => 1,
+            NoImg        => 0,       # as filters might add images
+            NoIntSrcLoad => 0,       # as filters might add images with internal source
+            NoExtSrcLoad => 0,       # as filters might add images with external source
             NoJavaScript => 1,
         );
 
