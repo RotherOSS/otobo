@@ -1,4 +1,55 @@
 
+# OTOBO 10.1.20 2026-12-10
+- 2026-12-10 13:27:12 +0100 [Security] Prevent XSS attacks via plain text emails. Thanks to wakefield.co for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6589)
+- 2026-12-10 09:40:54 +0100 Flaky TicketAppointments.t test adjustment (https://github.com/RotherOSS/otobo/issues/6597)
+- 2026-11-17 07:38:26 +0100 Translated using Weblate (German)
+- 2026-11-10 13:21:40 +0100 Translated using Weblate (Hungarian)
+- 2026-12-10 10:02:30 +0100 Adjust PicureUpload tests (https://github.com/RotherOSS/otobo/issues/6591)
+- 2026-12-10 10:02:30 +0100 Adjust Statistics tests (https://github.com/RotherOSS/otobo/issues/6593)
+- 2026-12-10 08:26:18 +0000 Update canvg to version 4.0.3 (https://github.com/RotherOSS/otobo/issues/6558) - in progress
+- 2026-12-09 17:09:44 +0100 [Security] Remove existing sessions upon (customer) user deactivation or password change. (https://github.com/RotherOSS/otobo/issues/6541)
+- 2026-12-09 16:07:15 +0100 [Security] Prevent JS injection in customer quick search results. Thanks to Francesco Berti and Edoardo Maniero for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6586)
+- 2026-12-09 15:46:02 +0100 [Security] Correctly check LinkTicket permissions in Processmanagement. Thanks to kta1kri for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6584)
+- 2026-11-24 11:10:12 +0100 Adjust calendar tests to new permission checks (https://github.com/RotherOSS/otobo/issues/6581)
+- 2026-12-09 14:45:52 +0100 Update Net::FTP with fix for CVE-2026-40558 (https://github.com/RotherOSS/otobo/issues/6578)
+- 2026-12-07 16:05:18 +0100 Add Bulk-Ticketlink Unit Test (https://github.com/RotherOSS/otobo/issues/6549) - in progress
+- 2026-12-09 09:58:13 +0100 [Security] Restrict appointment actions to calendar permissions. (https://github.com/RotherOSS/otobo/issues/6567)
+- 2026-11-24 11:19:04 +0100 [Security] Database queries now reject non-integer values for parameters "Limit" and "Start" before they are added to SQL. (https://github.com/RotherOSS/otobo/issues/6571)
+- 2026-11-24 10:49:45 +0100 [Security] Fixed SQL injection via ticket link keys in the link cleanup of ticket merges on MySQL/MariaDB. (https://github.com/RotherOSS/otobo/issues/6569)
+- 2026-12-08 09:47:48 +0100 [Security] Add challenge token checks and prevent path traversal for OTOBO admins in Admin SMIME functionality. (https://github.com/RotherOSS/otobo/issues/6555)
+- 2026-12-07 12:07:13 +0100 [Security] Prevent accessing articles of tickets without permission when using PostgreSQL 16+ by correctly validating article IDs. (https://github.com/RotherOSS/otobo/issues/6539)
+- 2026-11-24 09:25:55 +0000 [Security] Add challenge token checks to statistics write actions and improve time attribute handling. (https://github.com/RotherOSS/otobo/issues/6533)
+- 2026-12-08 14:30:10 +0100 Align the Action parsing of Installer and Migration with the other modules. (https://github.com/RotherOSS/otobo/issues/6562)
+- 2026-12-08 10:13:01 +0100 [Security] Prevent rendering of certain configs via template toolkit expressions available to OTOBO admins. (https://github.com/RotherOSS/otobo/issues/6414)
+- 2026-12-07 14:32:12 +0100 [Security] HTML-escape web links which can be configured by an OTOBO admin. (https://github.com/RotherOSS/otobo/issues/6413)
+- 2026-11-24 12:02:25 +0100 [Security] Sandbox attachments in PictureUpload and add no-sniff option. (https://github.com/RotherOSS/otobo/issues/6538)
+- 2026-12-07 09:20:13 +0100 [Security] Restrict challenge token check to the correct user type. (https://github.com/RotherOSS/otobo/issues/6528)
+- 2026-12-01 11:32:43 +0100 Script K/S/C/C/Dev/Tools/TranslationsUpdate.pm should edit .sopm when creating new language files (https://github.com/RotherOSS/otobo/issues/6521)
+- 2026-11-30 12:11:45 +0100 Issue #6514: Update PDF::API2 to 2.049 (https://github.com/RotherOSS/otobo/issues/6514)
+- 2026-11-26 13:53:53 +0100 Update CGI and URI in OTOBO 10.1.x (https://github.com/RotherOSS/otobo/issues/6506)
+- 2026-11-23 11:30:23 +0100 Issue #6459 agentticketcustomer dropdown (https://github.com/RotherOSS/otobo/issues/6478)
+- 2026-11-13 10:15:43 +0100 [Bugfix]   Changing expired password with 2FA (Two Factor Authentication) not possible for agents (https://github.com/RotherOSS/otobo/issues/6236)
+- 2026-11-20 19:13:29 +0100 [Enhanced] Warn when NO_BACKSLASH_ESCAPES is active in MySQL or MariaDB backend (https://github.com/RotherOSS/otobo/issues/6474)
+- 2026-11-19 11:58:23 +0100 AgentTicketCustomer customer user field saves wrong values (https://github.com/RotherOSS/otobo/issues/6459)
+- 2026-11-20 15:11:03 +0100 Selenium test Agent/DF/DynamicFieldDatabase.t fails to find element in queue field (https://github.com/RotherOSS/otobo/issues/6475)
+- 2026-11-20 09:43:22 +0100 StatsRun.t fails because of uncleaned-up stats from Import.t (https://github.com/RotherOSS/otobo/issues/6464)
+- 2026-11-20 08:32:42 +0100 replace DB->Quote with Bind in K/S/Auth/DB.pm (https://github.com/RotherOSS/otobo/issues/6463)
+- 2026-11-19 12:23:24 +0100 [Security] Validate the ContentSearch parameter which could be used for an SQL injection by a malicious OTOBO administrator. Thanks to EZO Labs Security for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6456)
+- 2026-11-18 16:38:41 +0100 Upgrade MIME-Tools to 5.422 (https://github.com/RotherOSS/otobo/issues/6445)
+- 2026-11-11 08:28:58 +0100 Backport Operator Fix to 10.1 (https://github.com/RotherOSS/otobo/issues/6410)
+- 2026-11-08 10:59:47 +0100 Update CPAN::Audit to 20261105.001 (https://github.com/RotherOSS/otobo/issues/6401)
+- 2026-11-03 09:10:57 +0100 [Bugfix]   JavaScript Selection Error in Browser Console (https://github.com/RotherOSS/otobo/issues/2792)
+- 2026-10-05 06:32:55 +0200 Translated using Weblate (Japanese)
+- 2026-10-24 12:10:41 +0200 Update Mozilla::CA to 20261020 (https://github.com/RotherOSS/otobo/issues/6314)
+- 2026-10-19 10:22:35 +0200 Update CPAN::Audit to 20261013.002 (https://github.com/RotherOSS/otobo/issues/6255)
+- 2026-10-12 11:40:36 +0200 [Security] Check permission regardless of subaction for EmailOutbound and Forward. (https://github.com/RotherOSS/otobo/issues/6220)
+- 2026-10-08 15:14:22 +0200 Improve error message wording in `Kernel/System/DynamicField/Backend.pm` (https://github.com/RotherOSS/otobo/issues/4639)
+- 2026-09-21 09:19:24 +0100 Placeholder avatar initials not displayed properly in CustomerInterface (https://github.com/RotherOSS/otobo/issues/6137)
+- 2026-09-22 17:52:18 +0200 [Bugfix]   Foreign key checks are not disabled  in Kernel::System::DB::new() (https://github.com/RotherOSS/otobo/issues/6151)
+- 2026-09-22 12:51:00 +0200 [Bugfix]   remove duplicate entries from kerberos nginx template (https://github.com/RotherOSS/otobo/issues/6148)
+- 2026-09-15 16:02:31 +0200 [Bugfix]   can't "cancel and close" AgentTicketMove (https://github.com/RotherOSS/otobo/issues/5510)
+
+
 # OTOBO 10.1.19 2026-09-16
 - 2026-09-15 13:47:22 +0200 update sample files (https://github.com/RotherOSS/otobo/issues/6128) - in progress
 - 2026-09-14 10:36:37 +0200 [Enhanced] prevent queue name enumeration in AgentTicketQueue module (https://github.com/RotherOSS/otobo/issues/6092)
@@ -2027,6 +2078,7 @@
 
 # OTOBO 10.0.0 beta1 2020-01-30
  - First official OTOBO release, yippie!
+
 
 
 
