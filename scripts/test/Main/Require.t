@@ -75,7 +75,7 @@ is(
     '%INC hash unchanged by invalid load',
 );
 
-for my $InvalidModule ( '../evil', 'Foo/Bar', 'Foo::Bar.pm', 'Foo;Bar', '::Foo', 'Foo::', 'Foo:Bar', "Foo\nBar" ) {
+for my $InvalidModule ( '../evil', 'Kernel/System/Valid', 'Foo/Bar', 'Foo::Bar.pm', 'Foo;Bar', '::Foo', 'Foo::', 'Foo:Bar', "Foo\nBar" ) {
     is(
         scalar $MainObject->Require( $InvalidModule, Silent => 1 ),
         undef,
