@@ -37,7 +37,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y-%M-%D';
     $Self->{DateInputFormat}     = '%Y-%M-%D';
     $Self->{DateInputFormatLong} = '%Y-%M-%D - %T';
-    $Self->{Completeness}        = 0.999851035304633;
+    $Self->{Completeness}        = 1;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -4682,6 +4682,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Az időpont nem található!',
+        'No permission!' => 'Nincs jogosultság!',
         'Never' => 'Soha',
         'Every Day' => 'Minden nap',
         'Every Week' => 'Minden héten',
@@ -4706,7 +4707,6 @@ sub Data {
         'after the appointment has been started' => 'miután az időpont elkezdődött',
         'before the appointment ends' => 'az időpont vége előtt',
         'after the appointment has been ended' => 'miután az időpont véget ért',
-        'No permission!' => 'Nincs jogosultság!',
         'Cannot delete ticket appointment!' => 'Nem lehet törölni a jegyidőpontot!',
         'No permissions!' => 'Nincsenek jogosultságok!',
 
@@ -5144,7 +5144,7 @@ sub Data {
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Hiba: Állítsa be az adatbázison az innodb_log_file_size értékét legalább %s MB méretűre (jelenleg: %s MB, ajánlott: %s MB). További információkért nézze meg a következőt: %s.',
         'Error: Please deactivate the SQL mode NO_BACKSLASH_ESCAPES in the database backend.OTOBO relies on the backslash as the escape character.' =>
-            '',
+            'Hiba: kapcsolja ki a NO_BACKSLASH_ESCAPES SQL-módot az adatbázis-háttérprogramban. Az OTOBO a fordított perjelet használja elfedési karakterként.',
 
         # Perl Module: Kernel/Modules/MigrateFromOTRS.pm
         'If you want to re-run the MigrateFromOTRS Tool, disable the SecureMode in the SysConfig.' =>

@@ -4683,6 +4683,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Termin nije pronađen!',
+        'No permission!' => 'Bez dozvole!',
         'Never' => 'Nikada',
         'Every Day' => 'Svaki dan',
         'Every Week' => 'Svake sedmice',
@@ -4707,7 +4708,6 @@ sub Data {
         'after the appointment has been started' => 'pošto termin započne',
         'before the appointment ends' => 'pre nego što se termin završi',
         'after the appointment has been ended' => 'pošto se termin završi',
-        'No permission!' => 'Bez dozvole!',
         'Cannot delete ticket appointment!' => 'Nije moguće obrisati termin tiketa!',
         'No permissions!' => 'Bez dozvole!',
 

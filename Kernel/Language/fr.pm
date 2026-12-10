@@ -4685,6 +4685,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Rendez-vous non trouvé !',
+        'No permission!' => 'Pas les droits !',
         'Never' => 'Jamais',
         'Every Day' => 'Chaque jour',
         'Every Week' => 'Chaque semaine',
@@ -4709,7 +4710,6 @@ sub Data {
         'after the appointment has been started' => 'après que le rendez-vous soit commencé',
         'before the appointment ends' => 'avant que le rendez-vous se termine',
         'after the appointment has been ended' => 'après que le rendez-vous soit terminé',
-        'No permission!' => 'Pas les droits !',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => 'Pas les droits !',
 
