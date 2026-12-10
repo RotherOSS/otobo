@@ -82,9 +82,9 @@ sub Run {
 
         # match with activity dialog entity id is needed
         if ( $ActivityDialogEntityID && $LayoutObject->{SessionSource} eq 'CustomerInterface' ) {
-            if ( $Field && $Field =~ m{ \A (?: Autocomplete (?: _Search )? ) _DynamicField_ ([A-Za-z0-9\-]*?) (_$ActivityDialogEntityID) (_[0-9]+){0,2} \z }xms ) {
-                $FieldName        = $1;        # remove either the prefix 'Autocomplete_DynamicField_' or the prefix 'Search_DynamicField_'
-                $IndexedFieldName = $1 . $3;
+            if ( $Field && $Field =~ m{ \A (?: Autocomplete (?: _Search )? ) _DynamicField_ ([A-Za-z0-9\-]+) (_$ActivityDialogEntityID) (_[0-9]+)? }xms ) {
+                $FieldName        = $1;                  # remove either the prefix 'Autocomplete_DynamicField_' or the prefix 'Search_DynamicField_'
+                $IndexedFieldName = $1 . ( $3 // '' );
                 $ProcessSuffix    = $2;
                 $Error            = 0;
             }
@@ -92,9 +92,9 @@ sub Run {
 
         # match without activity dialog entity id is needed
         else {
-            if ( $Field =~ m{ \A (?: Autocomplete (?: _Search )? ) _DynamicField_ ([A-Za-z0-9\-]*?) (_[0-9]+){0,2} \z }xms ) {
-                $FieldName        = $1;        # remove either the prefix 'Autocomplete_DynamicField_' or the prefix 'Search_DynamicField_'
-                $IndexedFieldName = $1 . $2;
+            if ( $Field =~ m{ \A (?: Autocomplete (?: _Search )? ) _DynamicField_ ([A-Za-z0-9\-]+) (_[0-9]+)? }xms ) {
+                $FieldName        = $1;                  # remove either the prefix 'Autocomplete_DynamicField_' or the prefix 'Search_DynamicField_'
+                $IndexedFieldName = $1 . ( $2 // '' );
                 $Error            = 0;
             }
         }
@@ -150,7 +150,17 @@ sub Run {
         Type => 'HiddenFields',
         Key  => $FormID,
     );
-    if ( !IsHashRefWithData($CachedVisibility) || !$CachedVisibility->{"DynamicField_$IndexedFieldName"} ) {
+    my $IsVisible = 0;
+    if ( IsHashRefWithData($CachedVisibility) ) {
+        if ( exists $CachedVisibility->{"DynamicField_$IndexedFieldName"} ) {
+            $IsVisible = $CachedVisibility->{"DynamicField_$IndexedFieldName"};
+        }
+        elsif ( exists $CachedVisibility->{"DynamicField_${FieldName}_Template"} ) {
+            $IsVisible = $CachedVisibility->{"DynamicField_${FieldName}_Template"};
+        }
+    }
+
+    if ( !$IsVisible ) {
         return $LayoutObject->JSONReply(
             Data => {
                 Success => 0,
