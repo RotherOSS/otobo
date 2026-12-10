@@ -5026,6 +5026,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '没有找到预约！',
+        'No permission!' => '没有权限！',
         'Never' => '永不',
         'Every Day' => '每天',
         'Every Week' => '每周',
@@ -5050,7 +5051,6 @@ sub Data {
         'after the appointment has been started' => '在预约开始后',
         'before the appointment ends' => '在预约结束前',
         'after the appointment has been ended' => '在预约结束后',
-        'No permission!' => '没有权限！',
         'Cannot delete ticket appointment!' => '不能删除工单预约！',
         'No permissions!' => '没有权限！',
 
