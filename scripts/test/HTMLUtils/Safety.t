@@ -323,7 +323,7 @@ You should be able to continue reading these lessons, however.
 </center>',
         Result => {
             Output => '<center>
-<img """>"&gt;
+<img>"&gt;
 </center>',
             Replace => 0,    # changes from HTML::Parser are not reported
         },
