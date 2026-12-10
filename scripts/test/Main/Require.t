@@ -75,4 +75,24 @@ is(
     '%INC hash unchanged by invalid load',
 );
 
+for my $InvalidModule ( '../evil', 'Foo/Bar', 'Foo::Bar.pm', 'Foo;Bar', '::Foo', 'Foo::', 'Foo:Bar', "Foo\nBar" ) {
+    is(
+        scalar $MainObject->Require( $InvalidModule, Silent => 1 ),
+        undef,
+        "Invalid module name '$InvalidModule' is rejected",
+    );
+}
+
+is(
+    \%INC,
+    \%OldINC,
+    '%INC hash unchanged by invalid module names',
+);
+
+is(
+    scalar $MainObject->Require( '', Silent => 1 ),
+    undef,
+    'Empty module name is rejected',
+);
+
 done_testing;

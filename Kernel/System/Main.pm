@@ -109,6 +109,19 @@ sub Require {
         return;
     }
 
+    # only accept plain package names, as the name is turned into a file path for require
+    if ( $Module !~ m{\A[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z0-9_]+)*\z} ) {
+        if ( !$Param{Silent} ) {
+            $Kernel::OM->Get('Kernel::System::Log')->Log(
+                Caller   => 1,
+                Priority => 'error',
+                Message  => "Invalid module name '$Module'!",
+            );
+        }
+
+        return;
+    }
+
     eval {
         my $FileName = "$Module.pm" =~ s{::}{/}smxgr;
         require $FileName;
