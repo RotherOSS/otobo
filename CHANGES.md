@@ -52,6 +52,7 @@
 - 2026-11-20 10:33:00 +0100 [Enhanced] Warning "Argument contains empty address" for customer users with an empty or invalid email address (https://github.com/RotherOSS/otobo/issues/6372) - in progress
 - 2026-11-20 08:32:42 +0100 replace DB->Quote with Bind in K/S/Auth/DB.pm (https://github.com/RotherOSS/otobo/issues/6463)
 - 2026-11-19 12:23:24 +0100 [Security] Validate the ContentSearch parameter which could be used for an SQL injection by a malicious OTOBO administrator. Thanks to EZO Labs Security for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6456)
+- 2026-11-19 12:23:24 +0100 [Security] Allow only standard parameters in customer account creation. Thanks to EZO Labs Security for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6479)
 - 2026-11-19 15:42:31 +0800 Daemon modules accept invalid NodeID values (https://github.com/RotherOSS/otobo/issues/6455)
 - 2026-11-19 15:39:44 +0800 Daemon module SyncWithS3 reinstalls all packages in every cycle (https://github.com/RotherOSS/otobo/issues/6454)
 - 2026-11-19 15:37:58 +0800 SyncWithS3() never removes discarded user specific settings from the nodes (https://github.com/RotherOSS/otobo/issues/6453)
