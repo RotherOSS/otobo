@@ -4366,6 +4366,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '予約が見つかりません！',
+        'No permission!' => '権限がない!',
         'Never' => 'なし',
         'Every Day' => '毎日',
         'Every Week' => '毎週',
@@ -4390,7 +4391,6 @@ sub Data {
         'after the appointment has been started' => '予定の開始後',
         'before the appointment ends' => '予定の終了前',
         'after the appointment has been ended' => '予定の終了後',
-        'No permission!' => '権限がない!',
         'Cannot delete ticket appointment!' => 'チケット予約を削除できません！',
         'No permissions!' => '権限がない!',
 

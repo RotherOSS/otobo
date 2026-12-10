@@ -4229,7 +4229,7 @@ sub Data {
         # Perl Module: Kernel/Modules/AdminRegistration.pm
         'Production' => 'Produktív',
         'Test' => 'Teszt',
-        'Training' => 'Oktatás',
+        'Training' => 'Képzés',
         'Development' => 'Fejlesztés',
 
         # Perl Module: Kernel/Modules/AdminRole.pm
@@ -4368,6 +4368,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Az időpont nem található!',
+        'No permission!' => 'Nincs jogosultság!',
         'Never' => 'Soha',
         'Every Day' => 'Minden nap',
         'Every Week' => 'Minden héten',
@@ -4392,7 +4393,6 @@ sub Data {
         'after the appointment has been started' => 'miután az időpont elkezdődött',
         'before the appointment ends' => 'az időpont vége előtt',
         'after the appointment has been ended' => 'miután az időpont véget ért',
-        'No permission!' => 'Nincs jogosultság!',
         'Cannot delete ticket appointment!' => 'Nem lehet törölni a jegyidőpontot!',
         'No permissions!' => 'Nincsenek jogosultságok!',
 

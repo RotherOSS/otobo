@@ -4363,6 +4363,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '약속을 찾을 수 없습니다!',
+        'No permission!' => '비허가!',
         'Never' => '절대로',
         'Every Day' => '매일',
         'Every Week' => '매주',
@@ -4387,7 +4388,6 @@ sub Data {
         'after the appointment has been started' => '약속이 시작된 후',
         'before the appointment ends' => '약속이 끝나기 전에',
         'after the appointment has been ended' => '약속이 끝난 후',
-        'No permission!' => '비허가!',
         'Cannot delete ticket appointment!' => '티켓 예약을 삭제할 수 없습니다!',
         'No permissions!' => '비허가!',
 

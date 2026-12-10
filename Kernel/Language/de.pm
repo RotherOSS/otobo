@@ -4363,6 +4363,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Termin wurde nicht gefunden!',
+        'No permission!' => 'Keine Berechtigung!',
         'Never' => 'Niemals',
         'Every Day' => 'Jeden Tag',
         'Every Week' => 'Jede Woche',
@@ -4387,7 +4388,6 @@ sub Data {
         'after the appointment has been started' => 'nachdem der Termin begonnen hat',
         'before the appointment ends' => 'bevor der Termin endet',
         'after the appointment has been ended' => 'nachdem der Termin geendet hat',
-        'No permission!' => 'Keine Berechtigung!',
         'Cannot delete ticket appointment!' => 'Ticket-Termin konnte nicht gelöscht werden!',
         'No permissions!' => 'Keine Berechtigung!',
 
@@ -6576,7 +6576,7 @@ Ihr Helpdesk-Team
             'Erlaubt das Hinzufügen von Notizen durch den Ticketverantwortlichen im Agenten-Interface. Kann durch Ticket::Frontend::NeedAccountedTime überschrieben werden.',
         'Allows agents to exchange the axis of a stat if they generate one.' =>
             'Erlaubt Agenten die Achsen einer Statistik zu tauschen, wenn sie eine Statistik generieren.',
-        'Allows agents to generate individual-related stats.' => 'Erlaubt Agenten eine individuelle Statistik zu generieren.',
+        'Allows agents to generate individual-related stats.' => 'Erlaubt Agenten eine personenbezogene Statistik zu generieren.',
         'Allows choosing between showing the attachments of a ticket in the browser (inline) or just make them downloadable (attachment).' =>
             'Ermöglicht die Wahl zwischen der Anzeige der Anhänge eines Tickets im Browser (Inline) oder bietet sie einfach nur zum Herunterladen an (Anhang).',
         'Allows choosing the next compose state for customer tickets in the customer interface.' =>

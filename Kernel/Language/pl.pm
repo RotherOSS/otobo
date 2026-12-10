@@ -4367,6 +4367,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Wydarzenie nie odnalezione!',
+        'No permission!' => 'Brak uprawnień!',
         'Never' => 'Nigdy',
         'Every Day' => 'Codziennie',
         'Every Week' => 'Co tydzeń',
@@ -4391,7 +4392,6 @@ sub Data {
         'after the appointment has been started' => 'po rozpoczęciu wydarzeniu',
         'before the appointment ends' => 'przed zakończeniem wydarzenia',
         'after the appointment has been ended' => 'po zakończeniu wydarzenia',
-        'No permission!' => 'Brak uprawnień!',
         'Cannot delete ticket appointment!' => 'Nie można usunąć wydarzenia dla zgłoszenia!',
         'No permissions!' => 'Brak uprawnień!',
 

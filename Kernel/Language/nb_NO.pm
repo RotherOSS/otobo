@@ -4371,6 +4371,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Finner ikke avtale!',
+        'No permission!' => 'Ingen tillatelse!',
         'Never' => 'Aldri',
         'Every Day' => 'Hver dag',
         'Every Week' => 'Hver uke',
@@ -4395,7 +4396,6 @@ sub Data {
         'after the appointment has been started' => 'etter at avtalen har begynt',
         'before the appointment ends' => 'før avtalen slutter',
         'after the appointment has been ended' => 'etter at avtalen er slutt',
-        'No permission!' => 'Ingen tillatelse!',
         'Cannot delete ticket appointment!' => 'Kan ikke slette saksavtale!',
         'No permissions!' => 'Ingen tillatelser!',
 
