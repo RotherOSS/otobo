@@ -1131,7 +1131,8 @@ sub Safety {
     my $DefaultAttributeHandler = sub {
         my ( undef, undef, $AttrName, $AttrValue ) = @_;
 
-        # TODO: disregard strange attribute names like '-st\0range'
+        # only accept basic attribute names
+        return () unless $AttrName =~ m/^[a-zA-Z0-9\-_:]*$/;
 
         if ( $Param{NoJavaScript} ) {
 

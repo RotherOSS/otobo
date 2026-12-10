@@ -2115,6 +2115,20 @@ sub Ascii2Html {
                 Data   => $Text,
             );
         }
+
+        my %Safe = $Kernel::OM->Get('Kernel::System::HTMLUtils')->Safety(
+            String       => $Text,
+            NoApplet     => 1,
+            NoObject     => 1,
+            NoEmbed      => 1,
+            NoSVG        => 1,
+            NoImg        => 1,
+            NoIntSrcLoad => 1,
+            NoExtSrcLoad => 1,
+            NoJavaScript => 1,
+        );
+
+        $Text = $Safe{String};
     }
 
     if ( $Param{HTMLResultMode} ) {
