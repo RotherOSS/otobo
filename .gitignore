@@ -1,4 +1,3 @@
-.gitconfig
 var/log/error_log
 var/log/ssl_request_log
 .project
@@ -14,12 +13,16 @@ var/log/ssl_request_log
 .vscode
 .vim*
 
+# related to git
+.gitconfig
+.githooks
+git-*.txt
+
 # files that might be generated during development
 build.log
 otobo.iml
 *.out
 *.err
-git-*.txt
 tmp-cpan-lib
 
 # Editor swap files
