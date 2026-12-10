@@ -26,6 +26,7 @@ use Test2::V0;
 
 # OTOBO modules
 use Kernel::System::UnitTest::RegisterOM;    # set up $Kernel::OM
+use Kernel::System::UnitTest::Diff qw(TextEqOrDiff);
 
 # get HTMLUtils object
 my $HTMLUtilsObject = $Kernel::OM->Get('Kernel::System::HTMLUtils');
@@ -249,6 +250,34 @@ You should be able to continue reading these lessons, however.
             Replace => 0,    # changes from HTML::Parser are not reported
         },
         Name => 'script/src tag',
+        Line => __LINE__,
+    },
+    {
+        Input  => q{CVE-2016-8655 <img border="0" src="mitre/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+        Result => {
+            Output  => q{CVE-2016-8655 <img border="0" src="mitre/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+            Replace => 0,
+        },
+        Name => 'img tag with a relative src',
+        Line => __LINE__,
+    },
+    {
+        Input  => q{CVE-2016-8655 <img border="0" src="http://otobo.io/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+        Result => {
+            Output  => q{CVE-2016-8655 },
+            Replace => 1,
+        },
+        Name => 'img tag with a external src',
+        Line => __LINE__,
+    },
+    {
+        Input =>
+            q{CVE-2016-8655 <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-8655" target="_blank"><img border="0" src="https://cve.mitre.org/favicon.ico"  alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655"/></a>},
+        Result => {
+            Output  => q{CVE-2016-8655 <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-8655" target="_blank"></a>},
+            Replace => 1,
+        },
+        Name => 'img tag showing an icon, within a link',
         Line => __LINE__,
     },
     {
@@ -933,7 +962,7 @@ for my $Test (@TestsWithDefaultConfig) {
         else {
             ok( !$Result{Replace}, 'not replaced', );
         }
-        is( $Result{String}, $Test->{Result}->{Output}, 'output' );
+        TextEqOrDiff( $Result{String}, $Test->{Result}->{Output}, 'output' );
     };
 }
 
@@ -1166,7 +1195,7 @@ You should be able to continue reading these lessons, however.
         Line => __LINE__,
     },
     {
-        Name   => 'stype with remote background image protocol-relative URL, NoExtSrcLoad',
+        Name   => 'style with remote background image protocol-relative URL, NoExtSrcLoad',
         Input  => '<a href="localhost" style="background-image:url(//localhost:8000/css-background)">localhost</a>',
         Config => {
             NoExtSrcLoad => 1,
@@ -1334,7 +1363,7 @@ for my $Test (@TestsWithExplicitConfig) {
         else {
             ok( !$Result{Replace}, 'not replaced', );
         }
-        is( $Result{String}, $Test->{Result}->{Output}, 'output' );
+        TextEqOrDiff( $Result{String}, $Test->{Result}->{Output}, 'output' );
     };
 }
 
