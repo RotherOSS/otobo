@@ -243,16 +243,37 @@ $Selenium->RunTest(
             "\$('#GraphWidgetLink10$TestStatID-Stats').find('.TriggerTooltip').click();"
         );
 
+        # Capture the temporary download link, which is removed right after being clicked.
+        $Selenium->execute_script(q{
+            window.CapturedDownload = null;
+            document.addEventListener('click', function (Event) {
+                var Link = Event.target;
+                if (Link.href && Link.href.indexOf('data:image/png') === 0) {
+                    Event.preventDefault(); // suppress the actual download
+                    window.CapturedDownload = { href: Link.href, filename: Link.download };
+                }
+            }, true);
+        });
+
         $Selenium->find_element( "#GraphWidgetLink10$TestStatID-Stats a[download=\"$HashRef->{Title}\.png\"]", "css" )
             ->click();
 
-        # Check if href is created.
-        $Self->Is(
+        # PNG rendering is asynchronous.
+        $Selenium->WaitFor(
+            JavaScript => 'return window.CapturedDownload !== null;',
+        );
+
+        $Self->True(
             $Selenium->execute_script(
-                "return \$('#GraphWidgetLink10$TestStatID-Stats a[href*=\"data:image\/png\"]').length;"
+                q{return window.CapturedDownload.href.indexOf('data:image/png;base64,') === 0;}
             ),
-            1,
-            "Download link for png exists"
+            "PNG data URL was generated",
+        );
+
+        $Self->Is(
+            $Selenium->execute_script('return window.CapturedDownload.filename;'),
+            "$HashRef->{Title}.png",
+            "PNG download has the expected file name",
         );
 
         # Delete test stat.
