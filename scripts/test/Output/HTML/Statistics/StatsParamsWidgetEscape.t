@@ -119,4 +119,4 @@ $Self->True(
     'TimeRelativeUpcomingCount: img markup is HTML-escaped',
 );
 
-1;
+$Self->DoneTesting();
