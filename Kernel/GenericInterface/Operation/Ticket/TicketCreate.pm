@@ -416,6 +416,12 @@ sub Run {
         }
     }
 
+    # customers may only create tickets for themselves
+    if ( $UserType eq 'Customer' ) {
+        $Ticket->{CustomerUser} = $PermissionUserID;
+        delete $Ticket->{CustomerID};
+    }
+
     # check Ticket attribute values
     my $TicketCheck = $Self->_CheckTicket( Ticket => $Ticket );
 
@@ -435,6 +441,26 @@ sub Run {
             ErrorCode    => 'TicketCreate.AccessDenied',
             ErrorMessage => "TicketCreate: Can not create tickets in given Queue or QueueID!",
         );
+    }
+
+    # agent related ticket attributes must not be set by customers
+    if ( $UserType eq 'Customer' ) {
+        FIELD:
+        for my $Field (qw(Owner OwnerID Responsible ResponsibleID Lock LockID)) {
+            next FIELD unless IsStringWithData( $Ticket->{$Field} );
+
+            return $Self->ReturnError(
+                ErrorCode    => 'TicketCreate.InvalidParameter',
+                ErrorMessage => "TicketCreate: Ticket->$Field parameter is not allowed for customers!",
+            );
+        }
+
+        if ( IsHashRefWithData( $Ticket->{PendingTime} ) ) {
+            return $Self->ReturnError(
+                ErrorCode    => 'TicketCreate.InvalidParameter',
+                ErrorMessage => 'TicketCreate: Ticket->PendingTime parameter is not allowed for customers!',
+            );
+        }
     }
 
     # isolate Article parameter
@@ -485,6 +511,15 @@ sub Run {
     }
     if ( !$Article->{HistoryComment} ) {
         $Article->{HistoryComment} = $Self->{Config}->{HistoryComment} || '';
+    }
+
+    # customers may only create customer articles, sent by themselves
+    if ( $UserType eq 'Customer' ) {
+        delete $Article->@{qw(SenderTypeID Cc Bcc)};
+
+        $Article->{SenderType}           = 'customer';
+        $Article->{IsVisibleForCustomer} = 1;
+        $Article->{From}                 = $Self->_CustomerUserFrom( CustomerUserLogin => $PermissionUserID );
     }
 
     # check Article attribute values

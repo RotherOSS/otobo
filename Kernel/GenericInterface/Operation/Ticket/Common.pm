@@ -1518,6 +1518,32 @@ sub _ValidateUser {
     return 1;
 }
 
+=head2 _CustomerUserFrom()
+
+builds the article sender address of an authenticated customer user.
+Falls back to the customer user login when no email address is available.
+
+    my $From = $CommonObject->_CustomerUserFrom(
+        CustomerUserLogin => 'some customer',
+    );
+
+    returns
+    $From = '"Jane Doe" <jane.doe@example.com>';
+
+=cut
+
+sub _CustomerUserFrom {
+    my ( $Self, %Param ) = @_;
+
+    my %CustomerUserData = $Kernel::OM->Get('Kernel::System::CustomerUser')->CustomerUserDataGet(
+        User => $Param{CustomerUserLogin},
+    );
+
+    return $Param{CustomerUserLogin}    unless $CustomerUserData{UserEmail};
+    return $CustomerUserData{UserEmail} unless $CustomerUserData{UserFullname};
+    return qq{"$CustomerUserData{UserFullname}" <$CustomerUserData{UserEmail}>};
+}
+
 =end Internal:
 
 =cut
