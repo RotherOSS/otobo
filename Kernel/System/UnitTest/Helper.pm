@@ -579,6 +579,12 @@ sub CustomCodeActivate {
 
     die "Need 'Code'" unless defined $Content;
 
+    # Identifier is only a file name suffix. Slashes would write outside Kernel/Config/Files.
+    $Identifier =~ s{[\\/]}{}g;
+    $Identifier =~ s{\0}{}g;
+
+    die "Need 'Identifier'" unless length $Identifier;
+
     my $PackageName = join '', 'ZZZZUnitTest', $Identifier;
 
     if ( $Self->{S3Active} ) {
@@ -595,8 +601,15 @@ sub CustomCodeActivate {
     else {
 
         # write the files, expecting the relevant services use the same file system
-        my $Home     = $Kernel::OM->Get('Kernel::Config')->Get('Home');
-        my $FileName = "$Home/Kernel/Config/Files/$PackageName.pm";
+        my $Home      = $Kernel::OM->Get('Kernel::Config')->Get('Home');
+        my $Directory = "$Home/Kernel/Config/Files";
+        my $FileName  = "$Directory/$PackageName.pm";
+
+        my $FileDirectory = $FileName;
+        $FileDirectory =~ s{/[^/]+\z}{};
+
+        die "Could not write $FileName" if $FileDirectory ne $Directory;
+
         $Kernel::OM->Get('Kernel::System::Main')->FileWrite(
             Location => $FileName,
             Mode     => 'utf8',
@@ -666,13 +679,18 @@ sub UseTmpArticleDir {
         last TRY;
     }
 
+    # ArticleStorageFS no longer creates the configured ArticleDataDir itself
+    mkdir $TmpArticleDir, 0770    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
+        or die "Could not create $TmpArticleDir: $!";
+
+    # remember the dir right away, so that it is removed on cleanup
+    $Self->{TmpArticleDir} = $TmpArticleDir;
+
     $Self->ConfigSettingChange(
         Valid => 1,
         Key   => 'Ticket::Article::Backend::MIMEBase::ArticleDataDir',
         Value => $TmpArticleDir,
     );
-
-    $Self->{TmpArticleDir} = $TmpArticleDir;
 
     return 1;
 }
