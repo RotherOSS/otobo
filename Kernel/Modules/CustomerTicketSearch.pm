@@ -66,7 +66,7 @@ sub Run {
     # get backend object
     my $BackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
 
-    # reduce the dynamic fields to only the ones that are desinged for customer interface
+    # reduce the dynamic fields to only the ones that are designed for customer interface
     my @CustomerDynamicFields;
     DYNAMICFIELD:
     for my $DynamicFieldConfig ( @{$DynamicField} ) {
@@ -580,7 +580,7 @@ sub Run {
                 FieldFilter => $Config->{SearchCSVDynamicField} || {},
             );
 
-            # reduce the dynamic fields to only the ones that are desinged for customer interface
+            # reduce the dynamic fields to only the ones that are designed for customer interface
             my @CSVCustomerDynamicFields;
             DYNAMICFIELD:
             for my $DynamicFieldConfig ( @{$CSVDynamicField} ) {
@@ -1076,7 +1076,7 @@ sub Run {
             FieldFilter => $Config->{SearchOverviewDynamicField} || {},
         );
 
-        # reduce the dynamic fields to only the ones that are desinged for customer interface
+        # reduce the dynamic fields to only the ones that are designed for customer interface
         my @OverviewCustomerDynamicFields;
         DYNAMICFIELD:
         for my $DynamicFieldConfig ( @{$OverviewDynamicField} ) {
@@ -1221,7 +1221,7 @@ sub Run {
                 FieldFilter => $DynamicFieldFilter || {},
             );
 
-            # reduce the dynamic fields to only the ones that are desinged for customer interface
+            # reduce the dynamic fields to only the ones that are designed for customer interface
             my @CustomerDynamicFields;
             DYNAMICFIELD:
             for my $DynamicFieldConfig ( @{$DynamicField} ) {
@@ -1876,7 +1876,7 @@ sub MaskForm {
     # get backend object
     my $BackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
 
-    # reduce the dynamic fields to only the ones that are desinged for customer interface
+    # reduce the dynamic fields to only the ones that are designed for customer interface
     my @CustomerDynamicFields;
     DYNAMICFIELD:
     for my $DynamicFieldConfig ( @{$DynamicField} ) {
