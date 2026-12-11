@@ -140,6 +140,11 @@ my $TicketID = $Kernel::OM->Get('Kernel::System::Ticket')->TicketCreate(
 ok( $TicketID, 'Ticket creation successful' );
 
 # create article
+# The body contains two code points as surrogate pairs.
+# The combined UTF-8 characters will be passed to Elasticsearch
+#    🌨 - U+1F328 - F0 9F 8C A8 - CLOUD WITH SNOW         Surrogate: U+0D83C - ED A0 BC ED + U+0DF28 - ED BC A8
+#    🌪 - U+1F32A - F0 9F 8C AA - CLOUD WITH TORNADO      Surrogate: U+0D83C - ED A0 BC ED + U+0DF2A - ED BC AA
+my $TwoClouds = qq{\N{U+D83C}\N{U+DF28}\N{U+D83C}\N{U+DF2A}};
 my $ArticleID = $ArticleBackendObject->ArticleCreate(
     TicketID             => $TicketID,
     SenderType           => 'agent',
@@ -147,7 +152,7 @@ my $ArticleID = $ArticleBackendObject->ArticleCreate(
     From                 => 'Agent Some Agent Some Agent <email@example.com>',
     To                   => 'Customer A <customer-a@example.com>',
     Subject              => 'TestArticleSubject' . $RandomID,
-    Body                 => 'A text for the body, Title äöüßÄÖÜ€ис, deoxyribonucleicacid',
+    Body                 => "A text for the body, Title äöüßÄÖÜ€ис, deoxyribonucleicacid, stormy weather: $TwoClouds",
     ContentType          => 'text/plain; charset=ISO-8859-15',
     HistoryType          => 'AddNote',
     HistoryComment       => 'first article',
@@ -183,31 +188,50 @@ $ArticleBackendObject->EventHandlerTransaction();
 sleep 1;
 
 # search by article body
-my $Result = $ESObject->TicketSearch(
-    Result     => 'ARRAY',
-    UserID     => $UserID,
-    Fulltext   => 'deoxyribonucleicacid',
-    Permission => 'ro',
-    Limit      => 100,
-);
-my @BodySearchTicketIDs = $Result->{Data}->@*;
+{
+    my $Result = $ESObject->TicketSearch(
+        Result     => 'ARRAY',
+        UserID     => $UserID,
+        Fulltext   => 'deoxyribonucleicacid',
+        Permission => 'ro',
+        Limit      => 100,
+    );
+    my @BodySearchTicketIDs = $Result->{Data}->@*;
 
-my $TicketIDFound = any { $_ == $TicketID } @BodySearchTicketIDs;
-ok( $TicketIDFound, 'Search for article body successful' );
+    my $TicketIDFound = any { $_ == $TicketID } @BodySearchTicketIDs;
+    ok( $TicketIDFound, 'Search for article body successful' );
+}
+
+# search for clouds in article body
+{
+    my $Result = $ESObject->TicketSearch(
+        Result     => 'ARRAY',
+        UserID     => $UserID,
+        Fulltext   => '🌨 🌪',     # not sure why the two code points must be separated by a space
+        Permission => 'ro',
+        Limit      => 100,
+    );
+    my @BodySearchTicketIDs = $Result->{Data}->@*;
+
+    my $TicketIDFound = any { $_ == $TicketID } @BodySearchTicketIDs;
+    ok( $TicketIDFound, 'Search for clouds in article body successful' );
+}
 
 # search by attachment content
-$Result = $ESObject->TicketSearch(
-    Result     => 'ARRAY',
-    UserID     => $UserID,
-    Fulltext   => 'xylophone',
-    Permission => 'ro',
-    Limit      => 100,
-);
+{
+    my $Result = $ESObject->TicketSearch(
+        Result     => 'ARRAY',
+        UserID     => $UserID,
+        Fulltext   => 'xylophone',
+        Permission => 'ro',
+        Limit      => 100,
+    );
 
-my @AttachmentContentSearchTicketIDs = $Result->{Data}->@*;
+    my @AttachmentContentSearchTicketIDs = $Result->{Data}->@*;
 
-$TicketIDFound = any { $_ == $TicketID } @AttachmentContentSearchTicketIDs;
-ok( $TicketIDFound, 'Search for attachment content successful' );
+    my $TicketIDFound = any { $_ == $TicketID } @AttachmentContentSearchTicketIDs;
+    ok( $TicketIDFound, 'Search for attachment content successful' );
+}
 
 # no results are expected when the search string is not in the ticket
 {
@@ -243,7 +267,7 @@ my @DeleteTicketIDs = $ESObject->TicketSearch(
     Permission => 'ro',
     Limit      => 100,
 );
-$TicketIDFound = any { $_ == $TicketID } @DeleteTicketIDs;
+my $TicketIDFound = any { $_ == $TicketID } @DeleteTicketIDs;
 ok( !$TicketIDFound, 'Verification of ticket deletion successful' );
 
 done_testing;
