@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2026-11-23 16:33+0000\n"
-"PO-Revision-Date: 2026-12-10 11:48+0000\n"
+"PO-Revision-Date: 2026-12-11 23:00+0000\n"
 "Last-Translator: Balázs Úr <balazs@urbalazs.hu>\n"
 "Language-Team: Hungarian <http://translate.otobo.org/projects/otobo-11-1/"
 "otobo/hu/>\n"
@@ -1643,7 +1643,8 @@ msgstr "csak olvasás"
 #. Template: AdminCustomerGroup
 msgid "Read only access to the ticket in this group/queue."
 msgstr ""
-"Csak olvasható hozzáférés ebben a csoportban/várólistában lévő jegyekhez."
+"Csak olvasható hozzáférés ebben a csoportban vagy várólistában lévő "
+"jegyekhez."
 
 #. Template: AdminCustomerGroup
 msgid "rw"
@@ -6661,7 +6662,7 @@ msgstr "Fájleltérések ezzel a fájllal: %s"
 
 #. Template: AdminPerformanceLog
 msgid "Performance Log"
-msgstr "Teljesítmény napló"
+msgstr "Teljesítménynapló"
 
 #. Template: AdminPerformanceLog
 msgid "Range"
@@ -11128,7 +11129,7 @@ msgstr ""
 
 #. Template: AgentStatisticsReportsEdit
 msgid "Times are in the system timezone."
-msgstr "Az idők a rendszer időzónában vannak."
+msgstr "Az idők a rendszer időzónájában vannak."
 
 #. Template: AgentStatisticsReportsEdit
 msgid "Last automatic generation time"
@@ -36949,7 +36950,7 @@ msgstr "megfordítás"
 
 #. SysConfig
 msgid "stats"
-msgstr "statisztikák"
+msgstr "stats"
 
 #~ msgid "Reset this setting to its default value."
 #~ msgstr "A beállítás visszaállítása az alapértelmezett értékére."
