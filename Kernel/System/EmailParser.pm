@@ -53,7 +53,7 @@ can be used directly without using the object manager.
 
 When the parameter C<Email> is passed then the passed email is parsed. The parsed mail
 can then be accessed via the various accessor methods. The email is passed e.g. in C<Kernel::System::PostMaster::new()>
-as a reference of to an array of strings. In this case the lines must keep their trailing newlines.
+as a reference to an array of strings. In this case the lines must keep their trailing newlines.
 
     use Kernel::System::EmailParser;
 
@@ -111,9 +111,6 @@ sub new {
         my $StringRef;
         if ( ref $Param{Email} eq 'SCALAR' ) {
             $StringRef = $Param{Email};
-            $Param{Email} = [
-                map { $_ . "\n" } split /\n/, $Param{Email}->$*
-            ];
         }
 
         # check if Email is a plain string
@@ -121,7 +118,7 @@ sub new {
             $StringRef = \$Param{Email};
         }
 
-        # $Param{Email} is arrayref
+        # $Param{Email} is arrayref, trailing newlines are expected
         else {
             my $String = join '', $Param{Email}->@*;
             $StringRef = \$String;
