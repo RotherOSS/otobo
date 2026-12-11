@@ -10,7 +10,7 @@ name: 'DockerImageUpdateAll'
 # For each supported releas branch only the last three patch level releases are checked.
 # Note that the list of release tags must be updated when there are new patch level releases.
 
-# As of 2026-10-26 the current patch releases are: rel-10_1_20, rel-11_0_19, and rel-11_1_1
+# As of 2026-10-26 the current patch releases are: rel-10_1_20, rel-11_0_19, and rel-11_1_2
 
 on:
 
@@ -45,6 +45,7 @@ jobs:
       otobo_web_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_web_devel_rel_11_0 }}
 
       otobo_web_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_web_rel_11_1_1 }}
+      otobo_web_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_web_rel_11_1_2 }}
       otobo_web_latest_11_1: ${{ steps.collect_summary.outputs.otobo_web_latest_11_1 }}
       otobo_web_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_web_devel_rel_11_1 }}
 
@@ -62,6 +63,7 @@ jobs:
       otobo_elasticsearch_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_elasticsearch_devel_rel_11_0 }}
 
       otobo_elasticsearch_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_1_1 }}
+      otobo_elasticsearch_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_1_2 }}
       otobo_elasticsearch_latest_11_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_latest_11_1 }}
       otobo_elasticsearch_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_devel_rel_11_1 }}
 
@@ -79,6 +81,7 @@ jobs:
       otobo_nginx_webproxy_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_devel_rel_11_0 }}
 
       otobo_nginx_webproxy_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_1_1 }}
+      otobo_nginx_webproxy_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_1_2 }}
       otobo_nginx_webproxy_latest_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_latest_11_1 }}
       otobo_nginx_webproxy_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_devel_rel_11_1 }}
 
@@ -96,6 +99,7 @@ jobs:
       otobo_nginx_kerberos_webproxy_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_devel_rel_11_0 }}
 
       otobo_nginx_kerberos_webproxy_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_1_1 }}
+      otobo_nginx_kerberos_webproxy_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_1_2 }}
       otobo_nginx_kerberos_webproxy_latest_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_latest_11_1 }}
       otobo_nginx_kerberos_webproxy_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_devel_rel_11_1 }}
 
@@ -113,6 +117,7 @@ jobs:
       otobo_selenium_chrome_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_devel_rel_11_0 }}
 
       otobo_selenium_chrome_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_1_1 }}
+      otobo_selenium_chrome_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_1_2 }}
       otobo_selenium_chrome_latest_11_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_latest_11_1 }}
       otobo_selenium_chrome_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_devel_rel_11_1 }}
 
@@ -141,7 +146,7 @@ jobs:
             patch:      'rel-11_0_19'
           -
             docker_tag: 'latest-11_1'
-            patch:      'rel-11_1_1'
+            patch:      'rel-11_1_2'
 
           # the devel images are based on the HEAD of the branches
           -
@@ -156,7 +161,7 @@ jobs:
 
           # web
           # web uses different base images in different releases.
-          # The base image perl:5.44-slim-trixie is used in OTOBO 11.1. This is the default.
+          # The base image perl:5.44-slim-trixie is used since OTOBO 11.1.1. This is the default.
           # the base image perl:5.44-bookworm is used since rel-10_1_18 and rel-11_0_17
           -
             target:     'otobo-web'
@@ -249,8 +254,7 @@ jobs:
             dockerfile: 'otobo.nginx-kerberos.dockerfile'
 
           # otobo-selenium-crome uses different base images in different releases.
-          # selenium/standalone-chrome:141.0-chromedriver-141.0-20251101 is used since rel-11_0_14.
-          # Declare that base image as the default and add overrides for the exceptions.
+          # selenium/standalone-chrome:141.0-chromedriver-141.0-20251101 is used since rel-11_0_14. This is the default.
           -
             target:     'otobo-selenium-chrome'
             dockerfile: 'otobo.selenium-chrome.dockerfile'
@@ -279,7 +283,7 @@ jobs:
             base_image: 'selenium/standalone-chrome-debug:3.141.59-20210422'
 
           # Support for Elasticsearch was added with rel-10_1_17 and rel-11_0_16.
-          # The base image is Elasticsearch 9.4.4 in OTOBO 11.1. This is the default.
+          # The base image is Elasticsearch 9.5.7   since OTOBO 11.1.2. This is the default.
           # The base image is Elasticsearch 8.19.19 since OTOBO 10.1.18 and 11.0.17
           # The base image is Elasticsearch 8.19.26 since OTOBO 10.1.20 and 11.0.19
           # The base image is Elasticsearch 9.4.4   since OTOBO 11.1.1
@@ -288,7 +292,7 @@ jobs:
             dockerfile: 'otobo.elasticsearch.dockerfile'
             context:    'scripts/elasticsearch'
             repository: 'rotheross/otobo-elasticsearch'
-            base_image: 'elasticsearch:9.4.4'
+            base_image: 'elasticsearch:9.5.7'
 
           -
             target:     'otobo-elasticsearch'
@@ -330,6 +334,11 @@ jobs:
             target:     'otobo-elasticsearch'
             docker_tag: 'devel-rel-11_0'
             base_image: 'elasticsearch:8.19.26'
+          -
+            target:     'otobo-elasticsearch'
+            docker_tag: 'devel-rel-11_0'
+            docker_tag: 'rel-11_1_1'
+            base_image: 'elasticsearch:9.4.4'
 
     steps:
 
