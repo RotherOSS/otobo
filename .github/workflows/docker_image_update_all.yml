@@ -336,7 +336,6 @@ jobs:
             base_image: 'elasticsearch:8.19.26'
           -
             target:     'otobo-elasticsearch'
-            docker_tag: 'devel-rel-11_0'
             docker_tag: 'rel-11_1_1'
             base_image: 'elasticsearch:9.4.4'
 
