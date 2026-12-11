@@ -23,7 +23,26 @@ on:
   #schedule:
   #  - cron: '37 2 * * *'
 jobs:
+
+  # Reads the latest patch level release of every release series from
+  # the data file .github/latest-releases.json.
+  # This file must be edited for each new patch level release.
+  ReadDataFile:
+    runs-on: 'ubuntu-latest'
+    outputs:
+      latest: ${{ steps.read.outputs.latest }}
+    steps:
+      -
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/latest-releases.json
+          sparse-checkout-cone-mode: false
+      -
+        id: read
+        run: echo "latest=$(jq -c . .github/latest-releases.json)" >> "$GITHUB_OUTPUT"
+
   CheckDockerImageUpdate:
+    needs: ReadDataFile
     runs-on: 'ubuntu-latest'
 
     # This long list is a workaround so that
@@ -140,13 +159,13 @@ jobs:
           # the latest release for every release branch - has to be updated
           -
             docker_tag: 'latest-10_1'
-            patch:      'rel-10_1_20'
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['10_1'] }}"
           -
             docker_tag: 'latest-11_0'
-            patch:      'rel-11_0_19'
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['11_0'] }}"
           -
             docker_tag: 'latest-11_1'
-            patch:      'rel-11_1_2'
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['11_1'] }}"
 
           # the devel images are based on the HEAD of the branches
           -
