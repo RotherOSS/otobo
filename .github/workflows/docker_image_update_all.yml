@@ -26,7 +26,11 @@ jobs:
 
   # Reads the latest patch level release of every release series from
   # the data file .github/latest-releases.json.
-  # This file must be edited for each new patch level release.
+  # The latest patch level releases are in the key 'latest_patch_release'.
+  # The file also holds the default base image of every target in the key 'default_base_image'.
+  # A change of a default base image has to be done there, not in the matrix below.
+  #
+  # This file .github/latest-releases.json must be edited for each new patch level release.
   ReadDataFile:
     runs-on: 'ubuntu-latest'
     outputs:
@@ -159,13 +163,13 @@ jobs:
           # the latest release for every release branch - has to be updated
           -
             docker_tag: 'latest-10_1'
-            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['10_1'] }}"
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['latest_patch_release']['10_1'] }}"
           -
             docker_tag: 'latest-11_0'
-            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['11_0'] }}"
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['latest_patch_release']['11_0'] }}"
           -
             docker_tag: 'latest-11_1'
-            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['11_1'] }}"
+            patch:      "${{ fromJSON(needs.ReadDataFile.outputs.latest)['latest_patch_release']['11_1'] }}"
 
           # the devel images are based on the HEAD of the branches
           -
@@ -187,7 +191,7 @@ jobs:
             dockerfile: 'otobo.web.dockerfile'
             context:    '.'
             repository: 'rotheross/otobo'
-            base_image: 'perl:5.44-slim-trixie'
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-web'] }}"
 
           # overrides for OTOBO 10.1
           -
@@ -240,7 +244,7 @@ jobs:
             dockerfile: 'otobo.nginx.dockerfile'
             context:    'scripts/nginx'
             repository: 'rotheross/otobo-nginx-webproxy'
-            base_image: 'nginx:mainline-trixie'
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-nginx-webproxy'] }}"
 
           # nginx kerberos
           # otobo-nginx-kerberos-webproxy uses in 10.1 a different dockerfile than in 11.0 and 11.1
@@ -250,7 +254,7 @@ jobs:
             dockerfile: 'otobo.nginx.dockerfile'
             context:    'scripts/nginx'
             repository: 'rotheross/otobo-nginx-kerberos-webproxy'
-            base_image: 'nginx:mainline-trixie'
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-nginx-kerberos-webproxy'] }}"
           -
             target:     'otobo-nginx-kerberos-webproxy'
             docker_tag: 'rel-10_1_18'
@@ -279,7 +283,7 @@ jobs:
             dockerfile: 'otobo.selenium-chrome.dockerfile'
             context:    'scripts/test/sample'
             repository: 'rotheross/otobo-selenium-chrome'
-            base_image: 'selenium/standalone-chrome:141.0-chromedriver-141.0-20251101'
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-selenium-chrome'] }}"
           -
             target:     'otobo-selenium-chrome'
             docker_tag: 'rel-10_1_18'
@@ -311,7 +315,7 @@ jobs:
             dockerfile: 'otobo.elasticsearch.dockerfile'
             context:    'scripts/elasticsearch'
             repository: 'rotheross/otobo-elasticsearch'
-            base_image: 'elasticsearch:9.5.7'
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-elasticsearch'] }}"
 
           -
             target:     'otobo-elasticsearch'

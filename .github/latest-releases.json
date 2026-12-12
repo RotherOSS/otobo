@@ -1,5 +1,14 @@
 {
-  "10_1": "rel-10_1_20",
-  "11_0": "rel-11_0_19",
-  "11_1": "rel-11_1_2"
+  "latest_patch_release": {
+    "10_1": "rel-10_1_20",
+    "11_0": "rel-11_0_19",
+    "11_1": "rel-11_1_2"
+  },
+  "default_base_image": {
+    "otobo-web":                     "perl:5.44-slim-trixie",
+    "otobo-nginx-webproxy":          "nginx:mainline-trixie",
+    "otobo-nginx-kerberos-webproxy": "nginx:mainline-trixie",
+    "otobo-selenium-chrome":         "selenium/standalone-chrome:141.0-chromedriver-141.0-20251101",
+    "otobo-elasticsearch":           "elasticsearch:9.5.7"
+  }
 }
