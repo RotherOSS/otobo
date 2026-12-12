@@ -157,7 +157,7 @@ jobs:
             dockerfile: 'otobo.selenium-chrome.dockerfile'
             context:    'scripts/test/sample'
             repository: 'rotheross/otobo-selenium-chrome'
-            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-ium-chrome'] }}"
+            base_image: "${{ fromJSON(needs.ReadDataFile.outputs.latest)['default_base_image']['otobo-selenium-chrome'] }}"
           -
             target:     'otobo-selenium-chrome'
             docker_tag: 'latest-10_1-autobuild'
