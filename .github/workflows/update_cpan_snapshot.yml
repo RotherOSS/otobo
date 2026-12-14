@@ -41,12 +41,13 @@ jobs:
 
       -
         # no-cache: carton must really run again, even when cpanfile.docker and cpanfile.docker.snapshot are unchanged
-        name: 'Build otobo-web without the old snapshot'
+        # The target is otobo-web-kerberos just like it effectively is when running bin/docker/build_docker_images.sh.
+        name: 'Build otobo-web-kerberos without the old snapshot'
         uses: docker/build-push-action@v6
         with:
           context: .
           file: otobo.web.dockerfile
-          target: otobo-web
+          target: otobo-web-kerberos
 
           # The prefix 'local-' tells the Dockerfile to regenerate the snapshot file
           build-args: |
