@@ -422,7 +422,7 @@ sub PostAuth {
         . $ConfigObject->Get('FQDN')
         . '/'
         . $ConfigObject->Get('ScriptAlias')
-        .'index.pl?';
+        . 'index.pl?';
 
     return {
         RequestedURL => $BaseURL

@@ -294,7 +294,7 @@ $Selenium->RunTest(
             $Selenium->find_element( "#DynamicField_TestDatabase", 'css' )->is_hidden();
 
             # Set queue to raw which should make the field visible
-            $Selenium->find_element( "#Dest_Search",         'css' )->send_keys('Raw');
+            $Selenium->find_element( "#Dest_Search", 'css' )->send_keys('Raw');
             $Selenium->WaitFor(
                 JavaScript => "return \$('li[data-id=\"2||Raw\"]').length",
             );

@@ -479,10 +479,10 @@ sub _Content {
         # redirect with new session id
         my $LayoutObject = $Kernel::OM->Get('Kernel::Output::HTML::Layout');
 
-        if ($Param{RequestedURL} =~ /^http/ ) {
+        if ( $Param{RequestedURL} =~ m/^http/ ) {
 
             $LayoutObject->Redirect(
-                ExtURL    => $Param{RequestedURL},
+                ExtURL => $Param{RequestedURL},
             );    # throws a Kernel::System::Web::Exception
         }
         else {

@@ -332,7 +332,7 @@ sub PostAuth {
         . $ConfigObject->Get('FQDN')
         . '/'
         . $ConfigObject->Get('ScriptAlias')
-        .'customer.pl?';
+        . 'customer.pl?';
 
     return {
         RequestedURL => $BaseURL
