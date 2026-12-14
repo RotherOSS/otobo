@@ -1,0 +1,83 @@
+%YAML 1.1
+---
+
+# Workflow for regenerating cpanfile.docker.snapshot. This file pins the version of Perl modules from CPAN.
+#
+# The stage otobo-web is built with a DOCKER_TAG that starts with 'local-'.
+# In that case otobo.web.dockerfile removes the old snapshot and runs 'carton install',
+# which installs the newest versions allowed by cpanfile.docker and writes a new snapshot.
+#
+# The new file is provided as an artifact of the workflow run. It must be reviewed and
+# committed manually. The repository is not changed, no pull request is created.
+name: 'UpdateCPANSnapshot'
+
+on:
+
+  # The trigger on 'workflow_dispatch' allows to start the workflow manually
+  # via https://github.com/RotherOSS/otobo/actions/workflows/update_cpan_snapshot.yml .
+  # This workflow should be started for the branch where the snapshot file should be updated.
+  workflow_dispatch:
+
+# Only read permission is needed as the repository is not changed.
+permissions:
+  contents: read
+
+jobs:
+  UpdateSnapshot:
+
+    runs-on: 'ubuntu-latest'
+
+    steps:
+
+      -
+        name: 'Check out the selected branch'
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      -
+        name: 'Set up Docker Buildx'
+        uses: docker/setup-buildx-action@v4
+
+      -
+        # no-cache: carton must really run again, even when cpanfile.docker and cpanfile.docker.snapshot are unchanged
+        name: 'Build otobo-web without the old snapshot'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: otobo.web.dockerfile
+          target: otobo-web
+
+          # The prefix 'local-' tells the Dockerfile to regenerate the snapshot file
+          build-args: |
+            DOCKER_TAG=local-snapshot
+
+          pull: true
+          no-cache: true
+          load: true
+          tags: otobo-snapshot:local
+
+      -
+        name: 'Copy the new snapshot out of the image'
+        run: |
+          container=$(docker create otobo-snapshot:local)
+          docker cp "$container:/opt/otobo_install/cpanfile.snapshot" cpanfile.docker.snapshot
+          docker rm "$container"
+
+      -
+        name: 'Show the changes'
+        run: |
+          {
+            echo '### Changes in cpanfile.docker.snapshot'
+            echo '```diff'
+            git diff -U0 -- cpanfile.docker.snapshot | grep -E '^[+-]  [^ ]' || echo 'no changed distributions'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      -
+        name: 'Upload the snapshot as an artifact'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpanfile.docker.snapshot
+          path: cpanfile.docker.snapshot
+          if-no-files-found: error
