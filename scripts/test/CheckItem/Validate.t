@@ -23,6 +23,7 @@ use Scalar::Util qw(looks_like_number);
 
 # CPAN modules
 use Test2::V0;
+use Types::Standard;
 
 # OTOBO modules
 use Kernel::System::UnitTest::RegisterOM;    # Set up $Kernel::OM
@@ -110,7 +111,7 @@ my @Tests = (
 );
 
 # add some test with Type::Tiny
-if ( $MainObject->Require( 'Types::Standard', Silent => 1 ) ) {
+{
 
     my $FanShirtSizeSub = sub {
         my %Param = @_;
@@ -119,7 +120,7 @@ if ( $MainObject->Require( 'Types::Standard', Silent => 1 ) ) {
 
         # compile the type only once
         # No need to import anything
-        state $ShirtSizeType = Types::Standard::Enum[qw( S M L XL XXL )];
+        state $ShirtSizeType = Types::Standard::Enum [qw( S M L XL XXL )];
 
         return {
             Success => 0,
