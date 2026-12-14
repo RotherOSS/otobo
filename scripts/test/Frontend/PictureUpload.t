@@ -98,6 +98,24 @@ my $CheckUpload = sub {
             'image/',
             'Response content type',
         );
+
+        is(
+            $ContentResponse->header('Content-Security-Policy'),
+            q{default-src 'self'; img-src * data:; script-src 'none'; object-src 'self'; frame-src 'none'; style-src 'unsafe-inline'; referrer no-referrer;},
+            'Response content security policy',
+        );
+
+        is(
+            $ContentResponse->header('Referrer-Policy'),
+            'no-referrer',
+            'Response referrer policy',
+        );
+
+        is(
+            $ContentResponse->header('X-Content-Type-Options'),
+            'nosniff',
+            'Response content type options',
+        );
     }
     else {
         unlike(

@@ -25,6 +25,7 @@ use utf8;
 # core modules
 
 # CPAN modules
+use Email::Address::XS 1.04 ();    # for parse_bare_address()
 use Net::LDAP;
 use Net::LDAP::Util qw(escape_filter_value);
 

@@ -253,6 +253,34 @@ You should be able to continue reading these lessons, however.
         Line => __LINE__,
     },
     {
+        Input  => q{CVE-2016-8655 <img border="0" src="mitre/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+        Result => {
+            Output  => q{CVE-2016-8655 <img border="0" src="mitre/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+            Replace => 0,
+        },
+        Name => 'img tag with a relative src',
+        Line => __LINE__,
+    },
+    {
+        Input  => q{CVE-2016-8655 <img border="0" src="http://otobo.io/favicon.ico" alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655" />},
+        Result => {
+            Output  => q{CVE-2016-8655 },
+            Replace => 1,
+        },
+        Name => 'img tag with a external src',
+        Line => __LINE__,
+    },
+    {
+        Input =>
+            q{CVE-2016-8655 <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-8655" target="_blank"><img border="0" src="https://cve.mitre.org/favicon.ico"  alt="Mitre: CVE-2016-8655" title="Mitre: CVE-2016-8655"/></a>},
+        Result => {
+            Output  => q{CVE-2016-8655 <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-8655" target="_blank"></a>},
+            Replace => 1,
+        },
+        Name => 'img tag showing an icon, within a link',
+        Line => __LINE__,
+    },
+    {
         Input => '<center>
 <IMG SRC="javascript:alert(\'XSS\');">
 </center>',
@@ -324,7 +352,7 @@ You should be able to continue reading these lessons, however.
 </center>',
         Result => {
             Output => '<center>
-<img """>"&gt;
+<img>"&gt;
 </center>',
             Replace => 0,    # changes from HTML::Parser are not reported
         },

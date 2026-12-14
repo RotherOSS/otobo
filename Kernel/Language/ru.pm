@@ -5031,6 +5031,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Мероприятия не найдены!',
+        'No permission!' => 'Нет прав доступа!',
         'Never' => 'Никогда',
         'Every Day' => 'Каждый день',
         'Every Week' => 'Каждую неделю',
@@ -5055,7 +5056,6 @@ sub Data {
         'after the appointment has been started' => 'после начала мероприятия',
         'before the appointment ends' => 'до окончания мероприятия',
         'after the appointment has been ended' => 'после окончания мероприятия',
-        'No permission!' => 'Нет прав доступа!',
         'Cannot delete ticket appointment!' => 'Невозможно удалить мероприятие заявки!',
         'No permissions!' => 'Нет прав доступа!',
 

@@ -5022,6 +5022,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'لم يتم العثور على موعد!',
+        'No permission!' => 'لا يوجد إذن!',
         'Never' => 'أبداً',
         'Every Day' => 'كل يوم',
         'Every Week' => 'كل أسبوع',
@@ -5046,7 +5047,6 @@ sub Data {
         'after the appointment has been started' => 'بعد بدء الموعد',
         'before the appointment ends' => 'قبل انتهاء الموعد',
         'after the appointment has been ended' => 'بعد إنتهاء الموعد',
-        'No permission!' => 'لا يوجد إذن!',
         'Cannot delete ticket appointment!' => 'لا يمكن حذف موعد التذكرة!',
         'No permissions!' => 'لا توجد أذونات!',
 

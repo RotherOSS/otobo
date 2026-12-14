@@ -5025,6 +5025,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Compromisso não encontrado!',
+        'No permission!' => 'Sem permissão!',
         'Never' => 'Nunca',
         'Every Day' => 'Todo dia',
         'Every Week' => 'Todo semana',
@@ -5049,7 +5050,6 @@ sub Data {
         'after the appointment has been started' => 'depois que o compromisso foi iniciado',
         'before the appointment ends' => 'antes do compromisso encerrar',
         'after the appointment has been ended' => 'depois que o compromisso foi encerrado',
-        'No permission!' => 'Sem permissão!',
         'Cannot delete ticket appointment!' => 'Não é possível excluir o compromisso do chamado.',
         'No permissions!' => 'Sem permissões!',
 

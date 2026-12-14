@@ -5022,6 +5022,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => 'Saknar rättigheter!',
         'Never' => 'Aldrig',
         'Every Day' => 'Varje dag',
         'Every Week' => 'Varje vecka',
@@ -5046,7 +5047,6 @@ sub Data {
         'after the appointment has been started' => 'efter händelsen börjat',
         'before the appointment ends' => 'innan händelsen slutar',
         'after the appointment has been ended' => 'efter händelsen har slutat',
-        'No permission!' => 'Saknar rättigheter!',
         'Cannot delete ticket appointment!' => 'Kunde inte ta bort kalenderhändelsen!',
         'No permissions!' => 'Rättigheter saknas!',
 

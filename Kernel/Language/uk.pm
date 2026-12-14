@@ -5020,6 +5020,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Подія не знайдена!',
+        'No permission!' => 'Немає повноважень!',
         'Never' => 'Ніколи',
         'Every Day' => 'Щодня',
         'Every Week' => 'Щотижня',
@@ -5044,7 +5045,6 @@ sub Data {
         'after the appointment has been started' => 'після початку події',
         'before the appointment ends' => 'перед завершенням події',
         'after the appointment has been ended' => 'після завершення події',
-        'No permission!' => 'Немає повноважень!',
         'Cannot delete ticket appointment!' => 'Не можливо видалити подію заявки',
         'No permissions!' => 'Немає повновавжень!',
 

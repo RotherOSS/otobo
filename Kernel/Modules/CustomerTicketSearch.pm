@@ -31,6 +31,12 @@ sub new {
     my $Self = {%Param};
     bless( $Self, $Type );
 
+    # get form id
+    $Self->{FormID} = $Kernel::OM->Get('Kernel::System::Web::FormCache')->PrepareFormID(
+        ParamObject  => $Kernel::OM->Get('Kernel::System::Web::Request'),
+        LayoutObject => $Kernel::OM->Get('Kernel::Output::HTML::Layout'),
+    );
+
     return $Self;
 }
 
@@ -60,7 +66,7 @@ sub Run {
     # get backend object
     my $BackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
 
-    # reduce the dynamic fields to only the ones that are desinged for customer interface
+    # reduce the dynamic fields to only the ones that are designed for customer interface
     my @CustomerDynamicFields;
     DYNAMICFIELD:
     for my $DynamicFieldConfig ( @{$DynamicField} ) {
@@ -75,6 +81,15 @@ sub Run {
         push @CustomerDynamicFields, $DynamicFieldConfig;
     }
     $DynamicField = \@CustomerDynamicFields;
+
+    # populate all configured dynamic fields as ACL-visible
+    my %Visibility = map { ( "DynamicField_$_->{Name}" => 1 ) } $DynamicField->@*;
+    $Kernel::OM->Get('Kernel::System::Cache')->Set(
+        Type  => 'HiddenFields',
+        Key   => $Self->{FormID},
+        Value => {%Visibility},
+        TTL   => 60 * 20,           # 20 min
+    );
 
     my $Profile = $ParamObject->GetParam( Param => 'Profile' ) || '';
 
@@ -266,6 +281,15 @@ sub Run {
 
     # show result page
     if ( !%ServerErrors && $Self->{Subaction} eq 'Search' && !$EraseTemplate ) {
+
+        # delete hidden fields cache
+        $Kernel::OM->Get('Kernel::System::Cache')->Delete(
+            Type => 'HiddenFields',
+            Key  => $Self->{FormID},
+        );
+
+        # remove all form data
+        $Kernel::OM->Get('Kernel::System::Web::FormCache')->FormIDRemove( FormID => $Self->{FormID} );
 
         my $ProfileName = '';
         if ($Profile) {
@@ -556,7 +580,7 @@ sub Run {
                 FieldFilter => $Config->{SearchCSVDynamicField} || {},
             );
 
-            # reduce the dynamic fields to only the ones that are desinged for customer interface
+            # reduce the dynamic fields to only the ones that are designed for customer interface
             my @CSVCustomerDynamicFields;
             DYNAMICFIELD:
             for my $DynamicFieldConfig ( @{$CSVDynamicField} ) {
@@ -1052,7 +1076,7 @@ sub Run {
             FieldFilter => $Config->{SearchOverviewDynamicField} || {},
         );
 
-        # reduce the dynamic fields to only the ones that are desinged for customer interface
+        # reduce the dynamic fields to only the ones that are designed for customer interface
         my @OverviewCustomerDynamicFields;
         DYNAMICFIELD:
         for my $DynamicFieldConfig ( @{$OverviewDynamicField} ) {
@@ -1197,7 +1221,7 @@ sub Run {
                 FieldFilter => $DynamicFieldFilter || {},
             );
 
-            # reduce the dynamic fields to only the ones that are desinged for customer interface
+            # reduce the dynamic fields to only the ones that are designed for customer interface
             my @CustomerDynamicFields;
             DYNAMICFIELD:
             for my $DynamicFieldConfig ( @{$DynamicField} ) {
@@ -1770,7 +1794,10 @@ sub MaskForm {
     # html search mask output
     $LayoutObject->Block(
         Name => 'Search',
-        Data => { %Param, },
+        Data => {
+            %Param,
+            FormID => $Self->{FormID},
+        },
     );
 
     # create the fulltext field entries to be displayed
@@ -1836,7 +1863,7 @@ sub MaskForm {
     # get backend object
     my $BackendObject = $Kernel::OM->Get('Kernel::System::DynamicField::Backend');
 
-    # reduce the dynamic fields to only the ones that are desinged for customer interface
+    # reduce the dynamic fields to only the ones that are designed for customer interface
     my @CustomerDynamicFields;
     DYNAMICFIELD:
     for my $DynamicFieldConfig ( @{$DynamicField} ) {

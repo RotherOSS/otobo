@@ -27,7 +27,7 @@ use Digest::SHA ();
 
 # CPAN modules
 use Crypt::PasswdMD5 qw(apache_md5_crypt unix_md5_crypt);
-use Email::Address::XS 1.04 ();
+use Email::Address::XS 1.04 ();                                    # for parse_bare_address()
 
 # OTOBO modules
 use Kernel::System::VariableCheck qw(:all);

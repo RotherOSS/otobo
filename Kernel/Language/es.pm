@@ -5025,6 +5025,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '¡Cita no encontrada!',
+        'No permission!' => '¡No tiene permisos!',
         'Never' => 'Nunca',
         'Every Day' => 'Cada Día',
         'Every Week' => 'Cada Semana',
@@ -5049,7 +5050,6 @@ sub Data {
         'after the appointment has been started' => 'después del inicio de la cita',
         'before the appointment ends' => 'antes del fin de la cita',
         'after the appointment has been ended' => 'después del fin de la cita',
-        'No permission!' => '¡No tiene permisos!',
         'Cannot delete ticket appointment!' => 'La cita no puede ser borrada!',
         'No permissions!' => '¡No tiene permisos!',
 

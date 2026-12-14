@@ -61,9 +61,9 @@
                 <form action="[% Env("CGIHandle") %]" method="post" name="compose">
                     <input type="hidden" name="Action" value="[% Env("Action") %]"/>
                     <input type="hidden" name="Subaction" value="Search"/>
+                    <input type="hidden" name="FormID" value="[% Data.FormID | html %]"/>
                     <input type="hidden" name="SearchDialog" value='1'>
                     <input type="hidden" name="EmptySearch" value="[% Data.EmptySearch | html %]" id="EmptySearch"/>
-                    <input type="hidden" name="FormID" value="[% Data.FormID | html %]" />
                     <div class="oooSection">
                         <h3>[% Config("Ticket::Hook") %]</h3>
                         <fieldset class="ModularForm">
