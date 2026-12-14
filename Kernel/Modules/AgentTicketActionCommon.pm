@@ -2127,6 +2127,7 @@ sub Run {
                     %GetParam,
                     $GetParam{DynamicField}->%*,
                     CustomerUserID => $CustomerUser,
+                    CustomerID     => $GetParam{CustomerID} // $Ticket{CustomerID} || '',
                 },
                 UserID => $Self->{UserID},
             );

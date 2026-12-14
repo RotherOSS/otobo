@@ -786,6 +786,7 @@ sub Run {
                     %GetParam,
                     $GetParam{DynamicField}->%*,
                     CustomerUserID => $SplitTicketData{CustomerUserID} || '',
+                    CustomerID => $GetParam{CustomerID} || $SplitTicketData{CustomerID} || '',
                 },
                 UserID => $Self->{UserID},
             );
