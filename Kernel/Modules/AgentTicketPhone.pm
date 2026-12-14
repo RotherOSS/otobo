@@ -789,8 +789,15 @@ sub Run {
                 ParamObject        => $ParamObject,
                 LayoutObject       => $LayoutObject,
                 Value              => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
-                Object             => {
-                    %GetParam,
+
+                # ticket attributes of a split ticket are needed for reference filters, values given by the
+                # request take precedence - mask specific param names are provided as ticket attribute names
+                Object => {
+                    %SplitTicketData,
+                    ( map { $_ => $GetParam{$_} } grep { defined $GetParam{$_} } keys %GetParam ),
+                    StateID       => $GetParam{NextStateID}      || $SplitTicketData{StateID},
+                    OwnerID       => $GetParam{NewUserID}        || $SplitTicketData{OwnerID},
+                    ResponsibleID => $GetParam{NewResponsibleID} || $SplitTicketData{ResponsibleID},
                     $GetParam{DynamicField}->%*,
                     CustomerUserID => $SplitTicketData{CustomerUserID} || '',
                 },

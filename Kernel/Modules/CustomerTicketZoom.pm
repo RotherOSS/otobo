@@ -1369,10 +1369,15 @@ sub Run {
             ParamObject        => $ParamObject,
             LayoutObject       => $LayoutObject,
             Value              => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
-            Object             => {
-                %GetParam,
+
+            # ticket attributes not present on the mask are needed for reference filters, values given
+            # by the request take precedence - customer data is the one of the logged in customer user
+            Object => {
+                %Ticket,
+                ( map { $_ => $GetParam{$_} } grep { defined $GetParam{$_} } keys %GetParam ),
                 $GetParam{DynamicField}->%*,
                 CustomerUserID => $Self->{UserID},
+                CustomerID     => $Self->{UserCustomerID},
             },
             CustomerUserID => $Self->{UserID},
         );
