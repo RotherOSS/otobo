@@ -158,6 +158,9 @@ sub Run {
         elsif ( exists $CachedVisibility->{"DynamicField_${FieldName}_Template"} ) {
             $IsVisible = $CachedVisibility->{"DynamicField_${FieldName}_Template"};
         }
+        elsif ( exists $CachedVisibility->{"DynamicField_$FieldName"} ) {
+            $IsVisible = $CachedVisibility->{"DynamicField_$FieldName"};
+        }
     }
 
     if ( !$IsVisible ) {
