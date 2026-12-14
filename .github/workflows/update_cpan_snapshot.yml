@@ -70,6 +70,8 @@ jobs:
           {
             echo '### Changes in cpanfile.docker.snapshot'
             echo '```diff'
+            echo 'Update the CPAN snapshot file'
+            echo ''
             git diff -U0 -- cpanfile.docker.snapshot | grep -E '^[+-]  [^ ]' || echo 'no changed distributions'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
