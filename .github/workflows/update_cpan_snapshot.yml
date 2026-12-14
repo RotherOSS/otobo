@@ -81,3 +81,15 @@ jobs:
           name: cpanfile.docker.snapshot
           path: cpanfile.docker.snapshot
           if-no-files-found: error
+
+      -
+        # gh does not overwrite existing files, therefore the old snapshot is removed first
+        name: 'Show the download command'
+        run: |
+          {
+            echo '### Download the new snapshot'
+            echo 'Run in the top directory of your checkout:'
+            echo '```bash'
+            echo "rm cpanfile.docker.snapshot && gh run download $GITHUB_RUN_ID -R $GITHUB_REPOSITORY -n cpanfile.docker.snapshot"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
