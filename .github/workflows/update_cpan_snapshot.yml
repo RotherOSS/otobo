@@ -90,7 +90,6 @@ jobs:
             echo '### Download the new snapshot'
             echo 'Run in the top directory of your checkout:'
             echo '```bash'
-            echo 'rm cpanfile.docker.snapshot'
-            echo "gh run download $GITHUB_RUN_ID -R $GITHUB_REPOSITORY -n cpanfile.docker.snapshot"
+            echo "rm cpanfile.docker.snapshot && gh run download $GITHUB_RUN_ID -R $GITHUB_REPOSITORY -n cpanfile.docker.snapshot"
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
