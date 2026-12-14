@@ -336,7 +336,7 @@ sub BundleModulesDeclarationGet {
             'Comment'         => 'database of adbisories used by CPAN::Audit',
             'Module'          => 'CPANSA::DB',
             'Required'        => 1,
-            'VersionRequired' => '== 20261201.001',
+            'VersionRequired' => '== 20261214.001',
         },
         {
             'Comment'         => 'needed by CPAN::Audit',
