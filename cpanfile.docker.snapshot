@@ -336,10 +336,10 @@ DISTRIBUTIONS
       perl 5.008001
       strict 0
       warnings 0
-  Clone-0.51
-    pathname: A/AT/ATOOMIC/Clone-0.51.tar.gz
+  Clone-0.52
+    pathname: A/AT/ATOOMIC/Clone-0.52.tar.gz
     provides:
-      Clone 0.51
+      Clone 0.52
     requirements:
       ExtUtils::MakeMaker 0
   Clone-PP-1.09
@@ -3779,15 +3779,25 @@ DISTRIBUTIONS
       Net::LDAPS 0.06
     requirements:
       Convert::ASN1 0.2
+      Digest::HMAC_MD5 0
       Digest::MD5 0
       ExtUtils::MakeMaker 6.59
       File::Basename 0
       File::Compare 0
       File::Path 0
+      HTTP::Negotiate 0
+      HTTP::Response 0
+      HTTP::Status 0
       IO::File 0
       IO::Socket::SSL 1.26
+      JSON 0
+      LWP 0
+      LWP::MediaTypes 0
+      LWP::Protocol 0
       MIME::Base64 0
       Test::More 0
       Text::Soundex 0
       Time::Local 0
+      URI::ldap 1.1
+      XML::SAX::Base 0
       perl 5.008001
