@@ -1229,6 +1229,14 @@ my @NeededModules = (
         InstTypes       => {
         },
     },
+    {
+        Module          => 'CPAN::Meta::YAML',
+        Features        => ['div:perl_core_modules'],
+        VersionRequired => '>= 0.022',
+        Comment         => 'Core module. Version 0.022 fixes CVE-2026-148636',
+        InstTypes       => {
+        },
+    },
 
     # Feature devel:encoding
     {
