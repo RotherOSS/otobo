@@ -225,6 +225,20 @@ DISTRIBUTIONS
       perl 5.006001
       strict 0
       warnings 0
+  CPAN-Meta-YAML-0.022
+    pathname: E/ET/ETHER/CPAN-Meta-YAML-0.022.tar.gz
+    provides:
+      CPAN::Meta::YAML 0.022
+    requirements:
+      B 0
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 6.17
+      Fcntl 0
+      Scalar::Util 0
+      perl 5.008001
+      strict 0
+      warnings 0
   CSS-Minifier-XS-0.15
     pathname: G/GT/GTERMARS/CSS-Minifier-XS-0.15.tar.gz
     provides:
@@ -326,10 +340,10 @@ DISTRIBUTIONS
       perl 5.008001
       strict 0
       warnings 0
-  Clone-0.51
-    pathname: A/AT/ATOOMIC/Clone-0.51.tar.gz
+  Clone-0.52
+    pathname: A/AT/ATOOMIC/Clone-0.52.tar.gz
     provides:
-      Clone 0.51
+      Clone 0.52
     requirements:
       ExtUtils::MakeMaker 0
   Clone-PP-1.09
@@ -2420,7 +2434,6 @@ DISTRIBUTIONS
     requirements:
       CPAN 0
       Encode 1.98
-      Encode::HanExtra 0.20
       ExtUtils::MakeMaker 6.42
       Test::More 0
       perl 5.005
