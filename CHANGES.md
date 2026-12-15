@@ -1,6 +1,14 @@
 
+# OTOBO 11.0.20 2026-12-15
+- 2026-12-15 10:28:25 +0100 Update CPAN::Meta::YAML with fix for CVE-2026-148636 (https://github.com/RotherOSS/otobo/issues/6631)
+- 2026-12-14 20:01:03 +0100 Github Actions: Add workflow that updates the file cpanfile.docker.snapshot (https://github.com/RotherOSS/otobo/issues/6626) - in progress
+- 2026-12-14 17:27:49 +0100 [Bugfix]   Reference DF Filters based on CustomerID fail on initial Rendering (https://github.com/RotherOSS/otobo/issues/6614)
+- 2026-12-14 11:27:28 +0100 Upgrade to Unicode CLDR 49 (https://github.com/RotherOSS/otobo/issues/4215)
+- 2026-12-11 10:41:40 +0100 [Bugfix]   Allow reference search only for visible reference fields. Thanks to Mehmet KÃ¶sece for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6580)
+
+
 # OTOBO 11.0.19 2026-12-10
-- 2026-12-10 15:12:20 +0100 [Security] Allow reference search only for visible reference fields. Thanks to Mehmet KÃ¶sece for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6580)
+- 2026-12-10 15:12:20 +0100 [Security] Allow reference search only for visible reference fields. Thanks to Mehmet Koesece for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6580)
 - 2026-12-10 13:27:12 +0100 [Security] Prevent XSS attacks via plain text emails. Thanks to wakefield.co for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6589)
 - 2026-12-10 09:40:54 +0100 Flaky TicketAppointments.t test adjustment (https://github.com/RotherOSS/otobo/issues/6597)
 - 2026-12-09 12:48:29 +0100 Translated using Weblate (Hungarian)
@@ -3346,6 +3354,7 @@
 
 # OTOBO 10.0.0 beta1 2020-01-30
  - First official OTOBO release, yippie!
+
 
 
 
