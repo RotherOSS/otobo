@@ -217,6 +217,9 @@ feature 'div:perl_core_modules', 'Support for feature div:perl_core_modules' => 
     # Core module. Version 3.17 fixes CVE-2026-40558
     requires 'Net::FTP', '>= 3.17';
 
+    # Core module. Version 0.022 fixes CVE-2026-148636
+    requires 'CPAN::Meta::YAML', '>= 0.022';
+
 };
 
 feature 'div:xmlparser', 'Support for feature div:xmlparser' => sub {
@@ -349,6 +352,9 @@ feature 'optional', 'Support for feature optional' => sub {
 
     # Core module. Version 3.17 fixes CVE-2026-40558
     requires 'Net::FTP', '>= 3.17';
+
+    # Core module. Version 0.022 fixes CVE-2026-148636
+    requires 'CPAN::Meta::YAML', '>= 0.022';
 
     # for deeply inspecting scalars, especially strings
     requires 'Data::Peek';

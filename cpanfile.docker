@@ -205,6 +205,9 @@ requires 'Const::Fast';
     # Core module. Version 3.17 fixes CVE-2026-40558
     requires 'Net::FTP', '>= 3.17';
 
+    # Core module. Version 0.022 fixes CVE-2026-148636
+    requires 'CPAN::Meta::YAML', '>= 0.022';
+
 # };
 
 # Feature 'div:xmlparser' is not needed for Docker
