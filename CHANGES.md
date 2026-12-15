@@ -3,7 +3,7 @@
 - 2026-12-15 10:28:25 +0100 Update CPAN::Meta::YAML with fix for CVE-2026-148636 (https://github.com/RotherOSS/otobo/issues/6631)
 - 2026-12-14 20:01:03 +0100 Github Actions: Add workflow that updates the file cpanfile.docker.snapshot (https://github.com/RotherOSS/otobo/issues/6626) - in progress
 - 2026-12-14 17:27:49 +0100 [Bugfix]   Reference DF Filters based on CustomerID fail on initial Rendering (https://github.com/RotherOSS/otobo/issues/6614)
-- 2026-12-14 11:27:28 +0100 Upgrade to Unicode CLDR 49 (https://github.com/RotherOSS/otobo/issues/4215)
+- 2026-12-14 11:27:28 +0100 Upgrade to Locale::CLDR 0.46.1 (https://github.com/RotherOSS/otobo/issues/4215)
 - 2026-12-11 10:41:40 +0100 [Bugfix]   Allow reference search only for visible reference fields. Thanks to Mehmet KÃ¶sece for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6580)
 
 
@@ -3354,15 +3354,3 @@
 
 # OTOBO 10.0.0 beta1 2020-01-30
  - First official OTOBO release, yippie!
-
-
-
-
-
-
-
-
-
-
-
-
