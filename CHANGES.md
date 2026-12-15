@@ -5,7 +5,7 @@
 - 2026-12-14 17:27:49 +0100 [Bugfix]   Reference DF Filters based on CustomerID fail on initial Rendering (https://github.com/RotherOSS/otobo/issues/6614)
 - 2026-12-14 11:58:23 +0100 [Bugfix]   Missing Email::Address::XS import in LDAP customer backend breaks certificate renewal (https://github.com/RotherOSS/otobo/issues/6620)
 - 2026-12-14 11:26:12 +0100 CustomerTicketSearch: Populate ACL HiddenFields Cache (https://github.com/RotherOSS/otobo/issues/6615)
-- 2026-12-14 11:27:28 +0100 Upgrade to Unicode CLDR 49 (https://github.com/RotherOSS/otobo/issues/4215)
+- 2026-12-14 11:27:28 +0100 Upgrade to Locale::CLDR 0.46.1 (https://github.com/RotherOSS/otobo/issues/4215)
 - 2026-12-11 01:28:56 +0100 Translated using Weblate (Hungarian)
 - 2026-12-11 10:41:40 +0100 [Bugfix]   Allow reference search only for visible reference fields. Thanks to Mehmet Koesece for reporting this issue. (https://github.com/RotherOSS/otobo/issues/6580)
 
@@ -3757,8 +3757,3 @@
 
 # OTOBO 10.0.0 beta1 2020-01-30
  - First official OTOBO release, yippie!
-
-
-
-
-
