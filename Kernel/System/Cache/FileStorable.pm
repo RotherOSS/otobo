@@ -20,6 +20,7 @@ use strict;
 use warnings;
 
 # core modules
+use Errno       ();
 use POSIX       ();
 use Digest::MD5 qw(md5_hex);
 use File::Path  ();
