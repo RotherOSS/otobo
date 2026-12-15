@@ -315,7 +315,10 @@ sub GetAuthURL {
         $RedirectURL .= '&login_hint=' . uri_escape_utf8( $Param{Login} );
     }
 
-    if ( $Param{Prompt} ) {
+    if ( $Param{AuthorizationEndpoint} =~ m{^https://accounts\.google\.com/} ) {
+        $RedirectURL .= '&access_type=offline&prompt=consent';
+    }
+    elsif ( $Param{Prompt} ) {
         $RedirectURL .= '&prompt=login';
     }
 
