@@ -321,6 +321,14 @@ sub Run {
                 any { $File =~ $_ } @ExecuteTestPatterns
             } @Files;
         }
+        elsif ( @SOPMFiles || @Packages ) {
+
+            # When a filter was passed then do not run the complete list of test scripts
+            # even when the effective list is empty.
+            # In the case of a misspelled package name or a non-existing .sopm file file this might result
+            # in no tests being run,
+            @Files = ();
+        }
 
         # Check if a file with the same path and name exists in the Custom folder.
         FILE:
