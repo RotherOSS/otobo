@@ -445,6 +445,11 @@ sub ValueStructureToDB {
     if ( $Param{MultiValue} ) {
 
         # for a multi value field without set, the structure is $Value[ $MultiValueIndex ]
+        # a plain string, e.g. from a PostMaster filter, is taken as a single value
+        if ( ref $Param{Value} ne 'ARRAY' ) {
+            $Param{Value} = [ $Param{Value} ];
+        }
+
         my @ReturnValue;
         VALUE:
         for my $j ( 0 .. $#{ $Param{Value} } ) {
