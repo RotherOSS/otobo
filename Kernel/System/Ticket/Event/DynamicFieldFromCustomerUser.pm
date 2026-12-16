@@ -55,7 +55,7 @@ sub Run {
         if ( !$Param{Data}->{$Needed} ) {
             $Kernel::OM->Get('Kernel::System::Log')->Log(
                 Priority => 'error',
-                Message  => "Need $Needed! in Data",
+                Message  => "Need $Needed in Data!",
             );
             return;
         }
