@@ -56,6 +56,7 @@ Older versions are not supported and may have known vulnerabilities.
 | 10.0.x  | :x:                | January 1st 2026  |
 | 10.1.x  | :white_check_mark: |                   |
 | 11.0.x  | :white_check_mark: |                   |
+| 11.1.x  | :white_check_mark: |                   |
 
 ## How to report a security vulnerability?
 
