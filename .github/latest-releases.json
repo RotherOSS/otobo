@@ -1,7 +1,7 @@
 {
   "latest_patch_release": {
     "10_1": "rel-10_1_20",
-    "11_0": "rel-11_0_19",
+    "11_0": "rel-11_0_20",
     "11_1": "rel-11_1_3"
   },
   "default_base_image": {
