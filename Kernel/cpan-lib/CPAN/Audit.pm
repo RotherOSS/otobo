@@ -14,12 +14,12 @@ use CPAN::Audit::Version;
 use CPAN::Audit::Query;
 use CPANSA::DB;
 
-our $VERSION = '20261105.001';
+our $VERSION = '20261212.001';
 
 sub new {
 	my( $class, %params ) = @_;
 
-	my @allowed_keys = qw(ascii db exclude exclude_file include_perl interactive no_corelist quiet verbose version);
+	my @allowed_keys = qw(ascii db exclude exclude_file include_perl interactive no_corelist no_color quiet verbose version);
 
 	my %args = map { $_, $params{$_} } @allowed_keys;
 	my $self = bless \%args, $class;

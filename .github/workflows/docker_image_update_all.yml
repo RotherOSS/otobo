@@ -4,13 +4,13 @@ name: 'DockerImageUpdateAll'
 
 # This workflow has been adapted from the workflow
 # https://github.com/marketplace/actions/docker-image-update-checker#minimal
-
+#
 # This workflow checks whether there are updated base images and
 # updates the outdated release images on Docker Hub.
 # For each supported releas branch only the last three patch level releases are checked.
 # Note that the list of release tags must be updated when there are new patch level releases.
-
-# As of 2026-10-26 the current patch releases are: rel-10_1_20, rel-11_0_19, and rel-11_1_2
+#
+# The list of the currnent patch releases is kept up to date in .github/latest-releases.json-
 
 on:
 
@@ -61,14 +61,15 @@ jobs:
       otobo_web_latest_10_1: ${{ steps.collect_summary.outputs.otobo_web_latest_10_1 }}
       otobo_web_devel_rel_10_1: ${{ steps.collect_summary.outputs.otobo_web_devel_rel_10_1 }}
 
-      otobo_web_rel_11_0_17: ${{ steps.collect_summary.outputs.otobo_web_rel_11_0_17 }}
       otobo_web_rel_11_0_18: ${{ steps.collect_summary.outputs.otobo_web_rel_11_0_18 }}
       otobo_web_rel_11_0_19: ${{ steps.collect_summary.outputs.otobo_web_rel_11_0_19 }}
+      otobo_web_rel_11_0_20: ${{ steps.collect_summary.outputs.otobo_web_rel_11_0_20 }}
       otobo_web_latest_11_0: ${{ steps.collect_summary.outputs.otobo_web_latest_11_0 }}
       otobo_web_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_web_devel_rel_11_0 }}
 
       otobo_web_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_web_rel_11_1_1 }}
       otobo_web_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_web_rel_11_1_2 }}
+      otobo_web_rel_11_1_3: ${{ steps.collect_summary.outputs.otobo_web_rel_11_1_3 }}
       otobo_web_latest_11_1: ${{ steps.collect_summary.outputs.otobo_web_latest_11_1 }}
       otobo_web_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_web_devel_rel_11_1 }}
 
@@ -79,14 +80,15 @@ jobs:
       otobo_elasticsearch_latest_10_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_latest_10_1 }}
       otobo_elasticsearch_devel_rel_10_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_devel_rel_10_1 }}
 
-      otobo_elasticsearch_rel_11_0_17: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_0_17 }}
       otobo_elasticsearch_rel_11_0_18: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_0_18 }}
       otobo_elasticsearch_rel_11_0_19: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_0_19 }}
+      otobo_elasticsearch_rel_11_0_20: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_0_20 }}
       otobo_elasticsearch_latest_11_0: ${{ steps.collect_summary.outputs.otobo_elasticsearch_latest_11_0 }}
       otobo_elasticsearch_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_elasticsearch_devel_rel_11_0 }}
 
       otobo_elasticsearch_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_1_1 }}
       otobo_elasticsearch_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_1_2 }}
+      otobo_elasticsearch_rel_11_1_3: ${{ steps.collect_summary.outputs.otobo_elasticsearch_rel_11_1_3 }}
       otobo_elasticsearch_latest_11_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_latest_11_1 }}
       otobo_elasticsearch_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_elasticsearch_devel_rel_11_1 }}
 
@@ -97,14 +99,15 @@ jobs:
       otobo_nginx_webproxy_latest_10_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_latest_10_1 }}
       otobo_nginx_webproxy_devel_rel_10_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_devel_rel_10_1 }}
 
-      otobo_nginx_webproxy_rel_11_0_17: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_0_17 }}
       otobo_nginx_webproxy_rel_11_0_18: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_0_18 }}
       otobo_nginx_webproxy_rel_11_0_19: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_0_19 }}
+      otobo_nginx_webproxy_rel_11_0_20: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_0_20 }}
       otobo_nginx_webproxy_latest_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_latest_11_0 }}
       otobo_nginx_webproxy_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_devel_rel_11_0 }}
 
       otobo_nginx_webproxy_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_1_1 }}
       otobo_nginx_webproxy_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_1_2 }}
+      otobo_nginx_webproxy_rel_11_1_3: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_rel_11_1_3 }}
       otobo_nginx_webproxy_latest_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_latest_11_1 }}
       otobo_nginx_webproxy_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_webproxy_devel_rel_11_1 }}
 
@@ -115,14 +118,15 @@ jobs:
       otobo_nginx_kerberos_webproxy_latest_10_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_latest_10_1 }}
       otobo_nginx_kerberos_webproxy_devel_rel_10_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_devel_rel_10_1 }}
 
-      otobo_nginx_kerberos_webproxy_rel_11_0_17: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_0_17 }}
       otobo_nginx_kerberos_webproxy_rel_11_0_18: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_0_18 }}
       otobo_nginx_kerberos_webproxy_rel_11_0_19: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_0_19 }}
+      otobo_nginx_kerberos_webproxy_rel_11_0_20: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_0_20 }}
       otobo_nginx_kerberos_webproxy_latest_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_latest_11_0 }}
       otobo_nginx_kerberos_webproxy_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_devel_rel_11_0 }}
 
       otobo_nginx_kerberos_webproxy_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_1_1 }}
       otobo_nginx_kerberos_webproxy_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_1_2 }}
+      otobo_nginx_kerberos_webproxy_rel_11_1_3: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_rel_11_1_3 }}
       otobo_nginx_kerberos_webproxy_latest_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_latest_11_1 }}
       otobo_nginx_kerberos_webproxy_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_nginx_kerberos_webproxy_devel_rel_11_1 }}
 
@@ -133,14 +137,15 @@ jobs:
       otobo_selenium_chrome_latest_10_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_latest_10_1 }}
       otobo_selenium_chrome_devel_rel_10_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_devel_rel_10_1 }}
 
-      otobo_selenium_chrome_rel_11_0_17: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_0_17 }}
       otobo_selenium_chrome_rel_11_0_18: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_0_18 }}
       otobo_selenium_chrome_rel_11_0_19: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_0_19 }}
+      otobo_selenium_chrome_rel_11_0_20: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_0_20 }}
       otobo_selenium_chrome_latest_11_0: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_latest_11_0 }}
       otobo_selenium_chrome_devel_rel_11_0: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_devel_rel_11_0 }}
 
       otobo_selenium_chrome_rel_11_1_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_1_1 }}
       otobo_selenium_chrome_rel_11_1_2: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_1_2 }}
+      otobo_selenium_chrome_rel_11_1_3: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_rel_11_1_3 }}
       otobo_selenium_chrome_latest_11_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_latest_11_1 }}
       otobo_selenium_chrome_devel_rel_11_1: ${{ steps.collect_summary.outputs.otobo_selenium_chrome_devel_rel_11_1 }}
 
@@ -152,8 +157,8 @@ jobs:
         target: [ 'otobo-web', 'otobo-nginx-webproxy', 'otobo-nginx-kerberos-webproxy', 'otobo-selenium-chrome', 'otobo-elasticsearch', ]
         docker_tag: [
           'rel-10_1_18', 'rel-10_1_19', 'rel-10_1_20', 'latest-10_1', 'devel-rel-10_1',
-          'rel-11_0_17', 'rel-11_0_18', 'rel-11_0_19', 'latest-11_0', 'devel-rel-11_0',
-          'rel-11_1_1',  'rel-11_1_2',                 'latest-11_1', 'devel-rel-11_1'
+          'rel-11_0_18', 'rel-11_0_19', 'rel-11_0_20', 'latest-11_0', 'devel-rel-11_0',
+          'rel-11_1_1',  'rel-11_1_2',  'rel-11_1_3',  'latest-11_1', 'devel-rel-11_1'
         ]
 
         # As of 2026-09-16 no elements of the matrix have to be excluded.
@@ -218,15 +223,15 @@ jobs:
           # overrides for OTOBO 11.0
           -
             target:     'otobo-web'
-            docker_tag: 'rel-11_0_17'
-            base_image: 'perl:5.44-bookworm'
-          -
-            target:     'otobo-web'
             docker_tag: 'rel-11_0_18'
             base_image: 'perl:5.44-bookworm'
           -
             target:     'otobo-web'
             docker_tag: 'rel-11_0_19'
+            base_image: 'perl:5.44-bookworm'
+          -
+            target:     'otobo-web'
+            docker_tag: 'rel-11_0_20'
             base_image: 'perl:5.44-bookworm'
           -
             target:     'otobo-web'
@@ -339,15 +344,15 @@ jobs:
             base_image: 'elasticsearch:8.19.26'
           -
             target:     'otobo-elasticsearch'
-            docker_tag: 'rel-11_0_17'
-            base_image: 'elasticsearch:8.19.19'
-          -
-            target:     'otobo-elasticsearch'
             docker_tag: 'rel-11_0_18'
             base_image: 'elasticsearch:8.19.19'
           -
             target:     'otobo-elasticsearch'
             docker_tag: 'rel-11_0_19'
+            base_image: 'elasticsearch:8.19.26'
+          -
+            target:     'otobo-elasticsearch'
+            docker_tag: 'rel-11_0_20'
             base_image: 'elasticsearch:8.19.26'
           -
             target:     'otobo-elasticsearch'
