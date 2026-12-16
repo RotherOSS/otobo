@@ -2026,6 +2026,9 @@ sub _TableCalculate {
 
         # set MinFontSize
         $Param{RowData}->[$RowCounter]->{MinFontSize} = $MinFontSize;
+
+        # 0 means no fixed height, later column blocks may read it before the row height is calculated
+        $Param{RowData}->[$RowCounter]->{Height} //= 0;
         $RowCounter++;
     }
 
