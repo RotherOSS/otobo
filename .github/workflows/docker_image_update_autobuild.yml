@@ -4,11 +4,13 @@ name: 'DockerImageUpdateAutobuild'
 
 # This workflow has been adapted from the workflow
 # https://github.com/marketplace/actions/docker-image-update-checker#minimal
-
+#
 # This workflow checks whether there are updated base images and
 # creates autobuild images on Docker Hub.
 # The autobuild images can be tested and then released to the public.
 # A Github issue is created automatically for each autobuild image.
+#
+# The required data is read from the file .github/latest-releases.json.
 
 on:
 
