@@ -25,9 +25,9 @@ requires 'Class::Inspector', '== 1.31';
 # needed by Data::ICal
 requires 'Class::ReturnValue', '== 0.55';
 
-requires 'CPAN::Audit', '== 20261105.001';
+requires 'CPAN::Audit', '== 20261212.001';
 
-# database of adbisories used by CPAN::Audit
+# database of adbisories that is used by CPAN::Audit
 requires 'CPANSA::DB', '== 20261214.001';
 
 # needed by CPAN::Audit

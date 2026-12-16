@@ -323,13 +323,13 @@ sub BundleModulesDeclarationGet {
             'VersionRequired' => '== 0.55',
         },
         {
-            # audit Perl code using the data provided in CPANSA::DB
+            # audit Perl code using the advisories provided by CPANSA::DB
             'Module'          => 'CPAN::Audit',
             'Required'        => 1,
-            'VersionRequired' => '== 20261105.001',
+            'VersionRequired' => '== 20261212.001',
         },
         {
-            'Comment'         => 'database of adbisories used by CPAN::Audit',
+            'Comment'         => 'database of adbisories that is used by CPAN::Audit',
             'Module'          => 'CPANSA::DB',
             'Required'        => 1,
             'VersionRequired' => '== 20261214.001',
