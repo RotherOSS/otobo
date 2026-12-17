@@ -485,6 +485,21 @@ sub Run {
             }
         }
 
+        # customers may neither reassign the ticket nor change agent related attributes
+        if ( $UserType eq 'Customer' ) {
+            delete $Ticket->@{qw(CustomerUser CustomerID)};
+
+            FIELD:
+            for my $Field (qw(Owner OwnerID Responsible ResponsibleID Lock LockID)) {
+                next FIELD unless IsStringWithData( $Ticket->{$Field} );
+
+                return $Self->ReturnError(
+                    ErrorCode    => 'TicketUpdate.InvalidParameter',
+                    ErrorMessage => "TicketUpdate: Ticket->$Field parameter is not allowed for customers!",
+                );
+            }
+        }
+
         # check Ticket attribute values
         my $TicketCheck = $Self->_CheckTicket(
             Ticket    => $Ticket,
@@ -545,6 +560,15 @@ sub Run {
         }
         if ( !$Article->{HistoryComment} ) {
             $Article->{HistoryComment} = $Self->{Config}->{HistoryComment} || '';
+        }
+
+        # customers may only create customer articles, sent by themselves
+        if ( $UserType eq 'Customer' ) {
+            delete $Article->@{qw(SenderTypeID Cc Bcc)};
+
+            $Article->{SenderType}           = 'customer';
+            $Article->{IsVisibleForCustomer} = 1;
+            $Article->{From}                 = $Self->_CustomerUserFrom( CustomerUserLogin => $PermissionUserID );
         }
 
         # check Article attribute values
