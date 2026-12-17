@@ -12493,6 +12493,7 @@
                 <Item>AgentTicketZoom</Item>
                 <Item>AgentLinkObject</Item>
                 <Item>AgentSplitSelection</Item>
+                <Item>CustomerDashboard</Item>
                 <Item>CustomerTicketMessage</Item>
                 <Item>CustomerTicketPrint</Item>
                 <Item>CustomerTicketProcess</Item>
