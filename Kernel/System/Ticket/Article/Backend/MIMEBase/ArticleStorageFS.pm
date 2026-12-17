@@ -68,18 +68,12 @@ sub new {
 
     # create a new directory every new day
     my $ArticleContentPath = $Self->BuildArticleContentPath();
-    my $ArticleDir         = "$Self->{ArticleDataDir}/$ArticleContentPath/";
+    my $ArticleDir         = $Self->_ArticleDirectoryCreate(
+        SubPath => $ArticleContentPath,
+    );
 
-    mkpath( $ArticleDir, 0, 0770 );    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
-
-    # Check write permissions.
-    if ( !-w $ArticleDir ) {
-
-        $Kernel::OM->Get('Kernel::System::Log')->Log(
-            Priority => 'notice',
-            Message  => "Can't write $ArticleDir! try: \$OTOBO_HOME/bin/otobo.SetPermissions.pl!",
-        );
-        die "Can't write $ArticleDir! try: \$OTOBO_HOME/bin/otobo.SetPermissions.pl!";
+    if ( !$ArticleDir ) {
+        die "Can't write $Self->{ArticleDataDir}/$ArticleContentPath/! try: \$OTOBO_HOME/bin/otobo.SetPermissions.pl!";
     }
 
     # Get activated cache backend configuration.
@@ -276,15 +270,21 @@ sub ArticleWritePlain {
     my $ContentPath = $Self->_ArticleContentPathGet(
         ArticleID => $Param{ArticleID},
     );
-    my $Path = $Self->{ArticleDataDir} . '/' . $ContentPath . '/' . $Param{ArticleID};
+    my $SubPath = $ContentPath . '/' . $Param{ArticleID};
 
     # debug
     if ( defined $Self->{Debug} && $Self->{Debug} > 1 ) {
-        $Kernel::OM->Get('Kernel::System::Log')->Log( Message => "->WriteArticle: $Path" );
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Message => "->WriteArticle: $Self->{ArticleDataDir}/$SubPath",
+        );
     }
 
-    # write article to fs 1:1
-    mkpath( [$Path], 0, 0770 );    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
+    # write article to fs 1:1, the directory must stay below ArticleDataDir
+    my $Path = $Self->_ArticleDirectoryCreate(
+        SubPath => $SubPath,
+    );
+
+    return unless $Path;
 
     # write article to fs
     my $Success = $Kernel::OM->Get('Kernel::System::Main')->FileWrite(
@@ -335,7 +335,11 @@ sub ArticleWriteAttachment {
     );
 
     # define path
-    $Param{Path} = join '/', $Self->{ArticleDataDir}, $ContentPath, $Param{ArticleID};
+    $Param{Path} = $Self->_ArticleDirectoryCreate(
+        SubPath => join( '/', $ContentPath, $Param{ArticleID} ),
+    );
+
+    return unless $Param{Path};
 
     # Perform FilenameCleanUp here already to check for
     #   conflicting existing attachment files correctly
@@ -372,17 +376,6 @@ sub ArticleWriteAttachment {
             else {
                 $UniqueFilename = "$OrigFilename-$i";
             }
-        }
-    }
-
-    # write attachment to backend
-    if ( !-d $Param{Path} ) {
-        if ( !mkpath( [ $Param{Path} ], 0, 0770 ) ) {    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
-            $Kernel::OM->Get('Kernel::System::Log')->Log(
-                Priority => 'error',
-                Message  => "Can't create $Param{Path}: $!",
-            );
-            return;
         }
     }
 
@@ -963,6 +956,103 @@ sub ArticleAttachment {
     }
 
     return %Data;
+}
+
+=head1 PRIVATE METHODS
+
+=head2 _ArticleDirectoryCreate()
+
+Creates a subdirectory below the already existing ArticleDataDir.
+
+    my $Directory = $BackendObject->_ArticleDirectoryCreate(
+        SubPath => '2026/11/04',
+    );
+
+The configured ArticleDataDir itself is never created. Returns the absolute
+path of the subdirectory, or undef when the base directory is missing, the
+subpath is invalid, or the directory cannot be created or is not writable.
+
+=cut
+
+sub _ArticleDirectoryCreate {
+    my ( $Self, %Param ) = @_;
+
+    my $LogObject      = $Kernel::OM->Get('Kernel::System::Log');
+    my $ArticleDataDir = $Self->{ArticleDataDir};
+
+    if ( !-d $ArticleDataDir ) {
+        $LogObject->Log(
+            Priority => 'error',
+            Message  => "ArticleDataDir '$ArticleDataDir' does not exist!",
+        );
+
+        return;
+    }
+
+    my $BaseDir = realpath($ArticleDataDir);
+    if ( !$BaseDir ) {
+        $LogObject->Log(
+            Priority => 'error',
+            Message  => "ArticleDataDir '$ArticleDataDir' could not be resolved!",
+        );
+
+        return;
+    }
+
+    my $SubPath = $Param{SubPath} // '';
+    if (
+        !IsStringWithData($SubPath)
+        || $SubPath =~ m{\A/}
+        || $SubPath =~ m{\.\.}
+        || $SubPath =~ m{\0}
+        )
+    {
+        $LogObject->Log(
+            Priority => 'error',
+            Message  => "Invalid article subdirectory '$SubPath'!",
+        );
+
+        return;
+    }
+
+    my $TargetDir = join '/', $BaseDir, $SubPath;
+
+    if ( !-d $TargetDir ) {
+        if ( !mkpath( [$TargetDir], 0, 0770 ) ) {    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
+            $LogObject->Log(
+                Priority => 'error',
+                Message  => "Can't create $TargetDir: $!",
+            );
+
+            return;
+        }
+    }
+
+    # symlinks must not lead out of the article directory
+    my $RealTarget = realpath($TargetDir);
+    if (
+        !$RealTarget
+        || ( $RealTarget ne $BaseDir && index( $RealTarget, $BaseDir . '/' ) != 0 )
+        )
+    {
+        $LogObject->Log(
+            Priority => 'error',
+            Message  => "Article directory '$TargetDir' is outside '$BaseDir'!",
+        );
+
+        return;
+    }
+
+    if ( !-w $RealTarget ) {
+        $LogObject->Log(
+            Priority => 'notice',
+            Message  => "Can't write $RealTarget! try: \$OTOBO_HOME/bin/otobo.SetPermissions.pl!",
+        );
+
+        return;
+    }
+
+    return $RealTarget;
 }
 
 1;
