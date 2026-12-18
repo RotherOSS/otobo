@@ -149,21 +149,21 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       Test::More 0
       perl 5.008008
-  Archive-Zip-1.68
-    pathname: P/PH/PHRED/Archive-Zip-1.68.tar.gz
+  Archive-Zip-1.70
+    pathname: P/PH/PHRED/Archive-Zip-1.70.tar.gz
     provides:
-      Archive::Zip 1.68
-      Archive::Zip::Archive 1.68
-      Archive::Zip::BufferedFileHandle 1.68
-      Archive::Zip::DirectoryMember 1.68
-      Archive::Zip::FileMember 1.68
-      Archive::Zip::Member 1.68
-      Archive::Zip::MemberRead 1.68
-      Archive::Zip::MockFileHandle 1.68
-      Archive::Zip::NewFileMember 1.68
-      Archive::Zip::StringMember 1.68
-      Archive::Zip::Tree 1.68
-      Archive::Zip::ZipFileMember 1.68
+      Archive::Zip 1.70
+      Archive::Zip::Archive 1.70
+      Archive::Zip::BufferedFileHandle 1.70
+      Archive::Zip::DirectoryMember 1.70
+      Archive::Zip::FileMember 1.70
+      Archive::Zip::Member 1.70
+      Archive::Zip::MemberRead 1.70
+      Archive::Zip::MockFileHandle 1.70
+      Archive::Zip::NewFileMember 1.70
+      Archive::Zip::StringMember 1.70
+      Archive::Zip::Tree 1.70
+      Archive::Zip::ZipFileMember 1.70
     requirements:
       Compress::Raw::Zlib 2.017
       Encode 0
@@ -178,7 +178,7 @@ DISTRIBUTIONS
       IO::Handle 0
       IO::Seekable 0
       Time::Local 0
-      perl 5.006
+      perl 5.010
   Authen-Krb5-Simple-0.43
     pathname: D/DS/DSTUART/Authen-Krb5-Simple-0.43.tar.gz
     provides:
@@ -340,10 +340,10 @@ DISTRIBUTIONS
       perl 5.008001
       strict 0
       warnings 0
-  Clone-0.52
-    pathname: A/AT/ATOOMIC/Clone-0.52.tar.gz
+  Clone-0.53
+    pathname: A/AT/ATOOMIC/Clone-0.53.tar.gz
     provides:
-      Clone 0.52
+      Clone 0.53
     requirements:
       ExtUtils::MakeMaker 0
   Clone-PP-1.09
@@ -369,10 +369,10 @@ DISTRIBUTIONS
       perl 5.008
       strict 0
       warnings 0
-  Convert-ASN1-0.37
-    pathname: T/TI/TIMLEGGE/Convert-ASN1-0.37.tar.gz
+  Convert-ASN1-0.39
+    pathname: T/TI/TIMLEGGE/Convert-ASN1-0.39.tar.gz
     provides:
-      Convert::ASN1 0.37
+      Convert::ASN1 0.39
     requirements:
       ExtUtils::MakeMaker 0
       Time::Local 1.27
@@ -2434,6 +2434,7 @@ DISTRIBUTIONS
     requirements:
       CPAN 0
       Encode 1.98
+      Encode::HanExtra 0.20
       ExtUtils::MakeMaker 6.42
       Test::More 0
       perl 5.005
@@ -2950,11 +2951,11 @@ DISTRIBUTIONS
       IO::Socket::SSL 0
       Net::SMTP 0
       Test::More 0.47
-  Net-SSLeay-1.96
-    pathname: C/CH/CHRISN/Net-SSLeay-1.96.tar.gz
+  Net-SSLeay-1.98
+    pathname: C/CH/CHRISN/Net-SSLeay-1.98.tar.gz
     provides:
-      Net::SSLeay 1.96
-      Net::SSLeay::Handle 1.96
+      Net::SSLeay 1.98
+      Net::SSLeay::Handle 1.98
     requirements:
       English 0
       ExtUtils::MakeMaker 0
@@ -3589,61 +3590,61 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Template-Toolkit-3.106
-    pathname: T/TO/TODDR/Template-Toolkit-3.106.tar.gz
+  Template-Toolkit-3.107
+    pathname: A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz
     provides:
-      Template 3.106
-      Template::App::ttree 3.106
-      Template::Base 3.106
-      Template::Config 3.106
-      Template::Constants 3.106
-      Template::Context 3.106
-      Template::Directive 3.106
-      Template::Document 3.106
-      Template::Exception 3.106
-      Template::Filters 3.106
-      Template::Grammar 3.106
-      Template::Iterator 3.106
-      Template::Monad::Assert 3.106
-      Template::Monad::Scalar 3.106
-      Template::Namespace::Constants 3.106
-      Template::Parser 3.106
-      Template::Perl 3.106
-      Template::Plugin 3.106
-      Template::Plugin::Assert 3.106
-      Template::Plugin::Datafile 3.106
-      Template::Plugin::Date 3.106
-      Template::Plugin::Date::Calc 3.106
-      Template::Plugin::Date::Manip 3.106
-      Template::Plugin::Directory 3.106
-      Template::Plugin::Dumper 3.106
-      Template::Plugin::File 3.106
-      Template::Plugin::Filter 3.106
-      Template::Plugin::Format 3.106
-      Template::Plugin::HTML 3.106
-      Template::Plugin::Image 3.106
-      Template::Plugin::Iterator 3.106
-      Template::Plugin::List 3.106
-      Template::Plugin::Math 3.106
-      Template::Plugin::Pod 3.106
-      Template::Plugin::Procedural 3.106
-      Template::Plugin::Scalar 3.106
-      Template::Plugin::String 3.106
-      Template::Plugin::Table 3.106
-      Template::Plugin::URL 3.106
-      Template::Plugin::View 3.106
-      Template::Plugin::Wrap 3.106
-      Template::Plugins 3.106
-      Template::Provider 3.106
-      Template::Service 3.106
-      Template::Stash 3.106
-      Template::Stash::Context 3.106
+      Template 3.107
+      Template::App::ttree 3.107
+      Template::Base 3.107
+      Template::Config 3.107
+      Template::Constants 3.107
+      Template::Context 3.107
+      Template::Directive 3.107
+      Template::Document 3.107
+      Template::Exception 3.107
+      Template::Filters 3.107
+      Template::Grammar 3.107
+      Template::Iterator 3.107
+      Template::Monad::Assert 3.107
+      Template::Monad::Scalar 3.107
+      Template::Namespace::Constants 3.107
+      Template::Parser 3.107
+      Template::Perl 3.107
+      Template::Plugin 3.107
+      Template::Plugin::Assert 3.107
+      Template::Plugin::Datafile 3.107
+      Template::Plugin::Date 3.107
+      Template::Plugin::Date::Calc 3.107
+      Template::Plugin::Date::Manip 3.107
+      Template::Plugin::Directory 3.107
+      Template::Plugin::Dumper 3.107
+      Template::Plugin::File 3.107
+      Template::Plugin::Filter 3.107
+      Template::Plugin::Format 3.107
+      Template::Plugin::HTML 3.107
+      Template::Plugin::Image 3.107
+      Template::Plugin::Iterator 3.107
+      Template::Plugin::List 3.107
+      Template::Plugin::Math 3.107
+      Template::Plugin::Pod 3.107
+      Template::Plugin::Procedural 3.107
+      Template::Plugin::Scalar 3.107
+      Template::Plugin::String 3.107
+      Template::Plugin::Table 3.107
+      Template::Plugin::URL 3.107
+      Template::Plugin::View 3.107
+      Template::Plugin::Wrap 3.107
+      Template::Plugins 3.107
+      Template::Provider 3.107
+      Template::Service 3.107
+      Template::Stash 3.107
+      Template::Stash::Context 3.107
       Template::Stash::XS undef
-      Template::Test 3.106
-      Template::TieString 3.106
-      Template::Toolkit 3.106
-      Template::VMethods 3.106
-      Template::View 3.106
+      Template::Test 3.107
+      Template::TieString 3.107
+      Template::Toolkit 3.107
+      Template::VMethods 3.107
+      Template::View 3.107
     requirements:
       AppConfig 1.56
       ExtUtils::MakeMaker 6.48
@@ -4599,7 +4600,9 @@ DISTRIBUTIONS
       Net::LDAPI 0.04
       Net::LDAPS 0.06
     requirements:
+      Authen::SASL 2.00
       Convert::ASN1 0.2
+      Digest::HMAC_MD5 0
       Digest::MD5 0
       ExtUtils::MakeMaker 6.59
       File::Basename 0
@@ -4610,7 +4613,6 @@ DISTRIBUTIONS
       HTTP::Status 0
       IO::File 0
       IO::Socket::SSL 1.26
-      JSON 0
       LWP 0
       LWP::MediaTypes 0
       LWP::Protocol 0
