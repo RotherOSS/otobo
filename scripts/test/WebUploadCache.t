@@ -18,8 +18,13 @@ use strict;
 use warnings;
 use utf8;
 
-# Set up the test driver $Self when we are running as a standalone script.
-use Kernel::System::UnitTest::RegisterDriver;
+# core modules
+
+# CPAN modules
+use Test2::V0;
+
+# OTOBO modules
+use Kernel::System::UnitTest::RegisterDriver;    # Set up $Kernel::OM and the test driver $Self
 
 our $Self;
 
@@ -55,7 +60,7 @@ for my $Module (qw(DB FS)) {
 
     $Self->True(
         $FormID,
-        "#$Module - FormIDCreate()",
+        "$Module - FormIDCreate()",
     );
 
     my $InvalidFormID = $Helper->GetRandomID();
@@ -94,7 +99,7 @@ for my $Module (qw(DB FS)) {
 
         $Self->True(
             $Add || '',
-            "#$Module - FormIDAddFile() - ." . $File,
+            "$Module - FormIDAddFile() - ." . $File,
         );
 
         if ( $Module eq 'FS' ) {
@@ -109,7 +114,7 @@ for my $Module (qw(DB FS)) {
 
             $Self->False(
                 $Add // 0,
-                "#$Module - FormIDAddFile() - Invalid FormID"
+                "$Module - FormIDAddFile() - Invalid FormID"
             );
         }
 
@@ -121,28 +126,28 @@ for my $Module (qw(DB FS)) {
             $Self->Is(
                 $File{ContentID},
                 $ContentID,
-                "#$Module - FormIDGetAllFilesData() - ContentID ." . $File,
+                "$Module - FormIDGetAllFilesData() - ContentID ." . $File,
             );
 
             $Self->Is(
                 $File{Filename},
                 $Filename,
-                "#$Module - FormIDGetAllFilesData() - Filename ." . $File,
+                "$Module - FormIDGetAllFilesData() - Filename ." . $File,
             );
             $Self->True(
                 $File{Content} eq $Content,
-                "#$Module - FormIDGetAllFilesData() - Content ." . $File,
+                "$Module - FormIDGetAllFilesData() - Content ." . $File,
             );
             $EncodeObject->EncodeOutput( \$File{Content} );
             my $MD5New = md5_hex( $File{Content} );
             $Self->Is(
                 $MD5New || '',
                 $MD5    || '',
-                "#$Module - md5 check",
+                "$Module - md5 check",
             );
             $Self->True(
                 $File{Disposition} eq $Disposition,
-                "#$Module - FormIDGetAllFilesData() - Disposition ." . $File,
+                "$Module - FormIDGetAllFilesData() - Disposition ." . $File,
             );
         }
         @Data = $UploadCacheObject->FormIDGetAllFilesMeta( FormID => $FormID );
@@ -151,17 +156,17 @@ for my $Module (qw(DB FS)) {
             $Self->Is(
                 $File{ContentID},
                 $ContentID,
-                "#$Module - FormIDGetAllFilesMeta() - ContentID ." . $File,
+                "$Module - FormIDGetAllFilesMeta() - ContentID ." . $File,
             );
 
             $Self->Is(
                 $File{Filename},
                 $Filename,
-                "#$Module - FormIDGetAllFilesMeta() - Filename ." . $File,
+                "$Module - FormIDGetAllFilesMeta() - Filename ." . $File,
             );
             $Self->True(
                 $File{Disposition} eq $Disposition,
-                "#$Module - FormIDGetAllFilesMeta() - Disposition ." . $File,
+                "$Module - FormIDGetAllFilesMeta() - Disposition ." . $File,
             );
         }
 
@@ -173,7 +178,7 @@ for my $Module (qw(DB FS)) {
 
             $Self->False(
                 $Delete // 0,
-                "#$Module - FormIDRemoveFile() - Invalid FormID"
+                "$Module - FormIDRemoveFile() - Invalid FormID"
             );
         }
 
@@ -183,7 +188,7 @@ for my $Module (qw(DB FS)) {
         );
         $Self->True(
             $Delete || '',
-            "#$Module - FormIDRemoveFile() - ." . $File,
+            "$Module - FormIDRemoveFile() - ." . $File,
         );
     }
 
@@ -215,7 +220,7 @@ for my $Module (qw(DB FS)) {
 
         $Self->True(
             $Add || '',
-            "#$Module - FormIDAddFile() - ." . $File,
+            "$Module - FormIDAddFile() - ." . $File,
         );
 
         if ( $Module eq 'FS' ) {
@@ -225,7 +230,7 @@ for my $Module (qw(DB FS)) {
 
             $Self->False(
                 @Data // 0,
-                "#$Module - FormIDGetAllFilesData() - Invalid FormID"
+                "$Module - FormIDGetAllFilesData() - Invalid FormID"
             );
         }
 
@@ -238,23 +243,23 @@ for my $Module (qw(DB FS)) {
             $Self->Is(
                 $File{Filename},
                 $Filename,
-                "#$Module - FormIDGetAllFilesData() - Filename ." . $File,
+                "$Module - FormIDGetAllFilesData() - Filename ." . $File,
             );
             $Self->True(
                 $File{Content} eq $Content,
-                "#$Module - FormIDGetAllFilesData() - Content ." . $File,
+                "$Module - FormIDGetAllFilesData() - Content ." . $File,
             );
             $EncodeObject->EncodeOutput( \$File{Content} );
             my $MD5New = md5_hex( $File{Content} );
             $Self->Is(
                 $MD5New || '',
                 $MD5    || '',
-                "#$Module - md5 check",
+                "$Module - md5 check",
             );
             $Self->Is(
                 $File{Disposition},
                 $Disposition,
-                "#$Module - FormIDGetAllFilesData() - Disposition ." . $File,
+                "$Module - FormIDGetAllFilesData() - Disposition ." . $File,
             );
         }
 
@@ -265,7 +270,7 @@ for my $Module (qw(DB FS)) {
 
             $Self->False(
                 @Data // 0,
-                "#$Module - FormIDGetAllFilesMeta() - Invalid FormID"
+                "$Module - FormIDGetAllFilesMeta() - Invalid FormID"
             );
         }
 
@@ -275,11 +280,11 @@ for my $Module (qw(DB FS)) {
             $Self->Is(
                 $File{Filename},
                 $Filename,
-                "#$Module - FormIDGetAllFilesMeta() - Filename ." . $File,
+                "$Module - FormIDGetAllFilesMeta() - Filename ." . $File,
             );
             $Self->True(
                 $File{Disposition} eq $Disposition,
-                "#$Module - FormIDGetAllFilesMeta() - Disposition ." . $File,
+                "$Module - FormIDGetAllFilesMeta() - Disposition ." . $File,
             );
         }
         my $Delete = $UploadCacheObject->FormIDRemoveFile(
@@ -288,7 +293,7 @@ for my $Module (qw(DB FS)) {
         );
         $Self->True(
             $Delete || '',
-            "#$Module - FormIDRemoveFile() - ." . $File,
+            "$Module - FormIDRemoveFile() - ." . $File,
         );
     }
 
@@ -296,7 +301,7 @@ for my $Module (qw(DB FS)) {
 
     $Self->True(
         $Remove,
-        "#$Module - FormIDRemove()",
+        "$Module - FormIDRemove()",
     );
 
     if ( $Module eq 'FS' ) {
@@ -304,11 +309,9 @@ for my $Module (qw(DB FS)) {
 
         $Self->False(
             $Remove // 0,
-            "#$Module - FormIDRemove() - Invalid FormID"
+            "$Module - FormIDRemove() - Invalid FormID"
         );
     }
 }
 
-# cleanup is done by RestoreDatabase
-
-$Self->DoneTesting();
+done_testing;
