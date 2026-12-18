@@ -233,6 +233,15 @@ sub SetFormData {
         return;
     }
 
+    # make sure the existing data is fully loaded
+    if ( !defined $Self->{Cache}{$SessionID}{$FormID} ) {
+        $Self->GetFormData(
+            LayoutObject => $Param{LayoutObject},
+            FormID       => $FormID,
+        );
+    }
+
+    # update one key
     $Self->{Cache}{$SessionID}{$FormID}{ $Param{Key} }       = $Param{Value};
     $Self->{CacheUpdate}{$SessionID}{$FormID}{ $Param{Key} } = 1;
 
@@ -281,6 +290,9 @@ sub FormIDRemove {
 
         return;
     }
+
+    # usually only one form id should be cached
+    undef $Self->{Cache};
 
     my @SQLWhere;
     my @Bind;
@@ -373,11 +385,15 @@ sub DESTROY {
                 push $DataToStore{Serialized}->@*, $Serialized;
             }
 
+            next SESSIONID unless @KeysToDelete;
+
             # delete all changed keys
             $DBObject->DoArray(
                 SQL  => 'DELETE FROM form_cache WHERE session_id = ? AND form_id = ? AND cache_key = ?',
                 Bind => [ $SessionID, $FormID, \@KeysToDelete ],
             );
+
+            next SESSIONID unless %DataToStore;
 
             # store all new data
             $DBObject->DoArray(
