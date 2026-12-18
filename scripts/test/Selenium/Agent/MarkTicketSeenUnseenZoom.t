@@ -25,10 +25,9 @@ use utf8;
 use Test2::V0;
 
 # OTOBO modules
-use Kernel::System::UnitTest::RegisterDriver;    # Set up $Self and $Kernel::OM
+use Kernel::System::UnitTest::RegisterOM;    # Set up $Kernel::OM
+use Test2::Require::OTOBO::Selenium;
 use Kernel::System::UnitTest::Selenium;
-
-our $Self;
 
 my $HelperObject   = $Kernel::OM->Get('Kernel::System::UnitTest::Helper');
 my $SeleniumObject = Kernel::System::UnitTest::Selenium->new( LogExecuteCommandActive => 1 );
@@ -49,10 +48,7 @@ my $TicketID     = $TicketObject->TicketCreate(
     OwnerID      => 1,
     UserID       => 1,
 );
-$Self->True(
-    $TicketID,
-    "Created Ticket ID $TicketID - TN $TicketNumber",
-);
+ok( $TicketID, "Created Ticket ID $TicketID - TN $TicketNumber" );
 
 my $ArticleBackendObject = $Kernel::OM->Get('Kernel::System::Ticket::Article')->BackendForChannel(
     ChannelName => 'Phone',
@@ -73,15 +69,12 @@ for my $ArticleCreate ( 0 .. 1 ) {
         HistoryComment       => 'Some free text!',
         UserID               => 1,
     );
-    $Self->True(
-        $ArticleID,
-        "ArticleCreate - ID $ArticleID",
-    );
+    ok( $ArticleID, "ArticleCreate - ID $ArticleID" );
     push @ArticleIDs, $ArticleID;
 }
 
 # store test function in variable so the Selenium object can handle errors/exceptions/dies etc.
-my $SeleniumTest = sub {
+{
 
     # Create test user.
     my $TestUserLogin = $HelperObject->TestUserCreate(
@@ -152,10 +145,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->False(
-        $Flags{Seen},
-        "Initial article seen flag - ID $ArticleIDs[0]",
-    );
+    ok( !$Flags{Seen}, "Initial article seen flag - ID $ArticleIDs[0]" );
 
     %Flags = $ArticleObject->ArticleFlagGet(
         TicketID  => $TicketID,
@@ -163,10 +153,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->False(
-        $Flags{Seen},
-        "Initial article seen flag - ID $ArticleIDs[1]",
-    );
+    ok( !$Flags{Seen}, "Initial article seen flag - ID $ArticleIDs[1]" );
 
     # call "seen" subaction directly
     $SeleniumObject->VerifiedGet(
@@ -180,10 +167,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->True(
-        $Flags{Seen},
-        "Subaction article seen flag - ID $ArticleIDs[0]",
-    );
+    ok( $Flags{Seen}, "Subaction article seen flag - ID $ArticleIDs[0]" );
 
     %Flags = $ArticleObject->ArticleFlagGet(
         TicketID  => $TicketID,
@@ -191,10 +175,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->False(
-        $Flags{Seen},
-        "Subaction article seen flag - ID $ArticleIDs[1]",
-    );
+    ok( !$Flags{Seen}, "Subaction article seen flag - ID $ArticleIDs[1]" );
 
     # re-navigate to created test ticket in AgentTicketZoom page
     $SeleniumObject->VerifiedGet("${ScriptAlias}index.pl?Action=AgentTicketZoom;TicketID=$TicketID");
@@ -209,10 +190,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->True(
-        $Flags{Seen},
-        "Zoom AJAX article seen flag - ID $ArticleIDs[0]",
-    );
+    ok( $Flags{Seen}, "Zoom AJAX article seen flag - ID $ArticleIDs[0]" );
 
     %Flags = $ArticleObject->ArticleFlagGet(
         TicketID  => $TicketID,
@@ -220,13 +198,7 @@ my $SeleniumTest = sub {
         UserID    => $TestUserID,
     );
 
-    $Self->True(
-        $Flags{Seen},
-        "Zoom AJAX article seen flag - ID $ArticleIDs[1]",
-    );
-};
+    ok( $Flags{Seen}, "Zoom AJAX article seen flag - ID $ArticleIDs[1]" );
+}
 
-# finally run the test(s) in the browser
-$SeleniumObject->RunTest($SeleniumTest);
-
-done_testing();
+done_testing;
