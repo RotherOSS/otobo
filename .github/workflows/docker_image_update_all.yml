@@ -205,6 +205,10 @@ jobs:
           # overrides for OTOBO 10.1
           -
             target:     'otobo-web'
+            docker_tag: 'rel-10_1_18'
+            base_image: 'perl:5.44-bookworm'
+          -
+            target:     'otobo-web'
             docker_tag: 'rel-10_1_19'
             base_image: 'perl:5.44-bookworm'
           -
@@ -221,10 +225,6 @@ jobs:
             base_image: 'perl:5.44-bookworm'
 
           # overrides for OTOBO 11.0
-          -
-            target:     'otobo-web'
-            docker_tag: 'rel-11_0_18'
-            base_image: 'perl:5.44-bookworm'
           -
             target:     'otobo-web'
             docker_tag: 'rel-11_0_19'
