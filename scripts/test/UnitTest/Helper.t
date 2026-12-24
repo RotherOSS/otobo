@@ -179,6 +179,49 @@ $Self->True(
 
 $Helper->CustomFileCleanup();
 
+# A slash in the identifier must not escape Kernel/Config/Files, even if the
+# intermediate directory used by that traversal exists.
+# Only the file system case is checked here, S3 keys are not subject to path traversal.
+if ( !$Helper->{S3Active} ) {
+    my $Home          = $ConfigObject->Get('Home');
+    my $SneakName     = 'Sneak' . $RandomNumber;
+    my $TraversalFile = "$Home/Kernel/Config/Files/$SneakName.pm";
+    my $SanitizedFile = "$Home/Kernel/Config/Files/ZZZZUnitTest..$SneakName.pm";
+    my $TraversalDir  = "$Home/Kernel/Config/Files/ZZZZUnitTest";
+    my $CreatedTraversalDir;
+
+    if ( !-d $TraversalDir ) {
+        mkdir $TraversalDir, 0770    ## no critic qw(ValuesAndExpressions::ProhibitLeadingZeros)
+            or die "Could not create $TraversalDir: $!";
+        $CreatedTraversalDir = 1;
+    }
+
+    $Helper->CustomCodeActivate(
+        Code       => "package Kernel::Config::Files::ZZZZUnitTestTraversal; sub Load {} 1;\n",
+        Identifier => "/../$SneakName",
+    );
+
+    ok( !-e $TraversalFile, "traversal identifier did not create $SneakName.pm" );
+    ok( -f $SanitizedFile,  'sanitized custom code file stays in Kernel/Config/Files' );
+
+    $Helper->CustomFileCleanup();
+
+    ok( !-e $SanitizedFile, 'sanitized custom code file was removed by CustomFileCleanup()' );
+
+    rmdir $TraversalDir if $CreatedTraversalDir;
+}
+
+like(
+    dies {
+        $Helper->CustomCodeActivate(
+            Code       => "1;\n",
+            Identifier => '/',
+        );
+    },
+    qr{Need 'Identifier'},
+    'identifier consisting only of slashes is rejected',
+);
+
 # Kernel::Config is loaded because it was loaded by $Kernel::OM above.
 $NewConfigObject = Kernel::Config->new();
 $Self->Is(

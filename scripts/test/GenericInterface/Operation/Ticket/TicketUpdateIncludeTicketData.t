@@ -895,10 +895,10 @@ for my $TicketID (@TicketIDs) {
     );
 }
 
-# delete dynamic fields
+# delete dynamic fields, including the article dynamic field Unittest4
 my $DeleteFieldList = $DynamicFieldObject->DynamicFieldList(
     ResultType => 'HASH',
-    ObjectType => 'Ticket',
+    ObjectType => [ 'Ticket', 'Article' ],
 );
 
 DYNAMICFIELD:
