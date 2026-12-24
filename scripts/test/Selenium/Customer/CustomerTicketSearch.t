@@ -290,11 +290,11 @@ $Selenium->RunTest(
 
         $Selenium->VerifiedGet("${ScriptAlias}customer.pl?Action=CustomerTicketSearch");
 
-        $Selenium->find_element( "#Profile_Search", 'css' )->click();
-        $Selenium->execute_script("\$('a:contains(\"$SearchText\")').click()");
-        $Selenium->execute_script("\$('button[name=\"SelectTemplate\"]').click();");
-
-        sleep(2);
+        $Selenium->InputFieldValueSet(
+            Element => '#Profile',
+            Value   => 'last-search',
+        );
+        $Selenium->find_element( 'button[name="SelectTemplate"]', 'css' )->VerifiedClick();
 
         $Self->Is(
             $Selenium->execute_script("return \$('#TicketNumber').val();"),
