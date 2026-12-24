@@ -162,11 +162,7 @@ jobs:
         ]
 
         # As of 2026-09-16 no elements of the matrix have to be excluded.
-        # Temporarily exclude otobo-web rel-11_0_18 as https://cpan.metacpan.org/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.52.tar.gz is not available
-        exclude:
-            -
-              target: 'otobo-web'
-              docker_tag: 'rel-11_0_18'
+        #exclude:
 
         include:
           # the latest release for every release branch - has to be updated
@@ -225,6 +221,10 @@ jobs:
             base_image: 'perl:5.44-bookworm'
 
           # overrides for OTOBO 11.0
+          -
+            target:     'otobo-web'
+            docker_tag: 'rel-11_0_18'
+            base_image: 'perl:5.44-bookworm'
           -
             target:     'otobo-web'
             docker_tag: 'rel-11_0_19'
