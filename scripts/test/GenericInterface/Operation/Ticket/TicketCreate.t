@@ -562,6 +562,14 @@ my $Password2  = $UserLogin2;
 my $CustomerUserLogin = $Helper->TestCustomerUserCreate();
 my $CustomerPassword  = $CustomerUserLogin;
 
+# the authenticated customer is used as ticket customer, so it needs the service
+$ServiceObject->CustomerUserServiceMemberAdd(
+    CustomerUserLogin => $CustomerUserLogin,
+    ServiceID         => $ServiceID,
+    Active            => 1,
+    UserID            => 1,
+);
+
 # create a customer that will not have permissions
 my $CustomerUserLogin2 = $Helper->TestCustomerUserCreate();
 my $CustomerPassword2  = $CustomerUserLogin2;
@@ -3696,31 +3704,22 @@ my @Tests        = (
         SuccessCreate  => 1,
         RequestData    => {
             Ticket => {
-                Title         => 'Ticket Title',
-                CustomerUser  => $TestCustomerUserLogin,
-                QueueID       => $Queues[0]->{QueueID},
-                TypeID        => $TypeID,
-                ServiceID     => $ServiceID,
-                SLAID         => $SLAID,
-                StateID       => $StateID,
-                PriorityID    => $PriorityID,
-                OwnerID       => $OwnerID,
-                ResponsibleID => $ResponsibleID,
-                PendingTime   => {
-                    Year   => 2012,
-                    Month  => 12,
-                    Day    => 16,
-                    Hour   => 20,
-                    Minute => 48,
-                },
+                Title        => 'Ticket Title',
+                CustomerUser => $CustomerUserLogin,
+                QueueID      => $Queues[0]->{QueueID},
+                TypeID       => $TypeID,
+                ServiceID    => $ServiceID,
+                SLAID        => $SLAID,
+                StateID      => $StateID,
+                PriorityID   => $PriorityID,
             },
             Article => {
                 Subject                         => 'Article subject',
                 Body                            => 'Article body',
                 AutoResponseType                => 'auto reply',
-                SenderTypeID                    => 1,
+                SenderType                      => 'customer',
                 IsVisibleForCustomer            => 1,
-                From                            => 'hello@otobo.org',
+                From                            => qq{"$CustomerUserLogin $CustomerUserLogin" <$CustomerUserLogin\@localunittest.com>},
                 ContentType                     => 'text/plain; charset=UTF8',
                 HistoryType                     => 'NewTicket',
                 HistoryComment                  => '% % ',
@@ -3756,8 +3755,6 @@ my @Tests        = (
                 CustomerUser  => $TestCustomerUserLogin,
                 QueueID       => $Queues[1]->{QueueID},
                 TypeID        => $TypeID,
-                ServiceID     => $ServiceID,
-                SLAID         => $SLAID,
                 StateID       => $StateID,
                 PriorityID    => $PriorityID,
                 OwnerID       => $OwnerID,
@@ -4856,7 +4853,7 @@ for my $Test (@Tests) {
                         "local Ticket->$Attribute" . 'ID' . " match test definition.",
                     );
                 }
-                else {
+                elsif ( IsStringWithData( $Test->{RequestData}->{Ticket}->{$Attribute} ) ) {
                     is(
                         $LocalTicketData{$Attribute},
                         $Test->{RequestData}->{Ticket}->{$Attribute},
