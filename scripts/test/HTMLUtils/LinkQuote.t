@@ -379,6 +379,46 @@ my @Tests = (
         Name   => 'Text with FTP url (bug#12472)',
         Target => '',
     },
+    {
+        Input =>
+            '<a href="https://redirect.example.org/?q=abc123"><span style="color:#004B8D">www.example.com</span></a>',
+        Result =>
+            '<a href="https://redirect.example.org/?q=abc123" target="_blank"><span style="color:#004B8D">www.example.com</span></a>',
+        Name      => 'LinkQuote - tag in link text (issue #6380)',
+        Target    => '_blank',
+        TargetAdd => 1,
+    },
+    {
+        Input =>
+            "<A CLASS=\"x\"\n HREF = \"https://redirect.example.org/\"\n><SPAN><B>www.example.com</B></SPAN><br />\n<abbr>www.example.org</abbr></A\n>",
+        Result =>
+            "<A CLASS=\"x\"\n HREF = \"https://redirect.example.org/\"\n><SPAN><B>www.example.com</B></SPAN><br />\n<abbr>www.example.org</abbr></A\n>",
+        Name   => 'LinkQuote - several tags and line breaks in link text',
+        Target => '',
+    },
+    {
+        Input =>
+            '<a href="https://redirect.example.org/1"><b>www.example.com</b></a> www.example.org <a href="https://redirect.example.org/2"><b>www.example.com</b></a>www.example.net',
+        Result =>
+            '<a href="https://redirect.example.org/1"><b>www.example.com</b></a> <a href="http://www.example.org" title="http://www.example.org">www.example.org</a> <a href="https://redirect.example.org/2"><b>www.example.com</b></a><a href="http://www.example.net" title="http://www.example.net">www.example.net</a>',
+        Name   => 'LinkQuote - plain URLs after links with tags in the link text',
+        Target => '',
+    },
+    {
+        Input =>
+            '<a href="https://redirect.example.org/1">Text <b>www.example.org</b> <a href="https://redirect.example.org/2"><b>www.example.com</b></a>',
+        Result =>
+            '<a href="https://redirect.example.org/1">Text <b><a href="http://www.example.org" title="http://www.example.org">www.example.org</a></b> <a href="https://redirect.example.org/2"><b>www.example.com</b></a>',
+        Name   => 'LinkQuote - plain URL after an unclosed <a>',
+        Target => '',
+    },
+    {
+        Input  => '<a name="_MailEndCompose"><span>www.example.com</span></a>',
+        Result =>
+            '<a name="_MailEndCompose"><span><a href="http://www.example.com" title="http://www.example.com">www.example.com</a></span></a>',
+        Name   => 'LinkQuote - plain URL in an anchor without href',
+        Target => '',
+    },
 );
 
 for my $Test (@Tests) {
