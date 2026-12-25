@@ -949,7 +949,15 @@ sub LinkQuote {
     my $Counter = 0;
     my %TagHash;
     ${$String} =~ s{
-        (<a\s[^>]*?>[^>]*</a>|<[^>]+?>)
+        (                                          # $1
+            <a\s [^>]*? > [^>]* </a>               # <a> element that contains only text
+            |
+            <a\s (?= [^>]*? > )                    # <a> tag, looking for the > first avoids slow retries
+            (?= [^>]* href\s*= ) [^>]* >           # only with href, that is a link
+            (?> .*? (?= </?a[\s>] ) ) </a\s*>      # link content with other tags, but without another <a>
+            |
+            < [^>]+? >                             # any other tag
+        )
     }
     {
         my $Content = $1;
