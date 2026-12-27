@@ -826,7 +826,7 @@ sub _ShowScreen {
         my @EventTypeList;
         TYPE:
         for my $Type ( sort keys %RegisteredEvents ) {
-            next EVENTTYPE if !IsArrayRefWithData( $RegisteredEvents{$Type} );
+            next TYPE if !IsArrayRefWithData( $RegisteredEvents{$Type} );
 
             # Refresh event list for each event type.
             my @EventList = grep { !$InvokerEventLookup{$_} } @{ $RegisteredEvents{$Type} };

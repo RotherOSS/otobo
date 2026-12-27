@@ -63,7 +63,7 @@ for my $Key (qw( args command cpan_audit total_advisories )) {
 {
     my %ExpectedVersion = (
         db      => '20261214.001',
-        version => '20261105.001',
+        version => '20261212.001',
     );
     is(
         $ThawedAuditReport->{meta}->{cpan_audit},
