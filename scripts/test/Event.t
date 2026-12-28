@@ -18,6 +18,8 @@ use strict;
 use warnings;
 use utf8;
 
+use List::Util qw(uniq);
+
 # Set up the test driver $Self when we are running as a standalone script.
 use Kernel::System::UnitTest::RegisterDriver;
 
@@ -48,6 +50,21 @@ $Self->Is(
     "EventList() Article"
 );
 
+$Self->Is(
+    $EventList{DynamicField}[0],
+    'DynamicFieldAdd',
+    "EventList() DynamicField"
+);
+
+# verify that no event is listed twice
+for my $ObjectType ( sort keys %EventList ) {
+    $Self->Is(
+        ( scalar $EventList{$ObjectType}->@* ),
+        ( scalar uniq $EventList{$ObjectType}->@* ),
+        "EventList() $ObjectType has no duplicates"
+    );
+}
+
 my %EventListTicket = $EventObject->EventList(
     ObjectTypes => ['Ticket'],
 );
@@ -62,6 +79,28 @@ $Self->Is(
     $EventListTicket{Article}[0],
     undef,
     "EventListTicket() Article"
+);
+
+$Self->Is(
+    $EventListTicket{DynamicField}[0],
+    undef,
+    "EventListTicket() DynamicField"
+);
+
+# un-register dynamic field object type to cause dynamic field events to vanish from ticket event list
+my %DynamicFieldObjectTypes = $Kernel::OM->Get('Kernel::Config')->Get('DynamicFields::ObjectType')->%*;
+delete $DynamicFieldObjectTypes{Ticket};
+$Helper->ConfigSettingChange(
+    Key   => 'DynamicFields::ObjectType',
+    Value => \%DynamicFieldObjectTypes,
+    Valid => 1,
+);
+
+# verify that events are gone
+my %EventListUnregistered = $EventObject->EventList();
+$Self->False(
+    ( scalar grep {/^TicketDynamicFieldUpdate_/} $EventListUnregistered{Ticket}->@* ),
+    "EventList() Ticket without DynamicField events"
 );
 
 # cleanup is done by RestoreDatabase
