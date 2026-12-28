@@ -84,7 +84,7 @@ sub EventList {
     for my $ObjectType ( sort keys %EventConfig ) {
 
         if ( !%ObjectTypes || $ObjectTypes{$ObjectType} ) {
-            $Result{$ObjectType} = $EventConfig{$ObjectType};
+            $Result{$ObjectType} = [ ( $EventConfig{$ObjectType} // [] )->@* ];
         }
     }
 
