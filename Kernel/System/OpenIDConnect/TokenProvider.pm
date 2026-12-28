@@ -376,9 +376,16 @@ sub FetchToken {
     }
 
     # check time left
-    my $TimeLeft = $TokenObject->TimeLeft(
-        Token => $Token,
-    );
+    my $TimeLeft;
+    if ( $TokenType eq 'access_token' && !$Self->_IsJWT( Token => $Token ) ) {
+        $TimeLeft = int( $DecodedContent->{expires_in} // 0 );
+    }
+    else {
+        $TimeLeft = $TokenObject->TimeLeft(
+            Token => $Token,
+        );
+    }
+
 
     if ( !$TimeLeft || $TimeLeft < 1 ) {
 
@@ -418,6 +425,7 @@ sub FetchToken {
             Account      => $Account,
             TokenType    => 'access_token',
             Token        => $DecodedContent->{access_token},
+            ExpiresIn    => $DecodedContent->{expires_in},
         );
     }
 
@@ -776,10 +784,20 @@ sub _ProcessNewToken {
     }
     elsif ( $TokenType eq 'access_token' ) {
 
-        $TokenData = $TokenObject->Inspect(
-            Token  => $Token,
-            Leeway => $Account->{Misc}->{Leeway},
-        );
+        if ( $Self->_IsJWT( Token => $Token ) ) {
+            $TokenData = $TokenObject->Inspect(
+                Token  => $Token,
+                Leeway => $Account->{Misc}->{Leeway},
+            );
+        }
+        else {
+
+            # opaque token: expiry from expires_in minus 60 s safety margin
+            my $Now       = $Kernel::OM->Create('Kernel::System::DateTime')->ToEpoch();
+            my $ExpiresIn = int( $Param{ExpiresIn} // 0 );
+            my $Lifetime  = $ExpiresIn > 60 ? $ExpiresIn - 60 : 1;
+            $TokenData = { exp => $Now + $Lifetime };
+        }
     }
     else {
 
@@ -830,7 +848,7 @@ sub _ProcessNewToken {
 
     return unless $Success;
 
-    if ( $TokenType ne 'refresh_token' ) {
+    if ( $TokenType ne 'refresh_token' && $Self->_IsJWT( Token => $Token ) ) {
         $Self->_PopulateCache(
             AccountName => $AccountName,
             TokenType   => $TokenType,
@@ -840,6 +858,12 @@ sub _ProcessNewToken {
     }
 
     return 1;
+}
+
+sub _IsJWT {
+    my ( $Self, %Param ) = @_;
+
+    return ( $Param{Token} // '' ) =~ m/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/ ? 1 : 0;
 }
 
 1;
