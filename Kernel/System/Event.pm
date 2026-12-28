@@ -19,6 +19,14 @@ package Kernel::System::Event;
 use strict;
 use warnings;
 
+# core modules
+use List::Util qw(none);
+
+# CPAN modules
+
+# OTOBO modules
+use Kernel::System::VariableCheck qw(IsHashRefWithData);
+
 our @ObjectDependencies = (
     'Kernel::Config',
     'Kernel::System::DynamicField',
@@ -80,8 +88,12 @@ sub EventList {
         }
     }
 
+    my $DynamicFieldObjectTypes = $Kernel::OM->Get('Kernel::Config')->Get('DynamicFields::ObjectType');
+
+    return %Result unless IsHashRefWithData($DynamicFieldObjectTypes);
+
     # get ticket df events
-    if ( !%ObjectTypes || $ObjectTypes{'Ticket'} ) {
+    if ( $DynamicFieldObjectTypes->{Ticket} && ( !%ObjectTypes || $ObjectTypes{'Ticket'} ) ) {
 
         # get dynamic field object
         my $DynamicFieldObject = $Kernel::OM->Get('Kernel::System::DynamicField');
@@ -98,10 +110,31 @@ sub EventList {
         push $Result{Ticket}->@*, @DynamicFieldEvents;
     }
 
+    # get config item df events
+    if ( $DynamicFieldObjectTypes->{ITSMConfigItem} && ( !%ObjectTypes || $ObjectTypes{'ITSMConfigItem'} ) ) {
+
+        # get dynamic field object
+        my $DynamicFieldObject = $Kernel::OM->Get('Kernel::System::DynamicField');
+
+        my $DynamicFields = $DynamicFieldObject->DynamicFieldList(
+            Valid      => 1,
+            ObjectType => ['ITSMConfigItem'],
+            ResultType => 'HASH',
+        );
+
+        my @DynamicFieldEvents = map {"ConfigItemDynamicFieldUpdate_$_"} sort values %{$DynamicFields};
+
+        $Result{ITSMConfigItem} ||= [];
+        push $Result{ITSMConfigItem}->@*, @DynamicFieldEvents;
+    }
+
     # there is currently only one article df event
-    if ( !%ObjectTypes || $ObjectTypes{'Article'} ) {
+    if ( $DynamicFieldObjectTypes->{Article} && ( !%ObjectTypes || $ObjectTypes{'Article'} ) ) {
         $Result{Article} ||= [];
-        push $Result{'Article'}->@*, 'ArticleDynamicFieldUpdate';
+
+        if ( none { $_ eq 'ArticleDynamicFieldUpdate' } $Result{Article}->@* ) {
+            push $Result{'Article'}->@*, 'ArticleDynamicFieldUpdate';
+        }
     }
 
     return %Result;
