@@ -1065,7 +1065,9 @@ sub _ShowScreen {
         # Create the event triggers table.
         my @Events;
         my %InvokerEventLookup;
-        my %RegisteredEvents = $Kernel::OM->Get('Kernel::System::Event')->EventList();
+        my %RegisteredEvents = $Kernel::OM->Get('Kernel::System::Event')->EventList(
+            ObjectTypes => [ 'Ticket', 'Article' ],
+        );
         for my $Event ( @{$InvokerEvents} ) {
             push @Events, $Event->{Event};
 
