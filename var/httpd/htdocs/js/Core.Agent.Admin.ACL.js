@@ -617,7 +617,16 @@ Core.Agent.Admin.ACL = (function (TargetNS) {
             Core.App.Publish('ACL.InitAutocomplete');
         });
 
+        // a click on the prefix select must not save the value via the blur handlers of its input field
+        $('.ACLStructure').on('mousedown', '.ItemPrefix', function() {
+            $(this).siblings('.NewDataItem:focus, .LiveEdit:focus').data('PrefixClicked', true);
+        });
+
         $('.ACLStructure').on('blur keydown', '.NewDataItem', function(Event) {
+            if (Event.type !== 'keydown' && $(this).data('PrefixClicked')) {
+                $(this).removeData('PrefixClicked');
+                return false;
+            }
             if ((Event.type === 'keydown' && Event.which === 13) || Event.type !== 'keydown') {
                 if ($(this).hasClass('Added')) {
                     return false;
@@ -746,9 +755,19 @@ Core.Agent.Admin.ACL = (function (TargetNS) {
             $(this).next('input').select().focus();
         });
 
+        // after choosing a prefix for a new value, continue in its input field
+        $('.ACLStructure').on('change', '.ItemPrefix:not(.LiveEditSelect)', function() {
+            $(this).next('input').select().focus();
+        });
+
         $('.ACLStructure').on('blur keydown', '.LiveEdit', function(Event) {
 
             var Value;
+
+            if (Event.type !== 'keydown' && $(this).data('PrefixClicked')) {
+                $(this).removeData('PrefixClicked');
+                return false;
+            }
 
             if ((Event.type === 'keydown' && Event.which === 13) || Event.type !== 'keydown') {
 
