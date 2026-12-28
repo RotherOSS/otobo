@@ -56,6 +56,46 @@ Core.Agent.Admin.OAuth2Module = (function (TargetNS) {
         }
     };
 
+    var ShowTokenClaimsDialog = function(Element) {
+
+        // defaults if no token avail
+        let Title       = Core.Language.Translate('No valid token!');
+        let DisplayText = Core.Language.Translate("No token data to display\n\nTry the 'Refresh Token' Button.");
+
+        // check for token
+        let Claims = Element.getAttribute("claims");
+        if(Claims) {
+
+            // write token claims JSON to clipboard
+            navigator.clipboard.writeText(Claims);
+
+            // HTML escape the token claim JSON, just to be safe
+            let P = document.createElement("p");
+            P.appendChild(document.createTextNode(Claims));
+
+            DisplayText = P.innerHTML;
+            Title       = Core.Language.Translate('Copied Token claims JSON to Clipboard!');
+        }
+
+        // show the dialog
+        Core.UI.Dialog.ShowDialog({
+            Modal: true,
+            Title: Title,
+            HTML: "<pre>" + DisplayText + "</pre>",
+            PositionTop: '100px',
+            PositionLeft: 'Center',
+            AllowAutoGrow: true,
+            Buttons: [
+                {
+                    Label: Core.Language.Translate("Ok"),
+                    Function: function() {
+                        Core.UI.Dialog.CloseDialog($('.Dialog:visible'));
+                    }
+                },
+            ]
+        });
+    };
+
     /**
      * @name Init
      * @memberof Core.Agent.Admin.OAuth2Module
@@ -69,6 +109,14 @@ Core.Agent.Admin.OAuth2Module = (function (TargetNS) {
 
         $('#GrantType').on( 'change', function() {
             ToggleGrantType();
+        });
+
+        $('.OAuth2Token').on( 'click', function() {
+
+            ShowTokenClaimsDialog(this);
+
+            // do not follow link
+            return false;
         });
     };
 

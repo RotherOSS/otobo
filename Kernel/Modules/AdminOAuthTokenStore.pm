@@ -44,10 +44,12 @@ sub Run {
     my $ConfigObject       = $Kernel::OM->Get('Kernel::Config');
     my $LanguageObject     = $Kernel::OM->Get('Kernel::Language');
     my $LogObject          = $Kernel::OM->Get('Kernel::System::Log');
+    my $JSONObject         = $Kernel::OM->Get('Kernel::System::JSON');
     my $CacheObject        = $Kernel::OM->Get('Kernel::System::Cache');
     my $ParamObject        = $Kernel::OM->Get('Kernel::System::Web::Request');
     my $TokenRepository    = $Kernel::OM->Get('Kernel::System::OpenIDConnect::TokenRepository');
     my $TokenProvider      = $Kernel::OM->Get('Kernel::System::OpenIDConnect::TokenProvider');
+    my $TokenObject        = $Kernel::OM->Get('Kernel::System::OpenIDConnect::Token');
     my $FunctionalAccounts = $Kernel::OM->Get('Kernel::System::OpenIDConnect::FunctionalAccounts');
     my $Configuration      = $Kernel::OM->Get('Kernel::System::OpenIDConnect::Configuration');
     my $LayoutObject       = $Kernel::OM->Get('Kernel::Output::HTML::Layout');
@@ -606,19 +608,23 @@ sub Run {
 
         my $AccountName = $Account->{Name};
         my $AccountID   = $Account->{AccountID};
+        my $GrantType   = $Account->{GrantType};
 
-        my $GrantType = $Account->{GrantType};
-        my $HasToken  = exists $GenericInterfaceTokenLookup{$AccountID};
+        my $AccessToken  = $GenericInterfaceTokenLookup{$AccountID}->{access_token};
+        my $RefreshToken = $GenericInterfaceTokenLookup{$AccountID}->{refresh_token};
+        my $IDToken      = $GenericInterfaceTokenLookup{$AccountID}->{id_token};
 
-        my $Token = $GenericInterfaceTokenLookup{$AccountID}->{refresh_token};
-        my $Time  = "";
+        my $HasAccessToken  = $AccessToken  ? 'Yes' : 'No';
+        my $HasRefreshToken = $RefreshToken ? 'Yes' : 'No';
+        my $HasIDToken      = $IDToken      ? 'Yes' : 'No';
 
-        if ( $Token && $Token->{ExpiresAt} ) {
+        my $Time = "";
+        if ( $RefreshToken && $RefreshToken->{ExpiresAt} ) {
 
             my $DateTimeObject = $Kernel::OM->Create(
                 'Kernel::System::DateTime',
                 ObjectParams => {
-                    Epoch => $Token->{ExpiresAt},
+                    Epoch => $RefreshToken->{ExpiresAt},
                 }
             );
 
@@ -629,18 +635,44 @@ sub Run {
             $Time = $DateTimeObject->Format( Format => '%Y-%m-%d %H:%M:%S' );
         }
 
-        $HasToken = $HasToken ? 'Yes' : 'No';
+        my %Claims;
+        for my $TokenKind (qw(access_token id_token)) {
+
+            my $Token = $GenericInterfaceTokenLookup{$AccountID}->{$TokenKind};
+            if ($Token) {
+
+                my $TokenData = $TokenObject->Inspect( Token => $Token->{Token} );
+                if ($TokenData) {
+
+                    $Claims{$TokenKind} = $JSONObject->Encode(
+                        Data     => $TokenData,
+                        SortKeys => 1,
+                        Pretty   => 1,
+                    );
+                }
+            }
+        }
+
+        my $ShowIDTokens = $ConfigObject->Get('Frontend::AdminOAuthTokenStore::ShowIDTokens');
+
+        $LayoutObject->Block(
+            Name => 'ShowIDTokens',
+            Data => {
+            },
+        ) if $ShowIDTokens;
 
         my $AccountData = {
-            AccountName => $AccountName,
-            ProfileName => $Account->{OIDCProfile}->{ProviderSettings}->{Name},
-            Flow        => $GrantType,
-            TokenID     => $Token->{TokenID},
-            Token       => $Token->{Token},
-            HasToken    => $HasToken,
-            NeedToken   => $GrantType eq 'authorization_code' && !$HasToken ? 'Error' : '',
-            ExpiresAt   => $Time,
-            IsInvoker   => 1,
+            AccountName       => $AccountName,
+            ProfileName       => $Account->{OIDCProfile}->{ProviderSettings}->{Name},
+            Flow              => $GrantType,
+            HasAccessToken    => $HasAccessToken,
+            HasRefreshToken   => $HasRefreshToken,
+            HasIDToken        => $HasIDToken,
+            NeedToken         => $GrantType eq 'authorization_code' && !$HasRefreshToken ? 'Error' : '',
+            ExpiresAt         => $Time,
+            IsInvoker         => 1,
+            AccessTokenClaims => $Claims{access_token},
+            IDTokenClaims     => $Claims{id_token},
         };
 
         push @AccountsForDisplay, $AccountData;

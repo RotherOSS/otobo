@@ -108,7 +108,11 @@
                             <th>[% Translate("Account Name") | html %]</th>
                             <th>[% Translate("Profile Name") | html %]</th>
                             <th>[% Translate("Flow") | html %]</th>
-                            <th>[% Translate("Has Token?") | html %]</th>
+                            <th title='[% Translate("Access Tokens are used to access external APIs and Resources like email servers.") | html %]'>[% Translate("Has Access Token?") | html %]</th>
+                            <th title='[% Translate("Refresh tokens can be used to update outdated Access tokens without the need to re-authenticate.") | html %]'>[% Translate("Has Refresh Token?") | html %]</th>
+[% RenderBlockStart("ShowIDTokens") %]
+                            <th title='[% Translate("Open ID Connect tokens are usually not used and should normally be igored.") | html %]'>[% Translate("Has ID Token?") | html %]</th>
+[% RenderBlockEnd("ShowIDTokens") %]
                             <th>[% Translate("Refresh Token Expires") | html %]</th>
                             <th>[% Translate("Renew Token(s)") | html %]</th>
                         </tr>
@@ -123,7 +127,11 @@
                                 </a>
                             </td>
                             <td class='[% Data.NeedToken | uri %]'>[% Data.Flow | html %]</td>
-                            <td class='[% Data.NeedToken | uri %]'>[% Translate( Data.HasToken ) | html %]</td>
+                            <td class='[% Data.NeedToken | uri %]'><a title='[% Translate("Access Tokens are used to access external APIs and Resources like email servers.") | html %]' class='OAuth2Token' href='#' claims='[% Data.AccessTokenClaims | html %]'>[% Translate( Data.HasAccessToken ) | html %]</a></td>
+                            <td class='[% Data.NeedToken | uri %]' title='[% Translate("Refresh tokens can be used to update outdated Access tokens without the need to re-authenticate.") | html %]'>[% Translate( Data.HasRefreshToken ) | html %]</td>
+[% RenderBlockStart("ShowIDTokens") %]
+                            <td class='[% Data.NeedToken | uri %]' ><a title='[% Translate("Open ID Connect tokens are usually not used and should normally be igored.") | html %]' class='OAuth2Token' href='#' claims='[% Data.IDTokenClaims | html %]'>[% Translate( Data.HasIDToken ) | html %]</a></td>
+[% RenderBlockEnd("ShowIDTokens") %]
                             <td>[% Data.ExpiresAt | html %]</td>
                             <td>
                                 <form action="[% Env("CGIHandle") %]?Action=AdminOAuthTokenStore" method="post" class="Validate PreventMultipleSubmits">
