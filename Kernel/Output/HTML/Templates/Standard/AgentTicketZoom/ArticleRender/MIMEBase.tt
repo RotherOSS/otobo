@@ -156,7 +156,7 @@ function CheckIFrameHeight(IFrameID) {
 # Use the HTML5 sandbox attribute to prevent plugins and scripts from being executed in the browser.
 # Set 'allow-popups' to allow IE10+ to open links. ref: http://www.w3.org/html/wg/wiki/ChangeProposals/sandbox_allow_popups
                     <iframe
-                      sandbox="allow-same-origin allow-popups ms-allow-popups allow-popups-to-escape-sandbox"
+                      sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                       width="100%"
                       frameborder="0"
                       id="Iframe[% Data.ArticleID | html %]"
