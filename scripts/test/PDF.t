@@ -2881,4 +2881,51 @@ ok(
     "CharsetTest3()",
 );
 
+# a table split into column blocks, with a row cut at the page bottom, must not warn about an undefined row height
+$Kernel::OM->ObjectsDiscard( Objects => ['Kernel::System::PDF'] );
+$PDFObject = $Kernel::OM->Get('Kernel::System::PDF');
+
+$PDFObject->DocumentNew(
+    Title     => 'The Title',
+    Encode    => 'utf-8',
+    Testfonts => 1,
+);
+my %PageParam = (
+    MarginTop    => 30,
+    MarginRight  => 40,
+    MarginBottom => 40,
+    MarginLeft   => 40,
+);
+$PDFObject->PageNew(%PageParam);
+
+# start near the page bottom, so that the wrapped header row doesn't fit completely
+$PDFObject->PositionSet(
+    Move => 'absolut',
+    Y    => 73,
+);
+
+my %TableParam = (
+    CellData => [
+        [ map { { Content => "Head$_ " . ( 'long header text ' x 3 ), Font => 'ProportionalBold' } } 1 .. 8 ],
+        [ { Content => ' ' }, { Content => 0 } ],
+    ],
+    Type     => 'Cut',
+    FontSize => 6,
+    Border   => 0,
+    Padding  => 4,
+);
+ok(
+    no_warnings {
+        PAGE:
+        for my $Page ( 1 .. 10 ) {
+            %TableParam = $PDFObject->Table(%TableParam);
+
+            last PAGE if $TableParam{State};
+
+            $PDFObject->PageNew(%PageParam);
+        }
+    },
+    'Table() split into blocks and pages without warnings',
+);
+
 done_testing;
