@@ -35,6 +35,8 @@ our @ObjectDependencies = (
     'Kernel::System::Log',
 );
 
+=for stopwords CESU
+
 =head1 NAME
 
 Kernel::System::JSON - JSON lib that wraps Cpanel::JSON::XS
@@ -75,6 +77,10 @@ The result will be Perl string that may have code points greater 255.
         SortKeys => 1, # (optional) (0|1) default 0, to sort the keys of the JSON data
         Pretty   => 1, # (optional) (0|1) default 0, to pretty print
     );
+
+This method may throw an exception when there is invalid UTF-8 encountered in the input.
+Surrogate pairs, like in CESU-8, are transformed into the corresponding code point.
+Lone high or low surrogate code points are replaces by the replacement character U+FFFD.
 
 =cut
 
@@ -126,7 +132,36 @@ sub Encode {
     # for an empty string in that case.
     # Note that the string `q{0}` is valid JSON and thus should not be
     # turned into the string `q{""}`.
-    my $JSONEncoded = $JSONObject->encode( $Param{Data} ) // q{""};
+    my $JSONEncoded = try {
+        $JSONObject->encode( $Param{Data} ) // q{""};
+    }
+    catch {
+        my $Error = $_;
+
+        # Check if error is related to surrogates or malformed unicode
+        # Rethrow if there was an other error
+        die $Error unless $Error =~ m/malformed or illegal unicode|surrogate/i;
+
+        # Make a deep copy of the data to avoid modifying the original
+        my $CleanData = $Self->_DeepCopySurrogateClean( $Param{Data} );
+
+        # Try encoding again with cleaned data
+        my $JSONEncodedSecondTry = try {
+            $JSONObject->encode($CleanData) // q{""};
+        }
+        catch {
+
+            # do not try again
+            $Kernel::OM->Get('Kernel::System::Log')->Log(
+                Priority => 'error',
+                Message  => "JSON encoding still failed after surrogate cleaning: $_",
+            );
+
+            die $_;
+        };
+
+        return $JSONEncodedSecondTry;
+    };
 
     # Special handling of problematic unicode code points:
     #   U+02028 - LINE SEPARATOR
@@ -297,8 +332,6 @@ sub IsBool {
 
 =begin Internal:
 
-=cut
-
 =head2 _BooleansProcess()
 
 decode boolean values leftover from JSON decoder to simple scalar values
@@ -386,6 +419,54 @@ sub _StringifyScalarsProcess {
     # Force stringification of numbers.
     # See https://metacpan.org/pod/Cpanel::JSON::XS#simple-scalars
     return $Param{Data} . '';
+}
+
+=head2 _DeepCopySurrogateClean()
+
+Internal helper to recursively traverse data structures and clean UTF-16 surrogates.
+Surrogate pairs (U+D800-U+DBFF followed by U+DC00-U+DFFF) are combined into their
+corresponding codepoint. Single surrogates are replaced with U+FFFD (replacement character).
+
+=cut
+
+sub _DeepCopySurrogateClean {
+    my ( $Self, $Data ) = @_;
+
+    return unless defined $Data;
+
+    # Handle scalar strings
+    if ( !ref $Data ) {
+        my $CleanedString = $Data;
+
+        # Combine surrogate pairs into proper characters
+        # No special case for numbers needed as numbers are already stringified.
+        $CleanedString =~ s{ ([\x{D800}-\x{DBFF}])([\x{DC00}-\x{DFFF}]) }{
+            chr(0x10000 + ((ord($1) - 0xD800) << 10) + (ord($2) - 0xDC00))
+        }gex;
+
+        # Replace lone surrogates with U+FFFD
+        $CleanedString =~ s/[\x{D800}-\x{DFFF}]/\x{FFFD}/g;
+
+        return $CleanedString;
+    }
+
+    # Handle array references
+    if ( ref $Data eq 'ARRAY' ) {
+        return [ map { $Self->_DeepCopySurrogateClean($_) } $Data->@* ];
+    }
+
+    # Handle hash references
+    if ( ref $Data eq 'HASH' ) {
+        my %CleanedHash;
+        for my $Key ( keys $Data->%* ) {
+            $CleanedHash{$Key} = $Self->_DeepCopySurrogateClean( $Data->{$Key} );
+        }
+
+        return \%CleanedHash;
+    }
+
+    # For other references, return as-is
+    return $Data;
 }
 
 =end Internal:
