@@ -19,6 +19,12 @@ package Kernel::Modules::AdminGenericInterfaceInvokerTicket;
 use strict;
 use warnings;
 
+# core modules
+use List::Util qw(any none);
+
+# CPAN modules
+
+# OTOBO modules
 use Kernel::System::VariableCheck qw(:all);
 use Kernel::Language              qw(Translatable);
 
@@ -264,7 +270,7 @@ sub _AddAction {
     # added for OTOBOTicketInvoker
 
     # Field for remote ticket id must not be used for writing incoming dynamic field data.
-    if ( grep { $_ eq $GetParam->{TicketIdToDynamicField} } @{ $GetParam->{DynamicFieldList} } ) {
+    if ( any { $_ eq $GetParam->{TicketIdToDynamicField} } @{ $GetParam->{DynamicFieldList} } ) {
         $Errors{TicketIdToDynamicFieldServerError} = 'ServerError';
     }
 
@@ -497,7 +503,7 @@ sub _ChangeAction {
     # added for OTOBOTicketInvoker
 
     # Field for remote ticket id must not be used for writing incoming dynamic field data.
-    if ( grep { $_ eq $GetParam->{TicketIdToDynamicField} } @{ $GetParam->{DynamicFieldList} } ) {
+    if ( any { $_ eq $GetParam->{TicketIdToDynamicField} } @{ $GetParam->{DynamicFieldList} } ) {
         $Errors{TicketIdToDynamicFieldServerError} = 'ServerError';
     }
 
@@ -562,9 +568,9 @@ sub _ChangeAction {
             next ERRORHANDLING if !IsHashRefWithData( $ErrorHandlingConfig->{$ErrorHandling} );
 
             my $InvokerFilter = $ErrorHandlingConfig->{$ErrorHandling}->{InvokerFilter};
-            next ERRORHANDLING if !IsArrayRefWithData($InvokerFilter);
+            next ERRORHANDLING unless IsArrayRefWithData($InvokerFilter);
 
-            next ERRORHANDLING if !grep { $_ eq $GetParam->{OldInvoker} } @{$InvokerFilter};
+            next ERRORHANDLING if none { $_ eq $GetParam->{OldInvoker} } @{$InvokerFilter};
 
             # Rename invoker in error handling invoker filter to keep consistency.
             my @NewInvokerFilter = map { $_ eq $GetParam->{OldInvoker} ? $GetParam->{Invoker} : $_ } @{$InvokerFilter};
@@ -1065,7 +1071,9 @@ sub _ShowScreen {
         # Create the event triggers table.
         my @Events;
         my %InvokerEventLookup;
-        my %RegisteredEvents = $Kernel::OM->Get('Kernel::System::Event')->EventList();
+        my %RegisteredEvents = $Kernel::OM->Get('Kernel::System::Event')->EventList(
+            ObjectTypes => [ 'Ticket', 'Article' ],
+        );
         for my $Event ( @{$InvokerEvents} ) {
             push @Events, $Event->{Event};
 
@@ -1078,8 +1086,8 @@ sub _ShowScreen {
             my $EventType;
             EVENTTYPE:
             for my $Type ( sort keys %RegisteredEvents ) {
-                next EVENTTYPE if !IsArrayRefWithData( $RegisteredEvents{$Type} );
-                next EVENTTYPE if !grep { $_ eq $Event->{Event} } @{ $RegisteredEvents{$Type} };
+                next EVENTTYPE unless IsArrayRefWithData( $RegisteredEvents{$Type} );
+                next EVENTTYPE if none { $_ eq $Event->{Event} } @{ $RegisteredEvents{$Type} };
 
                 $EventType = $Type;
                 last EVENTTYPE;
@@ -1107,7 +1115,7 @@ sub _ShowScreen {
         my @EventTypeList;
         TYPE:
         for my $Type ( sort keys %RegisteredEvents ) {
-            next TYPE if !IsArrayRefWithData( $RegisteredEvents{$Type} );
+            next TYPE unless IsArrayRefWithData( $RegisteredEvents{$Type} );
 
             # Refresh event list for each event type.
             my @EventList = grep { !$InvokerEventLookup{$_} } @{ $RegisteredEvents{$Type} };
