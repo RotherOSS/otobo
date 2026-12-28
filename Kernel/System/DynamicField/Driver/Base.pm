@@ -413,13 +413,17 @@ sub ValueStructureToDB {
 
             # for a multi value field in a set, the structure is $Value[ $SetIndex ][ $MultiValueIndex ]
             for my $i ( 0 .. $#{ $Param{Value} } ) {
+
+                # a plain string as set entry is taken as a single value
+                my $EntryValue = ref $Param{Value}[$i] ? $Param{Value}[$i] : [ $Param{Value}[$i] ];
+
                 VALUE:
-                for my $j ( 0 .. $#{ $Param{Value}[$i] } ) {
-                    next VALUE unless defined $Param{Value}[$i][$j];
-                    next VALUE if $Param{Value}[$i][$j] eq '';
+                for my $j ( 0 .. $#{$EntryValue} ) {
+                    next VALUE unless defined $EntryValue->[$j];
+                    next VALUE if $EntryValue->[$j] eq '';
 
                     push @ReturnValue, {
-                        $Param{ValueKey} => $Param{Value}[$i][$j],
+                        $Param{ValueKey} => $EntryValue->[$j],
                         IndexSet         => $i,
                         IndexValue       => $j,
                     };
@@ -445,6 +449,11 @@ sub ValueStructureToDB {
     if ( $Param{MultiValue} ) {
 
         # for a multi value field without set, the structure is $Value[ $MultiValueIndex ]
+        # a plain string, e.g. from a PostMaster filter, is taken as a single value
+        if ( !ref $Param{Value} ) {
+            $Param{Value} = [ $Param{Value} ];
+        }
+
         my @ReturnValue;
         VALUE:
         for my $j ( 0 .. $#{ $Param{Value} } ) {
