@@ -76,7 +76,7 @@ Core.UI.Dialog = (function (TargetNS) {
         // if AllowAutoGrow is set, auto-resizing should be possible
         // if in a mobile environment and a small screen, use as much window height as possible
         if ($('.Dialog:visible').hasClass('Fullsize')) {
-            ContentScrollHeight = WindowHeight - 80;
+            ContentScrollHeight = WindowHeight - 100;
         }
         else if (AllowAutoGrow || DialogHeight > 300) {
             ContentScrollHeight = WindowHeight - ((DialogTopMargin - WindowScrollTop) * 2) - 100;
@@ -286,13 +286,8 @@ Core.UI.Dialog = (function (TargetNS) {
          *      Calculates the correct position of the dialog, given by the Position.
          */
         function CalculateDialogPosition(Position, Type) {
-            var ScrollTop = $(window).scrollTop(),
+            var ScrollTop = 0,
                 WindowHeight = $(window).height();
-
-            if ( CustomerInterface ) {
-                // element is positioned "fixed"
-                ScrollTop = 0;
-            }
 
             Type = Type || 'top';
             // convert Position to a string so that numbers can be passed too
@@ -477,7 +472,7 @@ Core.UI.Dialog = (function (TargetNS) {
             }
             else {
                 $Dialog.css({
-                    top: $(window).scrollTop() + ($(window).height() * 0.3),
+                    top: ($(window).height() * 0.3),
                     left: Math.round(($(window).width() - $Dialog.width()) / 2)
                 });
             }
@@ -506,7 +501,7 @@ Core.UI.Dialog = (function (TargetNS) {
 
         // Adjust dialog position on mobile devices
         if ( FullsizeMode && !CustomerInterface ) {
-            $Dialog.css('top', $(window).scrollTop());
+            $Dialog.css('top', 0);
         }
 
         // Add event-handling, not allowed on mobile devices
